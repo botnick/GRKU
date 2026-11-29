@@ -315,6 +315,12 @@ export const zhHans: DocsContent = {
         },
         {
           "kind": "note",
+          "tone": "tip",
+          "title": "请于 2026 年 12 月 31 日前下载",
+          "text": "RICOH 仅向 GR III 提供固件 2.21，向 GR IIIx 提供固件 1.71，下载截止日期为日本时间 2026 年 12 月 31 日 23:59。GRKU 也兼容较早的支持版本（GR III 2.10 和 2.20，GR IIIx 1.60 和 1.70），因此无需为了使用 GRKU 而更新固件。这些更新会添加一个无法更改的 GR 30 周年关机画面。请仅从 RICOH 官方支持页面进行更新。"
+        },
+        {
+          "kind": "note",
           "tone": "warning",
           "title": "首次开机出现固件更新界面？",
           "text": "如果卡里有相机固件文件（名称以 `fwdc` 开头的 `.bin` 文件），开机时按住 {{MENU}} 会显示固件更新界面。选择 **Cancel** 并按下 {{OK}}。关机，从卡里删掉那个文件，然后再试一次。"

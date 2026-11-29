@@ -315,6 +315,12 @@ export const zhHant: DocsContent = {
         },
         {
           "kind": "note",
+          "tone": "tip",
+          "title": "請於 2026 年 12 月 31 日前下載",
+          "text": "RICOH 僅提供 GR III 韌體 2.21 與 GR IIIx 韌體 1.71 的下載服務至日本時間 2026 年 12 月 31 日 23:59。GRKU 亦支援較早的版本（GR III 2.10 與 2.20、GR IIIx 1.60 與 1.70），因此您無需為了使用 GRKU 而更新韌體。這些更新會加入無法改回的 GR 30 週年關機畫面。請僅從 RICOH 官方支援頁面進行更新。"
+        },
+        {
+          "kind": "note",
           "tone": "warning",
           "title": "第一次開機出現韌體更新畫面？",
           "text": "如果卡片裡有相機韌體檔（檔名開頭為 `fwdc` 的 `.bin` 檔），開機時按住 {{MENU}} 會顯示韌體更新畫面。選擇 **Cancel** 並按下 {{OK}}。將相機關機，從卡片刪除該檔案，再試一次。"
