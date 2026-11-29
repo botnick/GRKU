@@ -102,7 +102,8 @@ enum Command {
         /// order (`grku cameras`). Repeat it for a camera with several builds.
         #[arg(long, required = true)]
         build: Vec<PathBuf>,
-        /// Compiled effects. They need the Image Control module.
+        /// Compiled effects. They need the Image Control module. The package
+        /// leaves out a native look that the camera cannot use.
         #[arg(long)]
         effects: Option<PathBuf>,
         /// A module file (.GRM) that the package installs. Repeat it for each
@@ -731,7 +732,11 @@ fn run(command: Command) -> Result<Value> {
                 .transpose()?;
             // GRKU keeps the covers of its own effect files (the site and the CLI draw them).
             let effects = match effects {
-                Some(directory) => storage::read_effects(&directory)?,
+                Some(directory) => {
+                    // A directory can hold the native looks of each camera
+                    // (`grku effects native`), so the package leaves out the others.
+                    storage::read_effects_with(&directory, |id| camera.uses_effect(id), Ok)?
+                }
                 None => packaging::EffectSet::default(),
             };
             let package = packaging::assemble_with(
