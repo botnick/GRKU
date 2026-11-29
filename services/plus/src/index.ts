@@ -337,7 +337,10 @@ async function slip(request: Request, env: Env): Promise<Response> {
   // To the satang: the exact amount is this order's own.
   if (Math.round(verified.amount * 100) !== Math.round(exact * 100)) throw new HttpError(422, `amount ${verified.amount.toFixed(2)} is not ${exact.toFixed(2)}`);
   if (verified.time && verified.time < row.created - 10 * 60 * 1000) throw new HttpError(422, 'slip is older than the order');
-  if (env.RECEIVER_NAME && !verified.receiver.toLowerCase().includes(env.RECEIVER_NAME.toLowerCase()))
+  // Some banks give the receiver only in English (Krungsri: MR. THANAWAT C), so RECEIVER_NAME lists
+  // each spelling, comma-separated.
+  const names = (env.RECEIVER_NAME ?? '').split(',').map((n) => n.trim().toLowerCase()).filter(Boolean);
+  if (names.length && !names.some((n) => verified.receiver.toLowerCase().includes(n)))
     throw new HttpError(422, 'the money did not come to GRKU');
   // The slip masks the receiving account, but its last digits show: the PromptPay ID, or the bank
   // account behind it (a KBank slip shows the account, xxx-x-x3117-x). Either must be ours.

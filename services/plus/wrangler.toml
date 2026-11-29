@@ -15,9 +15,9 @@ EXTRA_ORIGINS = "https://www.grku.app,http://localhost:8787,http://localhost:517
 # The PromptPay that receives the money: a phone (0812345678), a national ID (13 digits), or an
 # e-wallet ID (15 digits). Set as a secret in production: `wrangler secret put PROMPTPAY_ID`.
 PROMPTPAY_ID = "004999119724275"
-# A part of the receiver's name as the bank shows it on a slip, to check that the money came to
-# us (optional; empty skips the check).
-RECEIVER_NAME = "ธนวัฒน์"
+# Parts of the receiver's name as banks show it on a slip, comma-separated (Thai and English;
+# Krungsri shows English only), to check that the money came to us (empty skips the check).
+RECEIVER_NAME = "ธนวัฒน์,THANAWAT"
 # The last digits of the bank account behind the PromptPay, as bank slips show it (KBank: xxx-x-x3117-x).
 RECEIVER_ACCOUNTS = "3117"
 # The receiver's name as the page shows it next to the QR.
