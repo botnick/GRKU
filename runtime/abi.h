@@ -7,7 +7,7 @@
 /* The private header: the start of the registry array. ARM code addresses it
    through the literal GRKU_HEADER_REFERENCE, which the installer relocates. */
 #define GRKU_HEADER_REFERENCE 0x58012340
-#define GRKU_HOST_HEADER_SIZE 6592
+#define GRKU_HOST_HEADER_SIZE 6596
 /* The most module pages, layers, and plane filters that the header holds. */
 #define GRKU_MODULE_PAGES_MAX 16
 #define GRKU_MODULE_LAYERS_MAX 16
@@ -325,341 +325,341 @@
 /* Icon chunk addresses: chunk n holds icon slots 40 n to 40 n + 39. The host
    icons come first in chunk 0, then the effect icons. */
 #define GRKU_HOST_ICON_CHUNKS 156
-#define GRKU_HOST_ICON_CHUNKS_WORDS 5
+#define GRKU_HOST_ICON_CHUNKS_WORDS 6
 /* Icon of the GRKU tile. */
-#define GRKU_HOST_GRKU_ICON 176
+#define GRKU_HOST_GRKU_ICON 180
 /* Private toolbar cell, or 0. */
-#define GRKU_HOST_TOOLBAR_WIDGET 180
+#define GRKU_HOST_TOOLBAR_WIDGET 184
 /* ADJ controller of the private toolbar cell. */
-#define GRKU_HOST_TOOLBAR_OWNER 184
+#define GRKU_HOST_TOOLBAR_OWNER 188
 /* Module that the private menu shows at MENU_MODULE. At the end of a private
    session it holds the module of the root row where the next session opens
    (menu_reopen). */
-#define GRKU_HOST_MODULE 188
+#define GRKU_HOST_MODULE 192
 /* Load cue: 0 none, 1 after INSTALL, then 2 + the local second of the day when
    the still live view first shows the cue. */
-#define GRKU_HOST_LOAD_CUE 192
+#define GRKU_HOST_LOAD_CUE 196
 /* Aspect id 2 variant for the photo shown in playback: 0 none (shooting uses
    the Framing ratio), 1 not 65:24, 2 65:24. */
-#define GRKU_HOST_FRAME_FILE 196
+#define GRKU_HOST_FRAME_FILE 200
 /* Record of the last live-view build: an owned record, or 0 for native
    processing. */
-#define GRKU_HOST_LIVE_RECORD 200
+#define GRKU_HOST_LIVE_RECORD 204
 /* The capabilities in use: bit n is set when a loaded module uses capability n
    (GRKU_CORE_SETTING_BASE + n). INSTALL writes it, and the resident loader
    restores only the values of these capabilities. */
-#define GRKU_HOST_CAPABILITIES 204
+#define GRKU_HOST_CAPABILITIES 208
 /* Framing ratio: 0 native, then the Framing rows. */
-#define GRKU_HOST_FRAME_RATIO 208
+#define GRKU_HOST_FRAME_RATIO 212
 /* ADJ page preview: the highlighted ratio + 1 in the low byte, 0 none, and 1 +
    the slot of the recipe whose settings ADJ shows in the next byte
    (runtime/services.h: FRAME_PREVIEW_PANEL). */
-#define GRKU_HOST_FRAME_PREVIEW 212
+#define GRKU_HOST_FRAME_PREVIEW 216
 /* Number of Framing paints. A diagnostic. */
-#define GRKU_HOST_FRAME_DRAWS 216
+#define GRKU_HOST_FRAME_DRAWS 220
 /* ADJ controller of the preview. Its canvas shows the preview. ADJ can make
    its canvas after its first refresh, so a draw reads the canvas from the
    controller. The word stays set until a full draw erases the mask. */
-#define GRKU_HOST_FRAME_PREVIEW_ADJ 220
+#define GRKU_HOST_FRAME_PREVIEW_ADJ 224
 /* Address of the effect list of the Effects page (runtime/effects.h), or 0
    without a listed effect. INSTALL writes it. */
-#define GRKU_HOST_EFFECTS 224
+#define GRKU_HOST_EFFECTS 228
 /* Live view controller that Framing draws on, or 0. */
-#define GRKU_HOST_FRAME_OWNER 228
+#define GRKU_HOST_FRAME_OWNER 232
 /* Canvas of that controller. */
-#define GRKU_HOST_FRAME_CANVAS 232
+#define GRKU_HOST_FRAME_CANVAS 236
 /* Bitmap of the last Framing paint, or 0 when nothing is drawn. */
-#define GRKU_HOST_FRAME_BITMAP 236
+#define GRKU_HOST_FRAME_BITMAP 240
 /* Grain size, the capability CORE.GRAIN_SIZE: 0 Auto (the ISO of the shot), 1
    small, 2 medium, 3 large. */
-#define GRKU_HOST_GRAIN_SIZE 240
+#define GRKU_HOST_GRAIN_SIZE 244
 /* Live-view-only override: 0 none, 1 native processing, else an owned record. */
-#define GRKU_HOST_PREVIEW 244
+#define GRKU_HOST_PREVIEW 248
 /* The grain of the shot whose grain stage was set up last: 0 the native noise,
    else the size 1 small, 2 medium, 3 large. The GR III noise fill reads it
    (runtime/picture.c). */
-#define GRKU_HOST_GRAIN_SHOT 248
+#define GRKU_HOST_GRAIN_SHOT 252
 /* Return to GRKU Image Control after the native parameter page: 1 opening, 2
    away. 3: ADJ exited from GRKU, so the next ADJ opens GRKU. 4: MENU or OK on
    GRKU passed the event that closes ADJ to the native list. 5: INSTALL
    restored CORE.ADJ = 1, so the next ADJ that opens after INSTALL opens GRKU
    (runtime/menu.c). */
-#define GRKU_HOST_RETURN 252
+#define GRKU_HOST_RETURN 256
 /* Number of changes of the saved selections: the effect, CORE.ASPECT,
    CORE.GRAIN, CORE.GRAIN_SIZE, CORE.ADJ, CORE.ADJ_MODULE, the Fn adjustments,
    and the module settings (GRKU_STATE_CHANGED). This also counts temporary
    user-mode changes. The normal resident path uses the persistence export
    revision instead; only module-free installs poll it. */
-#define GRKU_HOST_STATE_CHANGES 256
+#define GRKU_HOST_STATE_CHANGES 260
 /* Number of module plane filters in GRKU_HOST_MODULE_FILTERS. INSTALL writes
    it. */
-#define GRKU_HOST_MODULE_FILTER_COUNT 260
+#define GRKU_HOST_MODULE_FILTER_COUNT 264
 /* Address of the profile table (GRKU_PROFILE in the tail) while the
    development profile runs, else 0. INSTALL writes it when the card has
    GRKU/PROFILE or PROFILE.TXT. */
-#define GRKU_HOST_PROFILE 264
+#define GRKU_HOST_PROFILE 268
 /* Two words for each module plane filter, in stage order: its apply function,
    and its setting handle in the low half with its stage in the high half. */
-#define GRKU_HOST_MODULE_FILTERS 268
+#define GRKU_HOST_MODULE_FILTERS 272
 #define GRKU_HOST_MODULE_FILTERS_WORDS 16
 /* The crop of the capture size hooks (runtime/framing.S): the Framing ratio
    where it applies in the native aspect (aspect_value), else 0. Each live-view
    update sets it, so a native aspect that the camera menu sets takes the stock
    sizes. */
-#define GRKU_HOST_FRAME_CROP 332
+#define GRKU_HOST_FRAME_CROP 336
 /* The listed modules that ADJ can show, a bit each, which ADJ Order lists
    (runtime/manage.h). The menu sets it. The text hooks read this word, so they
    do not walk the module pages. */
-#define GRKU_HOST_ADJ_MODULES 336
+#define GRKU_HOST_ADJ_MODULES 340
 /* Address of the module settings table, or 0 (runtime/settings.h). INSTALL
    writes it. */
-#define GRKU_HOST_MODULE_SETTINGS 340
+#define GRKU_HOST_MODULE_SETTINGS 344
 /* The ADJ preview of a module page: its setting handle plus 1 (0 for none),
    then the highlighted value. Module layers of that setting paint the
    highlighted value on the ADJ canvas. */
-#define GRKU_HOST_MODULE_PREVIEW 344
+#define GRKU_HOST_MODULE_PREVIEW 348
 #define GRKU_HOST_MODULE_PREVIEW_WORDS 2
 /* Number of module pages in GRKU_HOST_MODULE_PAGES. INSTALL writes it. */
-#define GRKU_HOST_MODULE_PAGE_COUNT 352
+#define GRKU_HOST_MODULE_PAGE_COUNT 356
 /* Three words for each module page (runtime/sdk/grku.h), in load order: the
    address of its GrkuPage, its setting handle, and the global index of its
    tile 0 (GRKU_ICON_MODULE_TILE). */
-#define GRKU_HOST_MODULE_PAGES 356
+#define GRKU_HOST_MODULE_PAGES 360
 #define GRKU_HOST_MODULE_PAGES_WORDS 48
 /* The module page that the generic page callbacks of the menu serve. */
-#define GRKU_HOST_MODULE_CHOICE 548
+#define GRKU_HOST_MODULE_CHOICE 552
 /* Number of module layers in GRKU_HOST_MODULE_LAYERS. INSTALL writes it. */
-#define GRKU_HOST_MODULE_LAYER_COUNT 552
+#define GRKU_HOST_MODULE_LAYER_COUNT 556
 /* Four words for each module layer, in painting order: its paint function,
    setting handle (GRKU_NO_SETTING paints with value 1), flags in the low half
    with order in the high half, and an optional GrkuLayer descriptor with
    enabled conditions (0 for no conditions). */
-#define GRKU_HOST_MODULE_LAYERS 556
+#define GRKU_HOST_MODULE_LAYERS 560
 #define GRKU_HOST_MODULE_LAYERS_WORDS 64
 /* Key of the inputs of the last private curve composition in the gamma stage,
    or 0 (runtime/processing.h). */
-#define GRKU_HOST_GAMMA_KEY 812
+#define GRKU_HOST_GAMMA_KEY 816
 /* The effect of the RAW development in playback: 1 for native processing, else
    an owned record. The start of a development sets the effect that its DNG
    records (runtime/picture.c), and its Image Control list changes it. The
    still builds of a development apply it instead of the selected effect
    (runtime/processing.h). */
-#define GRKU_HOST_DEVELOP 816
+#define GRKU_HOST_DEVELOP 820
 /* GRKU_HOST_DEVELOP when the Image Control list of the development opened.
    Cancel restores it, as the list restores its native value. */
-#define GRKU_HOST_DEVELOP_SAVED 820
+#define GRKU_HOST_DEVELOP_SAVED 824
 /* The native rows of that list. The effects follow them (runtime/menu.c). */
-#define GRKU_HOST_DEVELOP_ROWS 824
+#define GRKU_HOST_DEVELOP_ROWS 828
 /* The text ID of the native Standard label of the development, which shows the
    name of a GRKU effect (GRKU_HOST_DEVELOP_NAME) instead. */
-#define GRKU_HOST_DEVELOP_TEXT 828
+#define GRKU_HOST_DEVELOP_TEXT 832
 /* The text descriptor of that name. */
-#define GRKU_HOST_DEVELOP_NAME 832
+#define GRKU_HOST_DEVELOP_NAME 836
 #define GRKU_HOST_DEVELOP_NAME_WORDS 2
 /* Number of registered viewfinder indicators. INSTALL writes it. */
-#define GRKU_HOST_INDICATOR_COUNT 840
+#define GRKU_HOST_INDICATOR_COUNT 844
 /* Descriptor address and module tile base for each indicator, in module load
    order and declaration order (runtime/sdk/grku.h). */
-#define GRKU_HOST_INDICATORS 844
+#define GRKU_HOST_INDICATORS 848
 #define GRKU_HOST_INDICATORS_WORDS 32
 /* Code address of an ABI 2.0/2.1 module that supplies CORE.TONE, or 0. Its
    legacy native icon applies only without an explicit slot owner. */
-#define GRKU_HOST_LEGACY_TONE_OWNER 972
+#define GRKU_HOST_LEGACY_TONE_OWNER 976
 /* CORE.ASPECT_MODE: 0 crops photos, 1 draws a composition frame only. */
-#define GRKU_HOST_ASPECT_MODE 976
+#define GRKU_HOST_ASPECT_MODE 980
 /* The last live-view bind: the native aspect + 1 in the low byte, or 0 before
    the first bind, and above it the binds since the live view last looked for
    something to draw (runtime/viewfinder.h). */
-#define GRKU_HOST_FRAME_NATIVE 980
+#define GRKU_HOST_FRAME_NATIVE 984
 /* The Framing ratio of the RAW development in playback (a CORE.ASPECT value),
    or 0 for its native aspect. The start of a development clears it
    (runtime/picture.c), and the aspect list of the development sets it
    (runtime/menu.c). The development sends the capture aspect and the geometry
    of that ratio to the pipeline (runtime/framing.c). */
-#define GRKU_HOST_DEVELOP_RATIO 984
+#define GRKU_HOST_DEVELOP_RATIO 988
 /* GRKU_HOST_DEVELOP_RATIO when the aspect list of the development opened.
    Cancel restores it, as the list restores its native value. */
-#define GRKU_HOST_DEVELOP_RATIO_SAVED 988
+#define GRKU_HOST_DEVELOP_RATIO_SAVED 992
 /* The native rows of that list. The Framing ratios follow them. */
-#define GRKU_HOST_DEVELOP_ASPECT_ROWS 992
+#define GRKU_HOST_DEVELOP_ASPECT_ROWS 996
 /* The text ID of the native aspect label that shows the name of the Framing
    ratio (GRKU_HOST_DEVELOP_RATIO_NAME) instead. */
-#define GRKU_HOST_DEVELOP_RATIO_TEXT 996
+#define GRKU_HOST_DEVELOP_RATIO_TEXT 1000
 /* The text descriptor of that name. */
-#define GRKU_HOST_DEVELOP_RATIO_NAME 1000
+#define GRKU_HOST_DEVELOP_RATIO_NAME 1004
 #define GRKU_HOST_DEVELOP_RATIO_NAME_WORDS 2
 /* The effect record whose Fn adjustments the Standard parameter set of the
    development model holds, or 0 while the set holds its own values
    (runtime/develop.h). */
-#define GRKU_HOST_DEVELOP_FILLED 1008
+#define GRKU_HOST_DEVELOP_FILLED 1012
 /* The own values of that set while GRKU_HOST_DEVELOP_FILLED is not 0: one byte
    for each Fn adjustment, in GRKU_RECORD_PARAMETERS order. */
-#define GRKU_HOST_DEVELOP_NATIVE 1012
+#define GRKU_HOST_DEVELOP_NATIVE 1016
 #define GRKU_HOST_DEVELOP_NATIVE_WORDS 3
 /* The effect record whose changed adjustments the development keeps while the
    set holds another one, or 0. The start of a development clears it. */
-#define GRKU_HOST_DEVELOP_CHANGED 1024
+#define GRKU_HOST_DEVELOP_CHANGED 1028
 /* Those adjustments, as GRKU_HOST_DEVELOP_NATIVE. */
-#define GRKU_HOST_DEVELOP_CHANGES 1028
+#define GRKU_HOST_DEVELOP_CHANGES 1032
 #define GRKU_HOST_DEVELOP_CHANGES_WORDS 3
 /* CORE.CROP: 0 Off, then a focal-length crop step (runtime/crop.h). */
-#define GRKU_HOST_CROP 1040
+#define GRKU_HOST_CROP 1044
 /* CORE.CROP_MODE: 0 crops photos, 1 draws the frame only. */
-#define GRKU_HOST_CROP_MODE 1044
+#define GRKU_HOST_CROP_MODE 1048
 /* The native crop factor that the core set for CORE.CROP, as float bits, or 0
    while the camera keeps its own (runtime/crop.h). */
-#define GRKU_HOST_CROP_NATIVE 1048
+#define GRKU_HOST_CROP_NATIVE 1052
 /* The crop factor of the next shot, as float bits, where it is longer than the
    native factor of the camera (40 and 70 mm), or 0. */
-#define GRKU_HOST_CROP_SHOT 1052
+#define GRKU_HOST_CROP_SHOT 1056
 /* The crop factor that the live view shows in place of the camera's, as float
    bits, or 0 for the camera's own (runtime/framing.S: crop_live). */
-#define GRKU_HOST_CROP_LIVE 1056
+#define GRKU_HOST_CROP_LIVE 1060
 /* The zoom of GRKU_HOST_CROP_LIVE (the factor times 8192), or 0, and the zoom
    of the camera's crop factor that the core set: the live-view window takes
    the first in place of the second (runtime/framing.S: crop_window). */
-#define GRKU_HOST_CROP_LIVE_ZOOM 1060
-#define GRKU_HOST_CROP_CAMERA_ZOOM 1064
+#define GRKU_HOST_CROP_LIVE_ZOOM 1064
+#define GRKU_HOST_CROP_CAMERA_ZOOM 1068
 /* The zoom of the last live-view window of a crop (the factor times 8192), or
    0 before one (runtime/framing.S: crop_window). */
-#define GRKU_HOST_CROP_LIVE_SEEN 1068
+#define GRKU_HOST_CROP_LIVE_SEEN 1072
 /* The tries to make the live view read its factor again: the count in the high
    byte, and the second of the last try plus 1 below it (runtime/crop.h:
    crop_live_retry). */
-#define GRKU_HOST_CROP_LIVE_RETRY 1072
+#define GRKU_HOST_CROP_LIVE_RETRY 1076
 /* GR IV: the back end of the last shot, whose queue completion the core can
    post when a crop shot finishes before the shutter release stops
    (runtime/crop_queue.S). */
-#define GRKU_HOST_CROP_QUEUE_OWNER 1076
+#define GRKU_HOST_CROP_QUEUE_OWNER 1080
 /* GR IV: the flags of that shot (runtime/crop_queue.h): its start and start
    time, its queue completion, and the write of its files. */
-#define GRKU_HOST_CROP_QUEUE_FLAGS 1080
+#define GRKU_HOST_CROP_QUEUE_FLAGS 1084
 /* CORE.BORDER: 0 Off, 1 Thin, 2 Wide, 3 Instant (runtime/canvas.h). */
-#define GRKU_HOST_BORDER 1084
+#define GRKU_HOST_BORDER 1088
 /* CORE.BORDER_COLOR: 0 white, 1 black. */
-#define GRKU_HOST_BORDER_COLOR 1088
+#define GRKU_HOST_BORDER_COLOR 1092
 /* The recipes (runtime/recipes.h): RECIPE_WORDS words for each of the
    RECIPE_SLOTS recipes. A recipe whose word 0 is 0 is empty. The resident
    loader saves each word that is not 0 in the recipe file
    (`capabilities::StateFile::Recipes`). */
-#define GRKU_HOST_RECIPES 1092
+#define GRKU_HOST_RECIPES 1096
 #define GRKU_HOST_RECIPES_WORDS 384
 /* The names of the recipes, RECIPE_NAME_WORDS words each (RECIPE_NAME_CHARS),
    right after HOST_RECIPES, which the loader saves after the recipe words. */
-#define GRKU_HOST_RECIPE_NAMES 2628
+#define GRKU_HOST_RECIPE_NAMES 2632
 #define GRKU_HOST_RECIPE_NAMES_WORDS 256
 /* The hash of the recipe library of the package that INSTALL imported last
    (runtime/install_recipes.h), after the names: the loader saves it with the
    recipes, so a package imports once. */
-#define GRKU_HOST_RECIPE_IMPORTED 3652
+#define GRKU_HOST_RECIPE_IMPORTED 3656
 /* The ID of each recipe, by slot, 1 to `runtime::RECIPE_ID_MAX`: a generated
    number, so that a recipe that the site moves to another card keeps an ID
    that no recipe of that card had. A reference to a recipe holds its ID, so
    that it stays valid when the recipes move. Each part that creates a recipe
    (the camera, INSTALL, the site) generates its ID. The loader saves the IDs
    after the import hash. */
-#define GRKU_HOST_RECIPE_IDS 3656
+#define GRKU_HOST_RECIPE_IDS 3660
 #define GRKU_HOST_RECIPE_IDS_WORDS 64
 /* The count of changes of the recipes: the loader saves the recipe file after
    it changes (GRKU_RECIPES_CHANGED). INSTALL sets 1 after an import. */
-#define GRKU_HOST_RECIPE_CHANGES 3912
+#define GRKU_HOST_RECIPE_CHANGES 3916
 /* The undo steps, the oldest first, RECIPE_WORDS words each. They are not
    saved: a start begins without them. */
-#define GRKU_HOST_RECIPE_UNDO 3916
+#define GRKU_HOST_RECIPE_UNDO 3920
 #define GRKU_HOST_RECIPE_UNDO_WORDS 30
 /* Nonzero while a user-mode snapshot holds temporary settings. The persistence
    export reads dial-owned values from the shared copy. */
-#define GRKU_HOST_STATE_HOLD 4036
+#define GRKU_HOST_STATE_HOLD 4040
 /* The count of changes of the settings of the user modes (`HOST_DIAL_SETS` to
    `HOST_MANAGE_COPY`): the loader saves their file after it changes. */
-#define GRKU_HOST_DIAL_SET_CHANGES 4040
+#define GRKU_HOST_DIAL_SET_CHANGES 4044
 /* CORE.ADJ: 1 when the next ADJ should open on GRKU, 0 for a native entry.
    Survives enter clearing HOST_RETURN, and STATE.TXT keeps it across power-off
    (runtime/menu.c). */
-#define GRKU_HOST_ADJ_OPEN 4044
+#define GRKU_HOST_ADJ_OPEN 4048
 /* The snapshot of each user mode of the mode dial, U1 to U3, `DIAL_SET_WORDS`
    words each (runtime/mode_dial.h). The resident loader saves each word that
    is not 0 in their file (`capabilities::StateFile::DialSets`), and INSTALL
    restores them. */
-#define GRKU_HOST_DIAL_SETS 4048
+#define GRKU_HOST_DIAL_SETS 4052
 #define GRKU_HOST_DIAL_SETS_WORDS 603
 /* What each user mode, U1 to U3, does, `DIAL_SLOT_WORDS` words each
    (runtime/mode_dial.h), right after HOST_DIAL_SETS: the loader saves them in
    the file of the sets after the sets, and INSTALL restores them. Only the
    camera writes them. */
-#define GRKU_HOST_DIAL_SLOTS 6460
+#define GRKU_HOST_DIAL_SLOTS 6464
 #define GRKU_HOST_DIAL_SLOTS_WORDS 6
 /* The positions that share their settings, P, Av, Tv, and M (and Sn on GR IV),
    where GRKU is off: bit c for the position with code c, right after
    HOST_DIAL_SLOTS, in the same file (runtime/mode_dial.h). Bit 0, which no
    position has, is the older value for each of them off. */
-#define GRKU_HOST_DIAL_SHARED_OFF 6484
+#define GRKU_HOST_DIAL_SHARED_OFF 6488
 /* The copy of the switch, Enable at Start, Distance Unit, Uncropped RAW,
    Simplified Info. Battery, Custom Picture, Show Text, and Effect Icons in
    Playback, `MANAGE_COPY_WORDS` words (runtime/manage.h), right after
    HOST_DIAL_SHARED_OFF, in the same file. INSTALL takes them from the copy
    before the main state file, and writes the values of the start here. */
-#define GRKU_HOST_MANAGE_COPY 6488
+#define GRKU_HOST_MANAGE_COPY 6492
 #define GRKU_HOST_MANAGE_COPY_WORDS 9
 /* The native Image Control type plus 1 when ADJ last opened, or 0 when it was
    not readable. A half-press on the native Image Control slot with another
    type selects that type, as OK does (runtime/menu.c). */
-#define GRKU_HOST_ADJ_IC_TYPE 6524
+#define GRKU_HOST_ADJ_IC_TYPE 6528
 /* Word index of the PERSIST buffer within modulecode, not a native address. */
-#define GRKU_HOST_PERSIST_WORD 6528
+#define GRKU_HOST_PERSIST_WORD 6532
 /* The word index of the mailbox of the Wi-Fi service in the module array, or 0
    without modules (runtime/control_mailbox.h). */
-#define GRKU_HOST_CONTROL_WORD 6532
+#define GRKU_HOST_CONTROL_WORD 6536
 /* The record of the ADJ preview of a recipe whose Fn adjustments the live view
    takes from GRKU_HOST_PREVIEW_FN_BYTES, not from the record, while
    GRKU_HOST_PREVIEW is that record; else 0 (runtime/recipe_preview.h,
    runtime/processing.h). */
-#define GRKU_HOST_PREVIEW_FN 6536
+#define GRKU_HOST_PREVIEW_FN 6540
 /* Those adjustments: one stored byte each, in the order of RECORD_PARAMETERS.
    It follows GRKU_HOST_PREVIEW_FN. */
-#define GRKU_HOST_PREVIEW_FN_BYTES 6540
+#define GRKU_HOST_PREVIEW_FN_BYTES 6544
 #define GRKU_HOST_PREVIEW_FN_BYTES_WORDS 3
 /* The copy of the native settings record from the start of the ADJ preview of
    a recipe, in the services block, or 0 while no preview writes native
    settings. A capture of the current settings reads the native settings from
    it (runtime/recipes.h). */
-#define GRKU_HOST_RECIPE_PREVIEW 6552
+#define GRKU_HOST_RECIPE_PREVIEW 6556
 /* Battery Percentage: the value that the icon shows, 0 for the native icon,
    the picture that has it, and the time of its last change
    (runtime/battery_percent.h). */
-#define GRKU_HOST_BATTERY_ICON 6556
+#define GRKU_HOST_BATTERY_ICON 6560
 /* Battery Percentage: the average of the charge and the time of its last
    sample (runtime/battery_percent.h). */
-#define GRKU_HOST_BATTERY_AVERAGE 6560
+#define GRKU_HOST_BATTERY_AVERAGE 6564
 /* The Toning track that the parameter page shows for a native look with Toning
    (runtime/menu.c: toning_track): an 8-byte icon descriptor, then the pixels,
    in a firmware block that the core makes at its first use; else 0. */
-#define GRKU_HOST_TONING_TRACK 6564
+#define GRKU_HOST_TONING_TRACK 6568
 /* The record whose Toning in the RAW development differs from its own
    (runtime/develop.h): while a development runs, its builds take the curves at
    GRKU_DEVELOP_CURVES of the tail for it; else 0. */
-#define GRKU_HOST_DEVELOP_TONED 6568
+#define GRKU_HOST_DEVELOP_TONED 6572
 /* An update over Wi-Fi (grku_core::runtime::update): UPDATE_WAITING while its
    journal waits for the confirmation on the camera, which the resident loader
    sets; UPDATE_CONFIRMED after the confirmation in GRKU Settings
    (runtime/menu_settings.h); UPDATE_READY after the resident loader made the
    journal run at the next power-on; else 0. */
-#define GRKU_HOST_UPDATE 6572
+#define GRKU_HOST_UPDATE 6576
 /* The version of that update, from `card::VERSION_FILE`: major << 16, minor <<
    8, and patch, or 0 when the package does not name it. */
-#define GRKU_HOST_UPDATE_VERSION 6576
+#define GRKU_HOST_UPDATE_VERSION 6580
 /* The text of the load cue (GRKU_HOST_LOAD_CUE): 0 for GRKU Loaded,
    CUE_UPDATE_READY while an update over Wi-Fi waits, or CUE_UPDATE_RESTART
    after its confirmation in ADJ. The cue sets it back to 0 when it ends
    (runtime/viewfinder.h). */
-#define GRKU_HOST_CUE_LABEL 6580
+#define GRKU_HOST_CUE_LABEL 6584
 /* 1 while the Wi-Fi access point of the camera is on, else 0. The App task
    copies it at each timer dispatch (runtime/menu.c); the resident loader
    starts the Wi-Fi service while it is 1 and stops it at 0. */
-#define GRKU_HOST_WLAN 6584
+#define GRKU_HOST_WLAN 6588
 /* Address of the text area, an array of its own: the menu text, then the
    live-view labels (`TEXT_AREA_SIZE`). INSTALL writes it. */
-#define GRKU_HOST_TEXT_AREA 6588
+#define GRKU_HOST_TEXT_AREA 6592
 /* Consumer request ticket, 1..2147483647. Zero means no request. */
 #define GRKU_PERSIST_REQUEST 0
 /* Producer publishes this ticket after all payload stores are visible. */
@@ -675,16 +675,16 @@
 #define GRKU_PERSIST_EFFECT_COUNT 60
 /* Each effect: low 15 bits of code, base-9 Fn adjustments, Toning. */
 #define GRKU_PERSIST_EFFECTS 64
-#define GRKU_PERSIST_EFFECTS_WORDS 120
-#define GRKU_PERSIST_MODULE_COUNT 544
+#define GRKU_PERSIST_EFFECTS_WORDS 150
+#define GRKU_PERSIST_MODULE_COUNT 664
 /* Each module setting: state ID, value. Zero values must persist too. */
-#define GRKU_PERSIST_MODULES 548
+#define GRKU_PERSIST_MODULES 668
 #define GRKU_PERSIST_MODULES_WORDS 320
 #define GRKU_PERSIST_CORE_COUNT 11U
 #define GRKU_PERSIST_EFFECT_WORDS 3U
 #define GRKU_PERSIST_MODULE_WORDS 2U
-#define GRKU_PERSIST_SIZE 1828U
-#define GRKU_PERSIST_WORDS 457U
+#define GRKU_PERSIST_SIZE 1948U
+#define GRKU_PERSIST_WORDS 487U
 
 #define GRKU_CONTROL_MAGIC 0
 #define GRKU_CONTROL_VERSION 4
@@ -859,7 +859,7 @@
 #define GRKU_CORE_RECIPE 0x10bU
 #define GRKU_CORE_RECIPE_VALUES 0U
 #define GRKU_CORE_RECIPE_BIT 0x800
-#define GRKU_CORE_SETTING_WORDS 0,208,48,240,976,1040,1044,4044,188,1084,1088,0
+#define GRKU_CORE_SETTING_WORDS 0,212,48,244,980,1044,1048,4048,192,1088,1092,0
 #define GRKU_CORE_SETTING_VALUES 0,9,5,4,2,5,2,6,19,4,2,0
 /* The state file ID of each CORE setting that has a header word, or 0
    (grku_core::runtime::state_key_id). */
@@ -1167,7 +1167,7 @@
    NUL-terminated UTF-16 strings. At GRKU_TEXT_SUMMARY, the installer writes
    the Image Control summary of each record in each language,
    GRKU_SUMMARY_UNITS units each, language-major. */
-#define GRKU_TEXT_SIZE 24576
+#define GRKU_TEXT_SIZE 28672
 /* Live-view labels after the menu text. The installer copies the label table
    of the build (grku_core::artwork::overlay_labels): the labels, then the
    glyphs from GRKU_GLYPH_FIRST. For entry n, a u16 width, a u16 height, and
@@ -1204,7 +1204,7 @@
 /* The tail array: the picture scratch, the profile table, and the curves. */
 #define GRKU_TAIL_SIZE 148092
 /* The text area array: the menu text, then the live-view labels. */
-#define GRKU_TEXT_AREA_SIZE 113152
+#define GRKU_TEXT_AREA_SIZE 117248
 /* The own red and blue curves of the native looks with Toning: for each of
    GRKU_TONE_SLOTS slots, 256 u16 red samples, then the blue ones. */
 #define GRKU_TONE_CURVES 142460
@@ -1217,18 +1217,18 @@
 #define GRKU_TEXT_SUMMARY 8192
 /* The parameter page title of a GRKU session, after the summaries: the page,
    its vtable, and the descriptor of the effect name. */
-#define GRKU_TEXT_PARAMETER_TITLE 24560
+#define GRKU_TEXT_PARAMETER_TITLE 28656
 /* The native settings page of a GRKU session, before the parameter page title:
    the borrowed submenu entry, the text descriptors, and the views that show
    settings (runtime/menu.c). */
-#define GRKU_TEXT_SETTINGS 24048
+#define GRKU_TEXT_SETTINGS 28144
 /* The value of a group page in MENU and on the ADJ root, before the native
    settings page: the titles of the children that are on, joined by a slash,
    GRKU_TEXT_GROUP_UNITS units with the NUL. */
-#define GRKU_TEXT_GROUP_VALUE 23536
+#define GRKU_TEXT_GROUP_VALUE 27632
 #define GRKU_TEXT_GROUP_UNITS 256
 #define GRKU_TEXT_LANGUAGES 5
-#define GRKU_TEXT_RECORDS 40
+#define GRKU_TEXT_RECORDS 50
 #define GRKU_TEXT(h) ((h)[GRKU_HOST_TEXT_AREA/4])
 #define GRKU_LABELS(h) (GRKU_TEXT(h)+GRKU_TEXT_SIZE)
 #define GRKU_LABEL_COUNT 24
