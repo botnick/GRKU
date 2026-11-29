@@ -135,6 +135,8 @@ static uint32_t develop_file_read(uint32_t offset, uint8_t *buf, uint32_t size)
 #define PICTURE_DEVELOP_FILE(offset,buf,size) develop_file_read((offset), (buf), (size))
 #define PHOTO_XMP_TEXT(address) ((const volatile u16 *)region((address), 2))
 #define PICTURE_DNG_DATA(address,size) ((u8 *)region((address), (size)))
+/* A 28 mm lens: the crop texts are those of the module. */
+#define CROP_LENS_40MM() 0
 #include "picture.c"
 static uint32_t services_memory[SERVICES_SIZE / 4];
 static volatile uint32_t *mapped_services(uint32_t address)
@@ -1076,6 +1078,33 @@ static void jpeg_xmp_contract(void)
     header[core_setting_words[CORE_SETTING(GRKU_CORE_ASPECT_MODE)] / 4] = 1;
     jpeg_keyword(0x9235);
     assert(!strstr(jpeg_packet(&segment), "grku:Framing") && strstr(jpeg_packet(&segment), "grku:Crop="));
+    /* 50 mm chosen while the back end makes a 40 mm shot. GR IV keeps 40 mm
+       until the files of the shot are written, so its packet names 40 mm;
+       GR III changes the crop at once and names the setting. */
+    {
+        char crop[64];
+        uint32_t shot_crop = 3;
+        header[GRKU_HOST_CAPABILITIES / 4] |= GRKU_CORE_CROP_BIT;
+        header[GRKU_HOST_CROP / 4] = 3;
+        header[GRKU_HOST_CROP_SHOT / 4] = crop_factors[2];
+        header[GRKU_HOST_CROP_NATIVE / 4] = crop_factors[1];
+#ifdef FW_QUEUE_COMPLETE
+        header[GRKU_HOST_CROP_QUEUE_FLAGS / 4] = CROP_QUEUE_STARTED;
+        shot_crop = 2;
+#endif
+        jpeg_keyword(0x9235);
+        snprintf(crop, sizeof(crop), " grku:Crop=\"%u\"", shot_crop);
+        assert(strstr(jpeg_packet(&segment), crop));
+        snprintf(crop, sizeof(crop), ",%u=%u,", photo_xmp_core_ids[CORE_SETTING(GRKU_CORE_CROP)], shot_crop);
+        assert(strstr(jpeg_packet(&segment), crop));
+#ifdef FW_QUEUE_COMPLETE
+        /* Once the files are written, the setting. */
+        header[GRKU_HOST_CROP_QUEUE_FLAGS / 4] |= CROP_QUEUE_WRITTEN;
+        jpeg_keyword(0x9235);
+        assert(strstr(jpeg_packet(&segment), " grku:Crop=\"3\""));
+#endif
+        header[GRKU_HOST_CAPABILITIES / 4] &= ~GRKU_CORE_CROP_BIT;
+    }
     /* In playback, the JPEG of a shot that the camera writes after playback
        opened records the settings, as its shot settings are in the shot
        ring; an edit, whose image information has none, does not. */
