@@ -327,6 +327,7 @@ export const ko: Strings = {
   selectAll: '모두 선택',
   searchEffects: '필름 검색',
   filterAll: '전체',
+  filterChosen: '선택됨',
   kindNegative: '컬러 네거티브',
   kindSlide: '슬라이드',
   kindMono: '흑백',

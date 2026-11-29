@@ -327,6 +327,7 @@ export const zhHans: Strings = {
   selectAll: '全选',
   searchEffects: '搜索胶片',
   filterAll: '全部',
+  filterChosen: '已选',
   kindNegative: '彩色负片',
   kindSlide: '幻灯片',
   kindMono: '黑白',

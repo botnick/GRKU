@@ -343,6 +343,7 @@ export const en = {
   selectAll: 'Select all',
   searchEffects: 'Search films',
   filterAll: 'All',
+  filterChosen: 'Chosen',
   kindNegative: 'Color negative',
   kindSlide: 'Slide',
   kindMono: 'Black and white',

@@ -327,6 +327,7 @@ export const zhHant: Strings = {
   selectAll: '全選',
   searchEffects: '搜尋底片',
   filterAll: '全部',
+  filterChosen: '已選',
   kindNegative: '彩色負片',
   kindSlide: '正片',
   kindMono: '黑白',

@@ -301,7 +301,8 @@ export function Workbench({
   const photoCount = useRef(0);
   // The filters of the shelf: a search, a kind of film, a brand.
   const [query, setQuery] = useState("");
-  const [kind, setKind] = useState<FilmKind | "all">("all");
+  // "chosen" shows only the checked looks, the ones that go on the card.
+  const [kind, setKind] = useState<FilmKind | "all" | "chosen">("all");
   const [brand, setBrand] = useState("all");
   // The pages of the grid that show. A new search or filter starts again at the first page.
   const [pages, setPages] = useState(1);
@@ -320,7 +321,8 @@ export function Workbench({
   const visible = searchLooks(
     listed.filter(
       (effect) =>
-        (kind === "all" || filmKind(effect) === kind) &&
+        (kind === "all" ||
+          (kind === "chosen" ? checked.has(effect.id) : filmKind(effect) === kind)) &&
         (brand === "all" || brandOf(effect) === brand),
     ),
     needle,
@@ -1232,7 +1234,7 @@ export function Workbench({
           {/* The kinds of film, the chosen one underlined; on a phone they wrap onto a second line, so none hides. */}
           <Tabs
             value={kind}
-            onValueChange={(value) => setKind(value as FilmKind | "all")}
+            onValueChange={(value) => setKind(value as FilmKind | "all" | "chosen")}
             className="min-w-0"
           >
             <TabsList
@@ -1247,6 +1249,16 @@ export function Workbench({
               >
                 {t.filterAll}
               </TabsTrigger>
+              {(checked.size > 0 || kind === "chosen") && (
+                <TabsTrigger
+                  value="chosen"
+                  aria-controls={LOOK_GRID}
+                  className="h-8 flex-none gap-1.5 px-3 text-[13px]"
+                >
+                  {t.filterChosen}
+                  <span className="text-muted-foreground tabular-nums">{checked.size}</span>
+                </TabsTrigger>
+              )}
               {kinds.map((item) => (
                 <TabsTrigger
                   key={item}
@@ -1266,7 +1278,7 @@ export function Workbench({
                 : error
                   ? t.loadError
                   : t.loading}
-              {catalog && filtered && visible.length > 0 && (
+              {catalog && filtered && kind !== "chosen" && visible.length > 0 && (
                 <Button
                   type="button"
                   variant="ghost"

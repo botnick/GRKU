@@ -338,6 +338,7 @@ export const th: Strings = {
   selectAll: 'เลือกทั้งหมด',
   searchEffects: 'ค้นหาฟิล์ม',
   filterAll: 'ทั้งหมด',
+  filterChosen: 'เลือกแล้ว',
   kindNegative: 'ฟิล์มสีเนกาทีฟ',
   kindSlide: 'สไลด์',
   kindMono: 'ขาวดำ',

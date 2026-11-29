@@ -327,6 +327,7 @@ export const ja: Strings = {
   selectAll: 'すべて選択',
   searchEffects: 'フィルムを検索',
   filterAll: 'すべて',
+  filterChosen: '選択済み',
   kindNegative: 'カラーネガ',
   kindSlide: 'リバーサル',
   kindMono: 'モノクロ',
