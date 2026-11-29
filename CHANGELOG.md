@@ -1,3 +1,21 @@
+## 1.13.0 (2026-11-29)
+
+### Features
+
+- GRKU Plus Everything puts up to 50 film looks on a card, instead of 40.
+
+### Fixes
+
+- `grku package --effects` leaves out the native looks that the camera of the package cannot use.
+- On GR IV, a photo taken just before a crop change records in its metadata the crop it was taken with, not the new crop.
+- Develop: the looks you chose for your card on the install page come first (On my card), with a filter of their own.
+- When two film looks have the same code, which recipes use to name a look, GRKU loads only one, so a recipe never applies the other.
+- GR II Positive stays checked when you change the camera, and unlocking it no longer takes room for the copy of another camera.
+- License: GRKU is now under the GRKU License (install and use on your own cameras; no copying, changes, or redistribution without permission). The parts from GRKit stay under the MIT License (LICENSE-MIT); versions before 29 November 2026 stay MIT.
+- Import a LUT: the icon is one compact row, with its fields behind Edit the icon, as on GRKit.
+- Install page: a Chosen filter next to All shows only the looks that go on the card, with their count.
+- The labels of the camera's Instant Review menu show in full after a GRKU settings page.
+
 ## 1.12.0 (2026-11-28)
 
 ### Features
