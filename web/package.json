@@ -1,7 +1,7 @@
 {
   "name": "grku-web",
   "private": true,
-  "license": "MIT",
+  "license": "SEE LICENSE IN ../LICENSE",
   "type": "module",
   "packageManager": "pnpm@11.24.0",
   "engines": {

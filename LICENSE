@@ -1,22 +1,57 @@
-MIT License
+GRKU License
 
-Copyright (c) 2026 ahonn
-Copyright (c) 2026 BOTNICK (the changes of GRKU)
+Copyright (c) 2026 BOTNICK. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This license applies to GRKU from 29 November 2026. Versions published before
+that date were released under the MIT License, and those versions keep it.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. What this license covers
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+   GRKU began from GRKit by ahonn, which is under the MIT License. The parts of
+   GRKU that come from GRKit stay under the MIT License; its text and notice
+   are in LICENSE-MIT. Other third-party parts (film look files, fonts, and
+   ported code) stay under their own licenses, listed in effects/NOTICE.md and
+   resources/LICENSES.md. Nothing in this license limits what those licenses
+   allow for those parts as they are available from their own sources.
+
+   Everything else in this repository and in GRKU releases is the work of
+   BOTNICK and is covered by this license: the changes and additions made for
+   GRKU, including the source code, the camera runtime and modules as changed
+   for GRKU, the website grku.app, GRKU Plus and its service, the assistant,
+   the manual, the texts, images and drawings, and the film looks made for
+   GRKU ("the GRKU work").
+
+2. What you may do
+
+   a. Read the source code of the GRKU work in this repository.
+   b. Download official GRKU releases from https://grku.app or from the
+      Releases page of this repository, and install and use them on cameras
+      that you own or use, for personal or professional photography.
+   c. Share links to https://grku.app and to this repository.
+
+3. What you may not do without written permission from BOTNICK
+
+   a. Copy, modify, adapt, translate, or build on the GRKU work, in whole or in
+      part, or fork this repository to develop it further.
+   b. Distribute, publish, host, sell, rent, sublicense, or offer the GRKU
+      work, or a changed version of it, to others, also as a service or inside
+      another product.
+   c. Use the GRKU work, in whole or in part, in another project, or to make
+      software, models, or services that compete with GRKU.
+   d. Remove or change the copyright notices, or get around GRKU Plus or its
+      checks.
+
+4. No warranty
+
+   THE GRKU WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+   BOTNICK BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+   ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+   WITH THE GRKU WORK OR THE USE OR OTHER DEALINGS IN IT. GRKU is experimental;
+   you use it on your camera at your own risk.
+
+5. Contact
+
+   For permission to do something that section 3 does not allow, write to
+   support@grku.app.

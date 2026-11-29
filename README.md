@@ -5,7 +5,7 @@
 [ไทย](README.th.md) | English | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 [![Tests](https://github.com/botnick/GRKU/actions/workflows/tests.yml/badge.svg)](https://github.com/botnick/GRKU/actions/workflows/tests.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: GRKU](https://img.shields.io/badge/license-GRKU-red.svg)](LICENSE)
 [![grku.app](https://img.shields.io/badge/site-grku.app-d94135)](https://grku.app)
 
 GRKU is its own project, made by [BOTNICK](https://github.com/botnick) for GR owners in Thailand first and everyone else next: a film library of 152 looks with real film-box icons, recipes, more modules, a one-shot start, a site that writes the card and sells extra looks, a Thai voice, and its own release pipeline. The user manual is at [grku.app/docs](https://grku.app/docs/).
@@ -103,7 +103,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Reports from a camera are the most usefu
 
 ## License
 
-The code is under the [MIT License](LICENSE). GRKU includes code from [GRKit](https://github.com/ahonn/GRKit) by ahonn, also MIT, and keeps its notices. Each package includes `LICENSES.md` with the licenses of its files.
+The code is under the [GRKU License](LICENSE): you may read it, and install and use GRKU on your own cameras, but you may not copy, change, or redistribute it without permission. GRKU began from [GRKit](https://github.com/ahonn/GRKit) by ahonn; the parts that come from GRKit stay under the [MIT License](LICENSE-MIT). Versions released before 29 November 2026 were under the MIT License. Each package includes `LICENSES.md` with the licenses of its files.
 
 - The effects are under CC BY-SA 4.0, MIT or Apache-2.0. See [effects/NOTICE.md](effects/NOTICE.md).
 - The menu and live view text uses [Roboto Condensed](https://github.com/googlefonts/roboto-classic) under the [SIL Open Font License 1.1](crates/grku-core/assets/RobotoCondensed-LICENSE.txt).

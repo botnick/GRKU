@@ -6,7 +6,7 @@ GRKU is made by BOTNICK, Thailand, referred to as "we" below. To contact us, use
 
 ## Experimental software
 
-GRKU is free, open-source software under the [MIT License](../LICENSE). The effects have their own [licenses](../effects/NOTICE.md). GRKU is experimental. Ricoh does not make, support, or endorse GRKU.
+GRKU is free to use under the [GRKU License](../LICENSE): you may install and use it on your own cameras, but you may not copy, change, or redistribute it. The parts that come from GRKit stay under the [MIT License](../LICENSE-MIT). The effects have their own [licenses](../effects/NOTICE.md). GRKU is experimental. Ricoh does not make, support, or endorse GRKU.
 
 GRKU runs from the SD card. It changes the camera only until the camera turns off, and it does not write the firmware. The installation turns on the SD script setting of the camera. This setting stays on until you turn it off. GRKU never ships or asks for a modified firmware.
 
@@ -65,7 +65,7 @@ GRKU Plus is a one-time purchase that unlocks more film looks on the site: more 
 ### The service
 
 - GRKU Plus is a service of the site. We aim to keep it running, but we do not promise that it is available at every moment, and we may change how it works. If we stop the service, keys issued before keep working for the looks that exist on the site at that time, as long as the site runs, and the site stays online for at least twelve months after the announcement.
-- The free part of GRKU does not depend on the service: the software, the modules, and the library file stay available under their open licences.
+- The free part of GRKU does not depend on the service: the software, the modules, and the library file stay available to use under their licences.
 
 ## The assistant
 
@@ -85,7 +85,7 @@ You use GRKU at your own risk. To the maximum extent that the applicable law per
 
 ## Content of the site
 
-The text, photos, and drawings of grku.app are © BOTNICK. The MIT License covers the GRKU software, not the content of the site. Do not copy the site, its text, or its pictures without our written permission; you may quote a short part with a link to https://grku.app.
+The text, photos, and drawings of grku.app are © BOTNICK. The GRKU License covers the GRKU software. Do not copy the site, its text, or its pictures without our written permission; you may quote a short part with a link to https://grku.app.
 
 ## Trademarks and affiliation
 
