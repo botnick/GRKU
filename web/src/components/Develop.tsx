@@ -13,6 +13,7 @@ import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import { PREVIEW_TARGET } from '../cameras';
 import { effectUrl, type CatalogEffect } from '../catalog';
+import { loadSelection } from '../selection';
 import { Developer, previewSide, processSide, SMALL_SIDE, type Phase } from '../develop/client';
 import { canDownload, developPlus, freeLook, limitsOf, FREE_SIDE, PLUS_PHOTOS } from '../develop/gating';
 import { installQuery } from '../develop/install';
@@ -578,7 +579,17 @@ export function Develop({ strings: t, language, owned, onPlus }: { strings: Stri
 
   // ---- The shelf ----
   const [query, setQuery] = useState('');
-  const [kind, setKind] = useState<FilmKind | 'all'>('all');
+  const [kind, setKind] = useState<FilmKind | 'all' | 'mine'>('all');
+  // The looks that this browser chose for the camera on the install page (selection.ts), in the
+  // order of the shelf: none until the visitor has chosen there.
+  const [savedLooks] = useState(() => {
+    try {
+      return loadSelection(localStorage);
+    } catch {
+      return null;
+    }
+  });
+  const mine = savedLooks ? effects.filter((effect) => savedLooks.has(effect.id)) : [];
   // The grid shows a page of looks, and more on request: no scroll area inside the panel.
   const [shownCount, setShownCount] = useState(LOOK_PAGE);
   const [sheet, setSheet] = useState(false);
@@ -586,7 +597,7 @@ export function Develop({ strings: t, language, owned, onPlus }: { strings: Stri
   const needle = query.trim();
   // The looks of the kind, best match of the search first (lookSearch.ts).
   const visible = searchLooks(
-    effects.filter((effect) => kind === 'all' || filmKind(effect) === kind),
+    kind === 'mine' ? mine : effects.filter((effect) => kind === 'all' || filmKind(effect) === kind),
     needle,
   );
   const offered = catalog && visible.length === 0 ? closestLooks(effects, needle, POPULAR) : { looks: [], near: false };
@@ -599,7 +610,10 @@ export function Develop({ strings: t, language, owned, onPlus }: { strings: Stri
   }
   const pageLooks = visible.slice(0, shownCount);
   const moreLooks = visible.length - pageLooks.length;
-  const popular = POPULAR.map((id) => effects.find((effect) => effect.id === id)).filter((effect): effect is CatalogEffect => !!effect);
+  const popularLooks = POPULAR.map((id) => effects.find((effect) => effect.id === id)).filter((effect): effect is CatalogEffect => !!effect);
+  // The quick row: the looks on the visitor's card when there are some, else the popular ones.
+  const popular = mine.length > 0 ? mine : popularLooks;
+  const quickTitle = mine.length > 0 ? d.myLooks : d.popular;
   const locked = (effect: CatalogEffect) => !plus && !freeLook(effect);
   const anyLocked = !plus && effects.some((effect) => !freeLook(effect));
 
@@ -755,7 +769,7 @@ export function Develop({ strings: t, language, owned, onPlus }: { strings: Stri
     <>
               <Input type="search" className="mt-2 h-11 rounded-lg bg-background text-[16px]" placeholder={d.search} aria-label={d.search} value={query} onChange={(event) => setQuery(event.target.value)} />
               <div className="mt-2.5 flex flex-wrap gap-1.5" role="group" aria-label={d.allLooks}>
-                {(['all', ...kinds] as const).map((item) => (
+                {(['all', ...(mine.length > 0 ? (['mine'] as const) : []), ...kinds] as const).map((item) => (
                   <button
                     key={item}
                     type="button"
@@ -763,7 +777,7 @@ export function Develop({ strings: t, language, owned, onPlus }: { strings: Stri
                     onClick={() => setKind(item)}
                     className="h-11 rounded-full border px-3.5 text-[14px] whitespace-nowrap text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
                   >
-                    {item === 'all' ? t.filterAll : kindLabel(item, t)}
+                    {item === 'all' ? t.filterAll : item === 'mine' ? `${d.myLooks} · ${mine.length}` : kindLabel(item, t)}
                   </button>
                 ))}
               </div>
@@ -837,9 +851,10 @@ export function Develop({ strings: t, language, owned, onPlus }: { strings: Stri
           <ChevronRight aria-hidden="true" />
         </Button>
       </div>
+      {mine.length > 0 && <p className="-mt-1 text-[13px] text-muted-foreground">{d.myLooks}</p>}
       <ul
         className="-mx-gutter mt-1 flex snap-x snap-mandatory scroll-px-gutter gap-2 overflow-x-auto px-gutter pb-1 [mask-image:linear-gradient(to_right,transparent,black_12px,black_calc(100%-36px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        aria-label={d.popular}
+        aria-label={quickTitle}
       >
         {popular.map((effect) => (
           <li key={effect.id} className="w-[84px] shrink-0 snap-start">
@@ -1186,8 +1201,9 @@ export function Develop({ strings: t, language, owned, onPlus }: { strings: Stri
               )}
               {popular.length > 0 && (
                 <>
-                  <h3 className="mt-4 text-[14px] font-medium text-muted-foreground">{d.popular}</h3>
-                  <ul className="mt-2 grid grid-cols-4 gap-1.5" aria-label={d.popular}>
+                  <h3 className="mt-4 text-[14px] font-medium text-muted-foreground">{quickTitle}</h3>
+                  {mine.length > 0 && <p className="text-[13px] text-muted-foreground/80">{d.myLooksNote}</p>}
+                  <ul className="mt-2 grid grid-cols-4 gap-1.5" aria-label={quickTitle}>
                     {popular.map((effect) => (
                       <li key={effect.id}>
                         <LookButton effect={effect} big chosen={settings.look === effect.id} locked={locked(effect)} lockText={d.lockedLook} onChoose={() => setSettings({ ...settings, look: effect.id })} />

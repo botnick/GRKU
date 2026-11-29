@@ -33,6 +33,8 @@ export const en = {
   lookTitle: 'Choose a look',
   popular: 'Popular',
   allLooks: 'All looks',
+  myLooks: 'On my card',
+  myLooksNote: 'The looks you chose for your camera on the install page',
   search: 'Search looks',
   noLook: 'No look',
   showMore: 'Show more (${n})',
