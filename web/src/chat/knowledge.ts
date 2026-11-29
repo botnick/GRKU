@@ -161,7 +161,7 @@ export function buildKnowledge(sources: KnowledgeSources): Knowledge {
       text: [
         `GRKU ${sources.version}. ${t.description}`,
         `${t.landing.fact} ${t.riskText}`,
-        `Film looks: ${looks.length} in the library (${KIND_SUMMARY(looks)}). A package carries up to 40 looks to the camera. ${t.plus.lead}`,
+        `Film looks: ${looks.length} in the library (${KIND_SUMMARY(looks)}). A package carries up to 50 looks to the camera. ${t.plus.lead}`,
         'Supported cameras and firmware (the camera shows its version in MENU; other versions and older GR models are not supported):',
         ...cameraLines,
         'Pages: /install/ (pick looks, camera, modules, then write the SD card or download GRKU.zip), /guide/ (install guide), /develop/ (try every look and effect on your own photos in the browser, no camera needed), /recovery/ (camera stuck at startup), /terms/, /#plus (GRKU Plus), /docs/ (the user manual: every feature and setting, one page each). Support: support@grku.app.',

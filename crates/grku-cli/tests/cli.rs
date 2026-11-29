@@ -193,7 +193,7 @@ fn effect_compilation_is_independent_of_target_capacity() {
     let empty = tmp.path().join("empty");
     assert!(compile(&input, &empty).status.success());
     assert_eq!(fs::read_dir(empty).unwrap().count(), 0);
-    for index in 0..41 {
+    for index in 0..=grku_core::abi::MAX_COUNT {
         write_definition(&input, &format!("custom-{index:04}"));
     }
     let output = tmp.path().join("compiled");
@@ -205,9 +205,12 @@ fn effect_compilation_is_independent_of_target_capacity() {
     );
     assert_eq!(
         serde_json::from_slice::<Value>(&result.stdout).unwrap()["effects"],
-        41
+        grku_core::abi::MAX_COUNT + 1
     );
-    assert_eq!(fs::read_dir(&output).unwrap().count(), 41);
+    assert_eq!(
+        fs::read_dir(&output).unwrap().count(),
+        grku_core::abi::MAX_COUNT + 1
+    );
 
     let (build, _) = fixture(&tmp.path().join("package-input"));
     let archive = tmp.path().join("overflow.zip");
@@ -223,7 +226,8 @@ fn effect_compilation_is_independent_of_target_capacity() {
         text(&archive),
     ]);
     assert!(!result.status.success());
-    assert!(String::from_utf8_lossy(&result.stderr).contains("at most 40"));
+    assert!(String::from_utf8_lossy(&result.stderr)
+        .contains(&format!("at most {}", grku_core::abi::MAX_COUNT)));
     assert!(!archive.exists());
 }
 
@@ -440,6 +444,51 @@ fn package_targets_the_selected_camera() {
     ]);
     assert!(!output.status.success());
     assert!(!rejected.exists());
+}
+
+/// `grku effects native` writes the native looks of each camera into one directory, and a
+/// package holds only those of its camera.
+#[test]
+fn package_leaves_out_the_native_looks_of_other_cameras() {
+    let tmp = tempfile::tempdir().unwrap();
+    let source = tmp.path().join("source");
+    for id in [
+        "gr2-positive-film",
+        "gr2-positive-film-gr4",
+        "gr4-cinema-yellow",
+        "gr4-mono-solid",
+    ] {
+        write_definition(&source, id);
+    }
+    let effects = tmp.path().join("effects");
+    assert!(compile(&source, &effects).status.success());
+    let package = |camera: &str, targets: &[&str]| {
+        let zip = tmp.path().join(format!("{camera}.zip"));
+        let mut args = vec!["package", "--guide", GUIDE, "--camera", camera];
+        let builds: Vec<PathBuf> = targets.iter().map(|t| tmp.path().join(t)).collect();
+        for (target, build) in targets.iter().zip(&builds) {
+            write_build(build, target);
+        }
+        for build in &builds {
+            args.extend(["--build", text(build)]);
+        }
+        args.extend(["--effects", text(&effects), "--out", text(&zip)]);
+        success(&args);
+        let mut ids = grku_core::packaging::verify_package(&fs::read(&zip).unwrap())
+            .unwrap()
+            .effect_ids;
+        ids.sort();
+        ids
+    };
+    assert_eq!(
+        package("gr3", &["gr3-2.10", "gr3-2.21"]),
+        ["gr2-positive-film", "gr4-cinema-yellow", "gr4-mono-solid"]
+    );
+    let gr4 = grku_core::camera::GR4.targets();
+    assert_eq!(
+        package("gr4", &gr4),
+        ["gr2-positive-film-gr4", "gr4-mono-solid"]
+    );
 }
 
 #[test]

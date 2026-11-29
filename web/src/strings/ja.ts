@@ -20,7 +20,7 @@ export const ja: Strings = {
     lead: 'すべて無料でご利用いただけます。カメラ本体で10件を超えるルックを使用したい場合は、GRKUをサポートして枠を増やすか、今後も無料で追加される新しいルックをお待ちください。課金の強制は一切ありません。',
     getMore: 'ルックを追加',
     tierAll: 'すべて',
-    tierAllText: "既存・新作の全ルックを永続利用（カードには同時40件まで保存可能）",
+    tierAllText: "既存・新作の全ルックを永続利用（カードには同時50件まで保存可能）",
     tierSlots: '25スロット',
     tierSlotsText: 'カードに入れられるルックを10から25に拡張',
     tierPack: '1パック',
@@ -250,7 +250,7 @@ export const ja: Strings = {
   landing: {
     fact: '電源を入れて約 9 秒で読み込まれます。カードをフォーマットすればカメラは元どおりです。',
     shelf: 'フィルム棚',
-    shelfText: 'ライブラリ内の各ルックを専用パッケージで収録：Kodak、Fujifilm、Ilford、Agfa、CineStill、Harman、Lomography、Rollei、Polaroid、GRKUオリジナルの GR II Positive (GRKU)。カメラには最大40種類を登録可能。本ページからいつでも入れ替えできます。',
+    shelfText: 'ライブラリ内の各ルックを専用パッケージで収録：Kodak、Fujifilm、Ilford、Agfa、CineStill、Harman、Lomography、Rollei、Polaroid、GRKUオリジナルの GR II Positive (GRKU)。カメラには最大50種類を登録可能。本ページからいつでも入れ替えできます。',
     shelfAlt: '棚に並ぶ 145 個のフィルム箱',
     moduleListText: '各モジュールはカメラの GRKU メニューの 1 行です。使いたいものだけ入れます。',
     install: 'インストール',

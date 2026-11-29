@@ -21,7 +21,7 @@ GRKUは[BOTNICK](https://github.com/botnick)が手がける独立プロジェク
 
 撮影中に ADJ レバーを押し、6 番目の項目「GRKU」を選びます。GRKU のすべての機能はそこにあり、MENU の GRKU セクションにもあります。カメラの電源を切った後でも、ADJ は前回離れた行の GRKU の位置で再び開きます。
 
-- **フィルムルック**：実在するフィルムの 152 種類のルックで、カードには一度に 40 種類を保存できます。Kodak、Fujifilm、Ilford、CineStill、Lomography、Polaroid、Agfa、Harman、Rollei に加え、GR II のポジフィルムを再現した GRKU 独自の GR II Positive (GRKU)、そして無料で利用できる Provia や Classic Chrome から Acros までの FUJIFILM カメラの 10 種類のフィルムシミュレーションも収録しています。各ルックには実物のパッケージの色を模したフィルム箱のアイコンが付いています。Fn でルックを微調整でき、サイトから手持ちの LUT を読み込むこともできます。
+- **フィルムルック**：実在するフィルムの 152 種類のルックで、カードには一度に 50 種類を保存できます。Kodak、Fujifilm、Ilford、CineStill、Lomography、Polaroid、Agfa、Harman、Rollei に加え、GR II のポジフィルムを再現した GRKU 独自の GR II Positive (GRKU)、そして無料で利用できる Provia や Classic Chrome から Acros までの FUJIFILM カメラの 10 種類のフィルムシミュレーションも収録しています。各ルックには実物のパッケージの色を模したフィルム箱のアイコンが付いています。Fn でルックを微調整でき、サイトから手持ちの LUT を読み込むこともできます。
 - **レシピ**：カメラ全体のルックに名前を付けて保存したり、サイトから人気のレシピを取り込んだりして、フィルムルックまたは Image Control、粒状感、グロー、ホワイトバランス、補正、露出をアンドゥ付きで一度に切り替えます。
 - **フレーミング**：XPan、2.35:1、16:9、4:3、5:4、7:6、1:1、3:4。JPEG の切り抜きまたは構図枠線のみで表示します。**クロップ**：35、40、50、70 mm をライブビューで確認できます。
 - **構図ガイド**：9 分割、画面中央、黄金比、対角線、黄金螺旋、ダイナミックシンメトリー。
@@ -66,7 +66,7 @@ GRKU が表示されない場合は、`GRKU/REPORT.TXT`、`GRKU/BOOT.TXT`、`SCR
 
 ## GRKU Plus
 
-無料のサイトでは、任意の 10 種類のルックをカードに書き込めます。GRKU Plus は PromptPay による 1 回限りの支払いで、25 スロット、ブランドパック、またはすべて（40 スロットとすべてのルック）のロックを解除します。キーはメールで届き、すべてのデバイスで使用できます。このサービスは `services/plus` で動作し、カードを見ることは一切ありません。
+無料のサイトでは、任意の 10 種類のルックをカードに書き込めます。GRKU Plus は PromptPay による 1 回限りの支払いで、25 スロット、ブランドパック、またはすべて（50 スロットとすべてのルック）のロックを解除します。キーはメールで届き、すべてのデバイスで使用できます。このサービスは `services/plus` で動作し、カードを見ることは一切ありません。
 
 ## ソースからのビルド
 
@@ -85,7 +85,7 @@ grku package --build build/runtime --camera gr4 --effects build/effects-default 
 grku verify dist/GRKU-gr4.zip
 ```
 
-`build/effects` には 152 種類すべてのルックが入ります。パッケージには最大 40 種類しか入らないため、`python3 -I scripts/defaults.py build/effects build/effects-default` で `effects/defaults.txt` の 40 種類を選びます。パッケージには 10 個のモジュールを収録できるため、1 つを除外します（リリース版では Border を除外しています）。GR III の場合は、それぞれのファームウェアの `fwdc239b.bin` から `gr3-2.10` と `gr3-2.21` をビルドし、`--camera gr3` とそれぞれに対する `--build` を指定してパッケージします。GR IV のパッケージには `gr4-1.11`、`gr4-1.20`、`gr4-1.21` を含めます。その後、`python3 -I scripts/card.py write dist/GRKU-gr4.zip` でリーダーに入れたカードへパッケージを書き込みます。
+`build/effects` には 152 種類すべてのルックが入ります。パッケージには最大 50 種類しか入らないため、`python3 -I scripts/defaults.py build/effects build/effects-default` で `effects/defaults.txt` の 40 種類を選びます。パッケージには 10 個のモジュールを収録できるため、1 つを除外します（リリース版では Border を除外しています）。GR III の場合は、それぞれのファームウェアの `fwdc239b.bin` から `gr3-2.10` と `gr3-2.21` をビルドし、`--camera gr3` とそれぞれに対する `--build` を指定してパッケージします。GR IV のパッケージには `gr4-1.11`、`gr4-1.20`、`gr4-1.21` を含めます。その後、`python3 -I scripts/card.py write dist/GRKU-gr4.zip` でリーダーに入れたカードへパッケージを書き込みます。
 
 ## 貢献
 

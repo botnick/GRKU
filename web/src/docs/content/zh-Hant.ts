@@ -114,7 +114,7 @@ export const zhHant: DocsContent = {
       "blocks": [
         {
           "kind": "p",
-          "text": "GRKU 是 RICOH GR III、GR IIIx 和 GR IV 的免費 SD 卡擴充功能。你可以從超過 150 種底片風格中挑選，一張記憶卡最多可放 40 種，還包含日期浮水印、顆粒感與 XPan 寬幅構圖等配方與效果。"
+          "text": "GRKU 是 RICOH GR III、GR IIIx 和 GR IV 的免費 SD 卡擴充功能。你可以從超過 150 種底片風格中挑選，一張記憶卡最多可放 50 種，還包含日期浮水印、顆粒感與 XPan 寬幅構圖等配方與效果。"
         },
         {
           "kind": "p",
@@ -888,7 +888,7 @@ export const zhHant: DocsContent = {
         },
         {
           "kind": "p",
-          "text": "一張記憶卡最多可存放 40 種風格。你可以在 [安裝頁面](site:install) 挑選，也可以先在 [顯影頁面](site:develop) 用自己的照片試用每一種風格。詳見 [在網站上挑選風格](doc:looks)。"
+          "text": "一張記憶卡最多可存放 50 種風格。你可以在 [安裝頁面](site:install) 挑選，也可以先在 [顯影頁面](site:develop) 用自己的照片試用每一種風格。詳見 [在網站上挑選風格](doc:looks)。"
         },
         {
           "kind": "note",
@@ -1793,7 +1793,7 @@ export const zhHant: DocsContent = {
       ],
       "seo": "如何選擇底片風格並匯入 LUT 或 Lightroom 預設集",
       "lead": "為記憶卡挑選底片風格、搜尋片庫，並匯入自己的 LUT。",
-      "keywords": "片庫 挑選 風格 搜尋 欄位 免費 10 40 匯入 lut cube xmp lightroom preset 類型 負片 正片 黑白 library choose looks search slots free 10 40 import lut cube xmp lightroom preset kinds negative slide black and white",
+      "keywords": "片庫 挑選 風格 搜尋 欄位 免費 10 50 匯入 lut cube xmp lightroom preset 類型 負片 正片 黑白 library choose looks search slots free 10 50 import lut cube xmp lightroom preset kinds negative slide black and white",
       "blocks": [
         {
           "kind": "p",
@@ -1808,7 +1808,7 @@ export const zhHant: DocsContent = {
           "kind": "steps",
           "items": [
             "點選風格，在範例照片上查看效果。",
-            "勾選你想放進記憶卡的風格。10 款免費；一張記憶卡最多可放 40 款。",
+            "勾選你想放進記憶卡的風格。10 款免費；一張記憶卡最多可放 50 款。",
             "依名稱、品牌或類型搜尋，例如「portra」、「fuji」或「ขาวดำ」。長字稍微拼錯也沒關係。"
           ]
         },
@@ -1931,7 +1931,7 @@ export const zhHant: DocsContent = {
           "items": [
             "**25 slots**：記憶卡上可放 25 種自選風格，而不是 10 種。",
             "**One pack**：在免費槽位之外，加上單一底片系列的所有風格，例如 Kodak 彩色或黑白。",
-            "**Everything**：所有現有與新增風格，記憶卡單次可放 40 種，並解鎖完整 GRKU Studio。"
+            "**Everything**：所有現有與新增風格，記憶卡單次可放 50 種，並解鎖完整 GRKU Studio。"
           ]
         },
         {

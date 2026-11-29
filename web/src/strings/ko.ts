@@ -20,7 +20,7 @@ export const ko: Strings = {
     lead: '모든 기능을 무료로 이용할 수 있습니다. 카메라에서 10개보다 많은 룩을 사용하려면 GRKU를 후원하여 추가로 잠금 해제하거나, 무료로 계속 추가되는 새로운 룩을 기다려 주세요. 결제는 필수가 아닙니다.',
     getMore: '룩 더 보기',
     tierAll: '전체',
-    tierAllText: "기존 및 신규 룩 영구 제공, 카드당 한 번에 최대 40개 저장",
+    tierAllText: "기존 및 신규 룩 영구 제공, 카드당 한 번에 최대 50개 저장",
     tierSlots: '슬롯 25개',
     tierSlotsText: '10개 대신 원하는 룩 25개를 카드에',
     tierPack: '팩 하나',
@@ -250,7 +250,7 @@ export const ko: Strings = {
   landing: {
     fact: '전원을 켠 뒤 약 9초면 불러옵니다. 카드를 포맷하면 카메라는 원래대로입니다.',
     shelf: '필름 선반',
-    shelfText: '라이브러리의 각 필름 룩이 개별 박스로 제공됩니다: Kodak, Fujifilm, Ilford, Agfa, CineStill, Harman, Lomography, Rollei, Polaroid 및 GRKU 오리지널 GR II Positive (GRKU). 한 번에 최대 40개를 카메라에 담을 수 있으며, 이 페이지에서 언제든지 교체할 수 있습니다.',
+    shelfText: '라이브러리의 각 필름 룩이 개별 박스로 제공됩니다: Kodak, Fujifilm, Ilford, Agfa, CineStill, Harman, Lomography, Rollei, Polaroid 및 GRKU 오리지널 GR II Positive (GRKU). 한 번에 최대 50개를 카메라에 담을 수 있으며, 이 페이지에서 언제든지 교체할 수 있습니다.',
     shelfAlt: '선반 위의 필름 상자 145개',
     moduleListText: '각 모듈은 카메라 GRKU 메뉴의 한 줄입니다. 원하는 것만 설치하세요.',
     install: '설치하기',

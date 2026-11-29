@@ -22,7 +22,7 @@ export const en = {
     lead: 'Everything is free. To use more than ten looks on the camera, you can support GRKU to unlock more, or wait for new looks, which keep coming for free. Nothing is required.',
     getMore: 'More looks',
     tierAll: 'Everything',
-    tierAllText: 'Every look and every new one, yours for ever, up to 40 on the card at a time',
+    tierAllText: 'Every look and every new one, yours for ever, up to 50 on the card at a time',
     tierSlots: '25 slots',
     tierSlotsText: '25 looks of your choice on the card instead of 10',
     tierPack: 'One pack',
@@ -261,7 +261,7 @@ export const en = {
   landing: {
     fact: 'Loads about nine seconds after power-on. Format the card and the camera is stock again.',
     shelf: 'The film shelf',
-    shelfText: 'Every look in the library as its own box: Kodak, Fujifilm, Ilford, Agfa, CineStill, Harman, Lomography, Rollei, Polaroid, and GRKU\'s own GR II Positive (GRKU). A package carries 40 of them to the camera. Swap them any time from this page.',
+    shelfText: 'Every look in the library as its own box: Kodak, Fujifilm, Ilford, Agfa, CineStill, Harman, Lomography, Rollei, Polaroid, and GRKU\'s own GR II Positive (GRKU). A package carries 50 of them to the camera. Swap them any time from this page.',
     shelfAlt: '145 film boxes on shelves',
     moduleListText: 'Each module is one row of the GRKU menu on the camera. Install the ones you want.',
     install: 'Install',

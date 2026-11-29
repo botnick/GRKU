@@ -114,7 +114,7 @@ export const ko: DocsContent = {
       "blocks": [
         {
           "kind": "p",
-          "text": "GRKU는 RICOH GR III, GR IIIx, GR IV를 위한 무료 추가 기능입니다. 150가지가 넘는 필름 룩 중 하나를 고르고 카드 하나에 최대 40개까지 담을 수 있으며, 날짜 각인, 그레인, XPan 프레이밍 같은 레시피와 효과도 사용할 수 있습니다."
+          "text": "GRKU는 RICOH GR III, GR IIIx, GR IV를 위한 무료 추가 기능입니다. 150가지가 넘는 필름 룩 중 하나를 고르고 카드 하나에 최대 50개까지 담을 수 있으며, 날짜 각인, 그레인, XPan 프레이밍 같은 레시피와 효과도 사용할 수 있습니다."
         },
         {
           "kind": "p",
@@ -888,7 +888,7 @@ export const ko: DocsContent = {
         },
         {
           "kind": "p",
-          "text": "카드에는 룩을 최대 40개까지 담을 수 있습니다. [설치 페이지](site:install)에서 선택할 수 있으며, [현상 페이지](site:develop)에서 내 사진에 먼저 적용해 볼 수 있습니다. [사이트에서 룩 선택하기](doc:looks)를 참고하세요."
+          "text": "카드에는 룩을 최대 50개까지 담을 수 있습니다. [설치 페이지](site:install)에서 선택할 수 있으며, [현상 페이지](site:develop)에서 내 사진에 먼저 적용해 볼 수 있습니다. [사이트에서 룩 선택하기](doc:looks)를 참고하세요."
         },
         {
           "kind": "note",
@@ -1793,7 +1793,7 @@ export const ko: DocsContent = {
       ],
       "seo": "필름 룩 선택 방법과 LUT 또는 Lightroom 프리셋 가져오기",
       "lead": "카드에 넣을 필름 룩을 고르고 라이브러리를 검색하며 나만의 LUT을 가져오세요.",
-      "keywords": "라이브러리 룩 고르기 검색 슬롯 무료 10 40 가져오기 lut cube xmp lightroom 프리셋 종류 네거티브 슬라이드 흑백 library choose looks search slots free 10 40 import lut cube xmp lightroom preset kinds negative slide black and white",
+      "keywords": "라이브러리 룩 고르기 검색 슬롯 무료 10 50 가져오기 lut cube xmp lightroom 프리셋 종류 네거티브 슬라이드 흑백 library choose looks search slots free 10 50 import lut cube xmp lightroom preset kinds negative slide black and white",
       "blocks": [
         {
           "kind": "p",
@@ -1808,7 +1808,7 @@ export const ko: DocsContent = {
           "kind": "steps",
           "items": [
             "샘플 사진에서 보려면 룩을 눌러 보세요.",
-            "카드에 넣을 룩을 선택하세요. 10개는 무료이고, 카드 한 장에 최대 40개까지 들어갑니다.",
+            "카드에 넣을 룩을 선택하세요. 10개는 무료이고, 카드 한 장에 최대 50개까지 들어갑니다.",
             "이름, 브랜드, 종류로 검색해 보세요. 예를 들어 \"portra\", \"fuji\", \"ขาวดำ\"처럼 입력할 수 있어요. 긴 단어에 오타가 조금 있어도 괜찮아요."
           ]
         },
@@ -1931,7 +1931,7 @@ export const ko: DocsContent = {
           "items": [
             "**25 slots**: 10개 대신 원하는 룩 25개를 카드에 넣을 수 있습니다.",
             "**One pack**: 무료 슬롯에 더해 코닥 컬러나 흑백 같은 한 필름 계열의 모든 룩을 받습니다.",
-            "**Everything**: 기존 및 신규 룩 전체를 한 번에 40개까지 카드에 넣고, GRKU Studio의 모든 기능을 이용합니다."
+            "**Everything**: 기존 및 신규 룩 전체를 한 번에 50개까지 카드에 넣고, GRKU Studio의 모든 기능을 이용합니다."
           ]
         },
         {

@@ -460,7 +460,7 @@ static int read_plan(void)
         listed_status[i] = get32(entry + GRKU_PLANNED_STATUS);
         listed_choice[i] = get32(entry + GRKU_PLANNED_CHOICE);
         listed_record[i] = get32(entry + GRKU_PLANNED_RECORD);
-        if (listed_status[i] > EFFECT_UNREADABLE || listed_choice[i] >= EFFECT_CHOICE_VALUES ||
+        if (listed_status[i] > EFFECT_CODE_TAKEN || listed_choice[i] >= EFFECT_CHOICE_VALUES ||
             (listed_record[i] != EFFECTS_NO_RECORD && listed_record[i] >= count)) return STATUS_PLAN;
     }
     for (u32 i = 0; i < count; ++i) {

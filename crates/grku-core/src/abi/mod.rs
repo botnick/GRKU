@@ -183,12 +183,12 @@ const _: () = assert!(HOST_ICON_COUNT <= ICONS_PER_CHUNK);
 /// record of the registry array and an icon slot, about 10.5 KB of script
 /// memory. The registry holds only the header and the records, and they fit
 /// one array of 65536 words. The tail is an array of its own.
-pub const MAX_COUNT: usize = 40;
+pub const MAX_COUNT: usize = 50;
 /// The most effect files that GRKU lists, those with the smallest IDs
 /// (runtime/effects.h).
 pub const EFFECTS_LISTED: usize = 64;
 /// The chunk addresses that the header holds (`GRKU_HOST_ICON_CHUNKS`).
-pub const ICON_CHUNK_SLOTS: usize = 5;
+pub const ICON_CHUNK_SLOTS: usize = 6;
 
 /// The placeholder for the header address in ARM code. The installer replaces
 /// each literal word with this value by the address of the `registry` array.
