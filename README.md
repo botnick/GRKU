@@ -21,7 +21,7 @@ Photo in the screens: [Mobnoboka](https://commons.wikimedia.org/wiki/File:Oguchi
 
 Press the ADJ lever while shooting and pick the sixth entry, GRKU. Everything GRKU does is in there, and in the GRKU section of MENU. ADJ opens on GRKU again, on the row you left, also after you turn the camera off.
 
-- **Film Look**: 152 looks of real films, 40 on the card at a time. Kodak, Fujifilm, Ilford, CineStill, Lomography, Polaroid, Agfa, Harman and Rollei, plus GR II Positive (GRKU), GRKU's own look after the Positive Film of the GR II, and the ten film simulations of the FUJIFILM cameras, from Provia and Classic Chrome to Acros, which are free. Each look has a film-box icon in the colors of the real box. Fn adjusts a look; import your own LUT on the site.
+- **Film Look**: 152 looks of real films, 50 on the card at a time. Kodak, Fujifilm, Ilford, CineStill, Lomography, Polaroid, Agfa, Harman and Rollei, plus GR II Positive (GRKU), GRKU's own look after the Positive Film of the GR II, and the ten film simulations of the FUJIFILM cameras, from Provia and Classic Chrome to Acros, which are free. Each look has a film-box icon in the colors of the real box. Fn adjusts a look; import your own LUT on the site.
 - **Recipes**: save the whole look of the camera under a name, or bring popular recipes from the site, then switch Film Look or Image Control, grain, glow, white balance, corrections and exposure in one step, with Undo.
 - **Framing**: XPan, 2.35:1, 16:9, 4:3, 5:4, 7:6, 1:1, or 3:4, as a crop of the JPEG or as frame lines only. **Crop**: 35, 40, 50 or 70 mm (50 to 100 mm on GR IIIx), shown in the live view.
 - **Guides**: thirds, center, golden ratio, diagonals, golden spiral, dynamic symmetry.
@@ -66,7 +66,7 @@ If GRKU does not show up, send `GRKU/REPORT.TXT`, `GRKU/BOOT.TXT` and `SCRIPT/GR
 
 ## GRKU Plus
 
-The free site writes any 10 looks to the card. GRKU Plus is a one-time payment by PromptPay that unlocks 25 slots, a brand pack, or everything (40 slots and every look). The key arrives by email and works on every device. The service runs in `services/plus`; it never sees your card.
+The free site writes any 10 looks to the card. GRKU Plus is a one-time payment by PromptPay that unlocks 25 slots, a brand pack, or everything (50 slots and every look). The key arrives by email and works on every device. The service runs in `services/plus`; it never sees your card.
 
 ## Build from source
 
@@ -85,7 +85,7 @@ grku package --build build/runtime --camera gr4 --effects build/effects-default 
 grku verify dist/GRKU-gr4.zip
 ```
 
-`build/effects` holds all 152 looks; a package carries at most 40, so `python3 -I scripts/defaults.py build/effects build/effects-default` picks the 40 of `effects/defaults.txt`. A package holds ten modules, so leave one out (the release leaves out Border). For the GR III, build `gr3-2.10` and `gr3-2.21`, each from the `fwdc239b.bin` of its firmware, and package with `--camera gr3` and a `--build` for each; the GR IV package takes `gr4-1.11`, `gr4-1.20` and `gr4-1.21`. Then `python3 -I scripts/card.py write dist/GRKU-gr4.zip` puts the package on a card in a reader.
+`build/effects` holds all 152 looks; a package carries at most 50, so `python3 -I scripts/defaults.py build/effects build/effects-default` picks the 40 of `effects/defaults.txt`. A package holds ten modules, so leave one out (the release leaves out Border). For the GR III, build `gr3-2.10` and `gr3-2.21`, each from the `fwdc239b.bin` of its firmware, and package with `--camera gr3` and a `--build` for each; the GR IV package takes `gr4-1.11`, `gr4-1.20` and `gr4-1.21`. Then `python3 -I scripts/card.py write dist/GRKU-gr4.zip` puts the package on a card in a reader.
 
 ## Contributing
 

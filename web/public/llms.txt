@@ -24,7 +24,7 @@ How it works: choose film looks and modules on the site, write them to the SD ca
 - Cameras: RICOH GR III, GR III HDF, GR IIIx, GR IIIx HDF, GR IV, GR IV HDF, GR IV Monochrome
 - Firmware: GR III 2.10, 2.20, 2.21; GR IIIx 1.60, 1.70, 1.71; GR IV 1.11, 1.20, 1.21; GR IV Monochrome 1.00, 1.10, 1.11
 - Install: no firmware change; files on the SD card only; remove the card or the files to go back
-- A card holds 40 film looks at a time from a library of 145; recipes save a look with its settings and the mode dial U1 to U3 can hold them
+- A card holds 50 film looks at a time from a library of 145; recipes save a look with its settings and the mode dial U1 to U3 can hold them
 - Free: every look previews free and ten looks go on the card free; GRKU Plus is optional
 - Popular looks: Kodak Portra 400, Gold 200, Ektar 100, Tri-X, Fujifilm Classic Chrome, Classic Neg, Velvia, Acros, CineStill 800T, RICOH Positive Film
 - Modules: Framing (XPan 65:24, 16:9, 1:1 and more), Crop (35, 40, 50, 70 mm; 50 to 100 mm on GR IIIx), Date Imprint, Glow, Light Leak, Diffusion, Grain, Border, Recipes

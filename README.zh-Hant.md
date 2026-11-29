@@ -21,7 +21,7 @@ GRKU 是由 [BOTNICK](https://github.com/botnick) 開發的獨立專案，優先
 
 拍攝時按下 ADJ 撥桿，選擇第 6 項 GRKU。GRKU 的所有功能都在這裡，以及 MENU 中的 GRKU 小節。ADJ 會再次開啟在 GRKU 上，並停留在你離開時的那一行，即使關機後也是如此。
 
-- **Film Look**：152 種真實底片風格，記憶卡中一次可存放 40 種。Kodak、Fujifilm、Ilford、CineStill、Lomography、Polaroid、Agfa、Harman 與 Rollei，再加上 GRKU 仿照 GR II 正片風格自製的 GR II Positive (GRKU) 風格，以及 FUJIFILM 相機的十種免費底片模擬，從 Provia、Classic Chrome 到 Acros。每種風格都有採用真實底片盒配色的底片盒圖示。按下 Fn 可微調風格；也可以在網站上匯入自己的 LUT。
+- **Film Look**：152 種真實底片風格，記憶卡中一次可存放 50 種。Kodak、Fujifilm、Ilford、CineStill、Lomography、Polaroid、Agfa、Harman 與 Rollei，再加上 GRKU 仿照 GR II 正片風格自製的 GR II Positive (GRKU) 風格，以及 FUJIFILM 相機的十種免費底片模擬，從 Provia、Classic Chrome 到 Acros。每種風格都有採用真實底片盒配色的底片盒圖示。按下 Fn 可微調風格；也可以在網站上匯入自己的 LUT。
 - **Recipes**：將整套相機風格命名儲存，或從網站載入熱門配方，即可一次切換 Film Look 或 Image Control、顆粒、光暈、白平衡、校正與曝光，並支援還原。
 - **Framing**：XPan、2.35:1、16:9、4:3、5:4、7:6、1:1 或 3:4，可裁切 JPEG，也可僅顯示框線。**Crop**：35、40、50 或 70 mm，具備即時預覽。
 - **Guides**：三分法、中心、黃金分割、對角線、黃金螺旋、動態對稱。
@@ -66,7 +66,7 @@ GRKU 自身的修改已於韌體 1.11 的 GR IV 上實際執行過。GR III 與 
 
 ## GRKU Plus
 
-免費版網站可寫入任 10 種風格至記憶卡。GRKU Plus 是一次性以 PromptPay 付費的方案，可解鎖 25 個槽位、品牌包，或全部內容（40 個槽位與所有風格）。金鑰會以電子郵件寄出，可在所有裝置上使用。此服務於 `services/plus` 執行；絕不會存取你的記憶卡。
+免費版網站可寫入任 10 種風格至記憶卡。GRKU Plus 是一次性以 PromptPay 付費的方案，可解鎖 25 個槽位、品牌包，或全部內容（50 個槽位與所有風格）。金鑰會以電子郵件寄出，可在所有裝置上使用。此服務於 `services/plus` 執行；絕不會存取你的記憶卡。
 
 ## 從原始碼建置
 
@@ -85,7 +85,7 @@ grku package --build build/runtime --camera gr4 --effects build/effects-default 
 grku verify dist/GRKU-gr4.zip
 ```
 
-`build/effects` 包含全部 152 種風格；一個安裝包最多只能放入 40 種，因此用 `python3 -I scripts/defaults.py build/effects build/effects-default` 選出 `effects/defaults.txt` 的 40 種。一個安裝包可容納十個模組，因此請略過一個（正式發布版略過了 Border）。GR III 請分別從其韌體的 `fwdc239b.bin` 建置 `gr3-2.10` 與 `gr3-2.21`，並以 `--camera gr3` 以及為各版本加上 `--build` 來打包；GR IV 安裝包則納入 `gr4-1.11`、`gr4-1.20` 與 `gr4-1.21`。接著以 `python3 -I scripts/card.py write dist/GRKU-gr4.zip` 將安裝包寫入讀卡機中的記憶卡。
+`build/effects` 包含全部 152 種風格；一個安裝包最多只能放入 50 種，因此用 `python3 -I scripts/defaults.py build/effects build/effects-default` 選出 `effects/defaults.txt` 的 40 種。一個安裝包可容納十個模組，因此請略過一個（正式發布版略過了 Border）。GR III 請分別從其韌體的 `fwdc239b.bin` 建置 `gr3-2.10` 與 `gr3-2.21`，並以 `--camera gr3` 以及為各版本加上 `--build` 來打包；GR IV 安裝包則納入 `gr4-1.11`、`gr4-1.20` 與 `gr4-1.21`。接著以 `python3 -I scripts/card.py write dist/GRKU-gr4.zip` 將安裝包寫入讀卡機中的記憶卡。
 
 ## 參與貢獻
 

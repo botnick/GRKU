@@ -114,7 +114,7 @@ export const zhHans: DocsContent = {
       "blocks": [
         {
           "kind": "p",
-          "text": "GRKU 是适用于 RICOH GR III、GR IIIx 和 GR IV 的免费扩展。你可以从 150 多种胶片风格中挑选，单张卡最多存 40 种，还支持日期水印、颗粒感和 XPan 宽幅等配方与效果。"
+          "text": "GRKU 是适用于 RICOH GR III、GR IIIx 和 GR IV 的免费扩展。你可以从 150 多种胶片风格中挑选，单张卡最多存 50 种，还支持日期水印、颗粒感和 XPan 宽幅等配方与效果。"
         },
         {
           "kind": "p",
@@ -888,7 +888,7 @@ export const zhHans: DocsContent = {
         },
         {
           "kind": "p",
-          "text": "一张卡最多可存放 40 种风格。你可以在[安装页面](site:install)中选择它们，也可以先在[显影页面](site:develop)上用自己的照片试用。请参阅[在网站上选择风格](doc:looks)。"
+          "text": "一张卡最多可存放 50 种风格。你可以在[安装页面](site:install)中选择它们，也可以先在[显影页面](site:develop)上用自己的照片试用。请参阅[在网站上选择风格](doc:looks)。"
         },
         {
           "kind": "note",
@@ -1793,7 +1793,7 @@ export const zhHans: DocsContent = {
       ],
       "seo": "如何选择胶片效果以及导入 LUT 或 Lightroom 预设",
       "lead": "挑选要存入存储卡的胶片风格、搜索片库，并导入自己的 LUT。",
-      "keywords": "片库 选择风格 搜索 槽位 免费 10 40 导入 lut cube xmp lightroom 预设 类型 负片 反转片 黑白 library choose looks search slots free 10 40 import lut cube xmp lightroom preset kinds negative slide black and white",
+      "keywords": "片库 选择风格 搜索 槽位 免费 10 50 导入 lut cube xmp lightroom 预设 类型 负片 反转片 黑白 library choose looks search slots free 10 50 import lut cube xmp lightroom preset kinds negative slide black and white",
       "blocks": [
         {
           "kind": "p",
@@ -1808,7 +1808,7 @@ export const zhHans: DocsContent = {
           "kind": "steps",
           "items": [
             "轻点某个风格，查看它在样张上的效果。",
-            "勾选你想放进存储卡的胶片风格。10 款免费，一张卡最多可放 40 款。",
+            "勾选你想放进存储卡的胶片风格。10 款免费，一张卡最多可放 50 款。",
             "按名称、品牌或类型搜索，例如“portra”、“fuji”或“ขาวดำ”。长词稍微拼错也没关系。"
           ]
         },
@@ -1931,7 +1931,7 @@ export const zhHans: DocsContent = {
           "items": [
             "**25 个槽位**：卡上可存放自选的 25 个效果，而不是 10 个。",
             "**单个组合包**：在免费槽位之外，解锁某一胶片系列的全部效果（例如柯达彩色或黑白）。",
-            "**全部内容**：解锁所有效果以及未来的新效果，卡上可同时存放 40 个，并解锁 GRKU Studio 的全部功能。"
+            "**全部内容**：解锁所有效果以及未来的新效果，卡上可同时存放 50 个，并解锁 GRKU Studio 的全部功能。"
           ]
         },
         {

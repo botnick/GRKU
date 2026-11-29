@@ -21,7 +21,7 @@ GRKU 是由 [BOTNICK](https://github.com/botnick) 开发的独立项目，最初
 
 拍摄时按下 ADJ 拨杆，选择第 6 项 GRKU。GRKU 的所有功能都在这里，以及 MENU 的 GRKU 小节中。再次按下 ADJ 时仍会停留在 GRKU 上，并停留在你离开时的那一行，即使关机后再开也是如此。
 
-- **Film Look**：152 种真实胶片风格，卡上一次最多 40 种。Kodak、Fujifilm、Ilford、CineStill、Lomography、Polaroid、Agfa、Harman 和 Rollei，以及源自 GR II 正片（Positive Film）的 GRKU 专属 GR II Positive (GRKU) 风格，还有富士相机的十款胶片模拟（从 Provia、Classic Chrome 到 Acros，均可免费使用）。每种风格都有采用真实胶卷盒配色的胶片盒图标。按 Fn 键可调整风格；也可以在网站上导入自己的 LUT。
+- **Film Look**：152 种真实胶片风格，卡上一次最多 50 种。Kodak、Fujifilm、Ilford、CineStill、Lomography、Polaroid、Agfa、Harman 和 Rollei，以及源自 GR II 正片（Positive Film）的 GRKU 专属 GR II Positive (GRKU) 风格，还有富士相机的十款胶片模拟（从 Provia、Classic Chrome 到 Acros，均可免费使用）。每种风格都有采用真实胶卷盒配色的胶片盒图标。按 Fn 键可调整风格；也可以在网站上导入自己的 LUT。
 - **Recipes**：将相机的整套风格以名称保存，或从网站载入热门配方，然后一键切换 Film Look 或 Image Control、颗粒、光晕、白平衡、校正与曝光，并支持撤销。
 - **Framing**：XPan、2.35:1、16:9、4:3、5:4、7:6、1:1 或 3:4，可直接裁切 JPEG，也可仅显示框线。**Crop**：35、40、50 或 70 mm，带有实时取景。
 - **Guides**：三分法、中心、黄金分割、对角线、黄金螺旋、动态对称。
@@ -66,7 +66,7 @@ GRKU 自身的修改已在固件 1.11 的 GR IV 上运行通过。GR III 与 GR 
 
 ## GRKU Plus
 
-免费网站可将任意 10 种风格写入存储卡。GRKU Plus 是通过 PromptPay 进行的一次性付款，可解锁 25 个卡位、品牌包或全部内容（40 个卡位和所有风格）。密钥会通过电子邮件发送，并可在所有设备上使用。该服务运行在 `services/plus` 中；它绝不会接触到您的存储卡。
+免费网站可将任意 10 种风格写入存储卡。GRKU Plus 是通过 PromptPay 进行的一次性付款，可解锁 25 个卡位、品牌包或全部内容（50 个卡位和所有风格）。密钥会通过电子邮件发送，并可在所有设备上使用。该服务运行在 `services/plus` 中；它绝不会接触到您的存储卡。
 
 ## 从源码构建
 
@@ -85,7 +85,7 @@ grku package --build build/runtime --camera gr4 --effects build/effects-default 
 grku verify dist/GRKU-gr4.zip
 ```
 
-`build/effects` 包含全部 152 个效果；一个安装包最多带 40 个，因此用 `python3 -I scripts/defaults.py build/effects build/effects-default` 挑出 `effects/defaults.txt` 里的 40 个。一个安装包可容纳十个模块，所以需要省去一个（发布版本省去了 Border）。对于 GR III，分别从对应固件的 `fwdc239b.bin` 构建 `gr3-2.10` 和 `gr3-2.21`，并使用 `--camera gr3` 以及为每一个构建传入 `--build` 来打包；GR IV 安装包则包含 `gr4-1.11`、`gr4-1.20` 和 `gr4-1.21`。然后 `python3 -I scripts/card.py write dist/GRKU-gr4.zip` 即可将安装包写入读卡器中的存储卡。
+`build/effects` 包含全部 152 个效果；一个安装包最多带 50 个，因此用 `python3 -I scripts/defaults.py build/effects build/effects-default` 挑出 `effects/defaults.txt` 里的 40 个。一个安装包可容纳十个模块，所以需要省去一个（发布版本省去了 Border）。对于 GR III，分别从对应固件的 `fwdc239b.bin` 构建 `gr3-2.10` 和 `gr3-2.21`，并使用 `--camera gr3` 以及为每一个构建传入 `--build` 来打包；GR IV 安装包则包含 `gr4-1.11`、`gr4-1.20` 和 `gr4-1.21`。然后 `python3 -I scripts/card.py write dist/GRKU-gr4.zip` 即可将安装包写入读卡器中的存储卡。
 
 ## 参与贡献
 

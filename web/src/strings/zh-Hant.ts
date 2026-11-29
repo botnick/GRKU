@@ -20,7 +20,7 @@ export const zhHant: Strings = {
     lead: '所有功能皆可免費使用。若想在相機中使用超過 10 款外觀，您可以贊助 GRKU 以解鎖更多名額，或是等待持續推出的免費新外觀。無任何強制費用。',
     getMore: '更多風格',
     tierAll: '全部',
-    tierAllText: "收錄現有與未來所有底片風格，永久擁有；記憶卡每次最多存放 40 款",
+    tierAllText: "收錄現有與未來所有底片風格，永久擁有；記憶卡每次最多存放 50 款",
     tierSlots: '25 個名額',
     tierSlotsText: '記憶卡上可存放自選的 25 種風格，而非 10 種',
     tierPack: '單一組合',
@@ -250,7 +250,7 @@ export const zhHant: Strings = {
   landing: {
     fact: '開機約九秒後載入。格式化記憶卡，相機就回到原樣。',
     shelf: '底片架',
-    shelfText: '資料庫中的每種風格皆為獨立包裝：Kodak、Fujifilm、Ilford、Agfa、CineStill、Harman、Lomography、Rollei、Polaroid，以及 GRKU 專屬的 GR II Positive (GRKU)。每個套件可載入 40 組風格至相機，並可隨時在此頁面進行更換。',
+    shelfText: '資料庫中的每種風格皆為獨立包裝：Kodak、Fujifilm、Ilford、Agfa、CineStill、Harman、Lomography、Rollei、Polaroid，以及 GRKU 專屬的 GR II Positive (GRKU)。每個套件可載入 50 組風格至相機，並可隨時在此頁面進行更換。',
     shelfAlt: '架上的 145 個底片盒',
     moduleListText: '每個模組是相機 GRKU 選單裡的一列。只裝你想要的。',
     install: '開始安裝',

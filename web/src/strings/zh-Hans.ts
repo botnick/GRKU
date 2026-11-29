@@ -20,7 +20,7 @@ export const zhHans: Strings = {
     lead: '所有内容均可免费使用。如需在相机中使用十款以上的色彩风格，您可以支持 GRKU 解锁更多，或等待持续免费推出的新风格。全凭自愿，无需强制付费。',
     getMore: '更多风格',
     tierAll: '全部',
-    tierAllText: "永久解锁全部现有与新增胶片预设，单张存储卡同时最多可载入 40 款",
+    tierAllText: "永久解锁全部现有与新增胶片预设，单张存储卡同时最多可载入 50 款",
     tierSlots: '25 槽位',
     tierSlotsText: '存储卡上可自选 25 种风格，替代原来的 10 种',
     tierPack: '单包',
@@ -250,7 +250,7 @@ export const zhHans: Strings = {
   landing: {
     fact: '开机约九秒后载入。格式化存储卡，相机就回到原样。',
     shelf: '胶片架',
-    shelfText: '库中的每款色彩风格均拥有独立包装盒：Kodak、Fujifilm、Ilford、Agfa、CineStill、Harman、Lomography、Rollei、Polaroid 以及 GRKU 独创的 GR II Positive (GRKU)。单个配置包最多可向相机传输 40 款色彩风格，且随时可在此页面进行更换。',
+    shelfText: '库中的每款色彩风格均拥有独立包装盒：Kodak、Fujifilm、Ilford、Agfa、CineStill、Harman、Lomography、Rollei、Polaroid 以及 GRKU 独创的 GR II Positive (GRKU)。单个配置包最多可向相机传输 50 款色彩风格，且随时可在此页面进行更换。',
     shelfAlt: '架子上的 145 个胶片盒',
     moduleListText: '每个模块是相机 GRKU 菜单里的一行。只装你想要的。',
     install: '开始安装',

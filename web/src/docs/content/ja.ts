@@ -114,7 +114,7 @@ export const ja: DocsContent = {
       "blocks": [
         {
           "kind": "p",
-          "text": "GRKUはRICOH GR III、GR IIIx、GR IV向けの無料アドオンです。150種類以上のフィルムルックから選び、1枚のカードに最大40個まで保存できます。日付印字や粒状感、XPan比率などのレシピや効果も使えます。"
+          "text": "GRKUはRICOH GR III、GR IIIx、GR IV向けの無料アドオンです。150種類以上のフィルムルックから選び、1枚のカードに最大50個まで保存できます。日付印字や粒状感、XPan比率などのレシピや効果も使えます。"
         },
         {
           "kind": "p",
@@ -888,7 +888,7 @@ export const ja: DocsContent = {
         },
         {
           "kind": "p",
-          "text": "カードには最大40個のルックを入れられます。[インストールページ](site:install)で選び、[現像ページ](site:develop)で自分の写真に試すこともできます。[サイトでルックを選ぶ](doc:looks)をご覧ください。"
+          "text": "カードには最大50個のルックを入れられます。[インストールページ](site:install)で選び、[現像ページ](site:develop)で自分の写真に試すこともできます。[サイトでルックを選ぶ](doc:looks)をご覧ください。"
         },
         {
           "kind": "note",
@@ -1793,7 +1793,7 @@ export const ja: DocsContent = {
       ],
       "seo": "フィルムルックの選び方とLUTまたはLightroomプリセットの読み込み",
       "lead": "カードに入れるフィルムルックを選び、ライブラリを検索して、自分のLUTを読み込みます。",
-      "keywords": "ライブラリ ルックを選ぶ 検索 スロット 無料 10 40 読み込み lut cube xmp lightroom プリセット 種類 ネガ リバーサル 白黒 library choose looks search slots free 10 40 import lut cube xmp lightroom preset kinds negative slide black and white",
+      "keywords": "ライブラリ ルックを選ぶ 検索 スロット 無料 10 50 読み込み lut cube xmp lightroom プリセット 種類 ネガ リバーサル 白黒 library choose looks search slots free 10 50 import lut cube xmp lightroom preset kinds negative slide black and white",
       "blocks": [
         {
           "kind": "p",
@@ -1808,7 +1808,7 @@ export const ja: DocsContent = {
           "kind": "steps",
           "items": [
             "ルックをタップすると、サンプル写真での仕上がりを確認できます。",
-            "カードに入れたいルックにチェックを入れます。10個までは無料、カードには最大40個まで入れられます。",
+            "カードに入れたいルックにチェックを入れます。10個までは無料、カードには最大50個まで入れられます。",
             "名前やメーカー、種類で検索できます（例：「portra」「fuji」「ขาวดำ」）。長い単語の少しの入力ミスなら、そのままでも検索できます。"
           ]
         },
@@ -1931,7 +1931,7 @@ export const ja: DocsContent = {
           "items": [
             "**25 slots**：10個ではなく、好きなルックを25個カードに入れられます。",
             "**One pack**：Kodakカラーやモノクロなど、1つのフィルム系統の全ルックを無料枠に加えて追加できます。",
-            "**Everything**：すべてのルックと新作ルック、一度に40個までカードに入れられる枠、そしてGRKU Studioのすべてが使えます。"
+            "**Everything**：すべてのルックと新作ルック、一度に50個までカードに入れられる枠、そしてGRKU Studioのすべてが使えます。"
           ]
         },
         {
