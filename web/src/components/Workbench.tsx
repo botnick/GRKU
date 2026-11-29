@@ -415,9 +415,14 @@ export function Workbench({
     const first = added[0];
     if (!first) return false;
     for (const effect of added) onImport(effect);
+    // An unlock also gives the copies of a look for other cameras (GR II Positive). They take no
+    // room here: a change of camera checks the copy in place of this one.
+    const usable = added.filter(
+      (effect) => effect.imported.kind !== 'native' || nativeLooks.some((look) => look.id === effect.id),
+    );
     const { selection: next, full: noRoom } = selectImport(
       checked,
-      added.map((effect) => effect.id),
+      usable.map((effect) => effect.id),
       importFit(first.imported),
     );
     if (next !== checked) onSelectionChange(next);

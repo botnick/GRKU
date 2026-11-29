@@ -10,6 +10,7 @@ import {
   NATIVE_LOOKS,
   nativeLooksFor,
   nativeProblem,
+  selectionForCamera,
   takesNativeLooks,
 } from './native';
 
@@ -57,6 +58,16 @@ describe('importsForCamera', () => {
     const color = (camera: string) => nativeLooksFor(camera).filter((look) => !look.monochrome);
     expect(ids(missingNativeLooks(imported.slice(2, 3), color('gr3')))).toEqual(['gr4-cinema-yellow', 'gr2-positive-film']);
     expect(ids(missingNativeLooks(imported.slice(0, 1), color('gr4')))).toEqual(['gr2-positive-film-gr4']);
+  });
+});
+
+describe('selectionForCamera', () => {
+  it('keeps GR II Positive checked across a change of camera', () => {
+    const gr3 = new Set(['lut-a', 'gr2-positive-film', 'gr4-cinema-yellow', 'gr4-mono-solid']);
+    const gr4 = selectionForCamera(gr3, 'gr4');
+    expect([...gr4]).toEqual(['lut-a', 'gr2-positive-film-gr4', 'gr4-cinema-yellow', 'gr4-mono-solid']);
+    expect([...selectionForCamera(gr4, 'gr3x')]).toEqual([...gr3]);
+    expect(selectionForCamera(gr3, 'gr3x')).toBe(gr3);
   });
 });
 
