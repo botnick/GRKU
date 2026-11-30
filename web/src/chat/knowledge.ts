@@ -214,13 +214,13 @@ export function buildKnowledge(sources: KnowledgeSources): Knowledge {
     {
       id: 'plus',
       title: 'GRKU Plus and prices',
-      tags: ['plus', 'price', 'cost', 'pay', 'buy', 'free', 'paid', 'money', 'เสียเงิน', 'ค่าใช้จ่าย', 'แพง', 'กี่บาท', '199', '299', '49', '79', 'key', 'promptpay', 'truemoney', 'refund', 'slot', 'pack', 'baht', '฿', 'ราคา', 'จ่าย', 'ซื้อ', 'ฟรี', 'คีย์', 'โอน', 'สลิป', 'คืนเงิน', 'แพ็ก', 'บาท', '价格', '價格', '免费', '免費', '料金', '無料', '가격', '무료'],
+      tags: ['plus', 'price', 'cost', 'pay', 'buy', 'free', 'paid', 'money', 'เสียเงิน', 'ค่าใช้จ่าย', 'แพง', 'กี่บาท', '199', '299', '49', '79', 'key', 'promptpay', 'truemoney', 'crypto', 'usdt', 'usdc', 'คริปโต', 'refund', 'slot', 'pack', 'baht', '฿', 'ราคา', 'จ่าย', 'ซื้อ', 'ฟรี', 'คีย์', 'โอน', 'สลิป', 'คืนเงิน', 'แพ็ก', 'บาท', '价格', '價格', '免费', '免費', '料金', '無料', '가격', '무료'],
       text: [
         t.plus.lead,
         `Free: every look previews free on the site; any ${FREE_SLOTS} looks of the library go on the card free; every module, recipes, and the Develop page are free. ${freeLooks} camera looks (FUJIFILM film simulations and RICOH's own) are in no pack.`,
         `Tiers, one-time payment, in Thai baht. Launch prices through ${lastLaunchDay} (Thai time): Everything ${LAUNCH_PRICES.plus} (all ${looks.length} looks of the library and every new one: ${t.plus.tierAllText}), 25 slots ${LAUNCH_PRICES.slots25} (${t.plus.tierSlotsText}), one pack ${LAUNCH_PRICES['pack:kodak']} each (${t.plus.tierPackText}). From ${regularFrom}: Everything ${REGULAR_PRICES.plus}, 25 slots ${REGULAR_PRICES.slots25}, one pack ${REGULAR_PRICES['pack:kodak']}. Earlier payments count toward Everything and 25 slots.`,
         `Packs: ${PACKS.map((pack) => `${t.plus.packs[pack]} (${counts[pack]} looks)`).join(', ')}.`,
-        `Any purchase also opens ${t.plus.studioFull}. Payment: PromptPay QR from any Thai bank app, or a TrueMoney gift link; upload the slip and the looks unlock at once. The key comes by email and works on every device ("I have a key" on the site).`,
+        `Any purchase also opens ${t.plus.studioFull}. Payment: PromptPay QR from any Thai bank app, or a TrueMoney gift link, or USDT/USDC when the payment sheet offers it (the sheet shows the networks, the added fee, and the exact amount; send exactly that; no slip); upload the slip and the looks unlock at once. The key comes by email and works on every device ("I have a key" on the site).`,
         markdownSections(sources.terms, ['Refunds']),
       ].join('\n'),
     },

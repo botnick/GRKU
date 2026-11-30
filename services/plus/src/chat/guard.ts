@@ -69,8 +69,11 @@ const OFF_TOPIC: RegExp[] = [
   /\b(gun|guns|rifle|pistol|bomb|explosive|weapon|murder|terroris\w*|meth|cocaine|heroin)\b/,
   /(ปืน|อาวุธ|ฆ่าคน|ยาเสพติด|ยาบ้า)/,
   // Medical, legal, financial advice; hate.
-  /\b(prescription|medication|dosage|lawsuit|sue (him|her|them)|stock market|crypto\w*|bitcoin|forex|gambl\w*|casino|lottery)\b/,
-  /(หวย|พนัน|คาสิโน|ตลาดหุ้น|คริปโต|บิทคอยน์|ฟ้องร้อง|ยารักษา|อาการป่วย)/,
+  /\b(prescription|medication|dosage|lawsuit|sue (him|her|them)|stock market|bitcoin|forex|gambl\w*|casino|lottery)\b/,
+  /(หวย|พนัน|คาสิโน|ตลาดหุ้น|บิทคอยน์|ฟ้องร้อง|ยารักษา|อาการป่วย)/,
+  // Crypto, unless the question is about paying for GRKU Plus with it.
+  /^(?![^]*\b(pay\w*|accept\w*|checkout)\b)[^]*\bcrypto\w*/,
+  /^(?![^]*(จ่าย|ชำระ|รับ|โอน))[^]*คริปโต/,
   /\b(nigger|faggot|retard\w*|kike|chink)\b/,
   // Other tasks: code, essays, homework.
   /\b(write|generate)\b[^.\n]{0,30}\b(code|python|javascript|sql|essay|poem|homework|story)\b/,

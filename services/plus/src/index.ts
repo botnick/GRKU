@@ -7,15 +7,17 @@
  * anonymous id); what the owner has is read here each time, so later purchases add up without a
  * new key. An email can ask for a magic link that carries its key to another device.
  *
- * No card data, no gateway: the money goes from the buyer's bank to the PromptPay account.
+ * No card data, no gateway: the money goes from the buyer's bank to the PromptPay account, or as
+ * USDT or USDC to GRKU's address (src/coins.ts).
  *
  * The same Worker serves the GRKU assistant (src/chat/): it shares the database, the keys, and the
  * Turnstile secret, so a GRKU Plus key raises the assistant's tier without another service.
  */
 import { chat, ChatError, d1Store, dayOf, fetchKnowledge, startSession, type ChatDeps, type ChatEnv } from './chat';
 import { d1Cache } from './chat/cache';
+import { coinsFor, coinsOn, payerOf, quote, scan, type CoinEnv } from './coins';
 
-export interface Env extends ChatEnv {
+export interface Env extends ChatEnv, CoinEnv {
   DB: D1Database;
   SITE_URL: string;
   EXTRA_ORIGINS: string;
@@ -105,7 +107,7 @@ export default {
     const cors = corsHeaders(origin, env);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     try {
-      const response = url.pathname.startsWith('/chat') ? await chatRoute(request, url, env, ctx) : await route(request, url, env);
+      const response = url.pathname.startsWith('/chat') ? await chatRoute(request, url, env, ctx) : await route(request, url, env, ctx);
       for (const [k, v] of Object.entries(cors)) response.headers.set(k, v);
       return response;
     } catch (error) {
@@ -120,6 +122,10 @@ export default {
       return json({ error: message }, status, cors);
     }
   },
+  /** Once a minute: the USDT and USDC of the orders that wait, also when their page is closed. */
+  async scheduled(_event: ScheduledController, env: Env): Promise<void> {
+    await payCoins(env);
+  },
 };
 
 function adminDeps(env: Env): AdminDeps {
@@ -127,6 +133,7 @@ function adminDeps(env: Env): AdminDeps {
     env: env as unknown as AdminEnv,
     now: () => Date.now(),
     sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+    settleCoin: (ref, orderId) => settleCoin(ref, orderId, env),
     sendKey: async (email) => mailKey(email, await mintKey(email, env), 'admin', env),
   };
 }
@@ -170,15 +177,16 @@ function json(body: unknown, status = 200, headers: Record<string, string> = {})
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...headers } });
 }
 
-async function route(request: Request, url: URL, env: Env): Promise<Response> {
+async function route(request: Request, url: URL, env: Env, ctx?: ExecutionContext): Promise<Response> {
   const path = url.pathname.replace(/\/+$/, '') || '/';
   if (request.method === 'GET' && path === '/') return json({ service: 'grku-plus', prices: pricesAt(), regular: REGULAR_PRICES, launch_ends: LAUNCH_ENDS, free_slots: FREE_SLOTS });
-  if (request.method === 'GET' && path === '/prices') return json({ prices: pricesAt(), regular: REGULAR_PRICES, launch_ends: LAUNCH_ENDS, free_slots: FREE_SLOTS, min_amount: MIN_AMOUNT, methods: { promptpay: !!env.PROMPTPAY_ID, truemoney: !!env.TRUEMONEY_PHONE } });
+  if (request.method === 'GET' && path === '/prices') return json({ prices: pricesAt(), regular: REGULAR_PRICES, launch_ends: LAUNCH_ENDS, free_slots: FREE_SLOTS, min_amount: MIN_AMOUNT, methods: { promptpay: !!env.PROMPTPAY_ID, truemoney: !!env.TRUEMONEY_PHONE, coins: coinsOn(env) } });
   if (request.method === 'POST' && path === '/order') return order(request, env);
-  if (request.method === 'GET' && path.startsWith('/order/')) return orderStatus(path.slice('/order/'.length), env);
+  if (request.method === 'GET' && path.startsWith('/order/')) return orderStatus(path.slice('/order/'.length), env, ctx);
   if (request.method === 'POST' && path === '/slip') return slip(request, env);
   if (request.method === 'POST' && path === '/angpao') return angpao(request, env);
   if (request.method === 'GET' && path === '/angpao/probe') return angpaoProbe(env);
+  if (request.method === 'POST' && path === '/coins') return coins(request, env);
   if (request.method === 'POST' && path === '/magic') return magic(request, env);
   if (request.method === 'GET' && path === '/me') return me(url, env);
   throw new HttpError(404, 'not found');
@@ -261,7 +269,7 @@ async function order(request: Request, env: Env): Promise<Response> {
     .bind(id, owner, tier, amount, cents, 'open', now)
     .run();
   const exact = exactAmount(amount, cents);
-  return json({ order: id, tier, amount: exact, promptpay: promptPayPayload(env.PROMPTPAY_ID, exact), expires: now + ORDER_TTL, receiver: receiverOf(env), angpao: !!env.TRUEMONEY_PHONE && env.TRUEMONEY_LINKS === 'on' });
+  return json({ order: id, tier, amount: exact, promptpay: promptPayPayload(env.PROMPTPAY_ID, exact), expires: now + ORDER_TTL, receiver: receiverOf(env), angpao: !!env.TRUEMONEY_PHONE && env.TRUEMONEY_LINKS === 'on', coins: coinsFor(env, amount) });
 }
 
 /** Whether a Turnstile token from the page stands: Cloudflare's siteverify with our secret. */
@@ -295,15 +303,17 @@ function receiverOf(env: Env): { name: string; account: string } {
  * the amount, `paid` with the key (the order id is the 14-character secret of that page), or
  * `expired`.
  */
-async function orderStatus(id: string, env: Env): Promise<Response> {
+async function orderStatus(id: string, env: Env, ctx?: ExecutionContext): Promise<Response> {
   const row = await env.DB.prepare('SELECT * FROM orders WHERE id = ?').bind(id).first<{
     id: string; owner: string; tier: string; amount: number; cents: number; status: string; created: number;
   }>();
   if (!row || !/^[a-z0-9]{10,20}$/.test(id)) throw new HttpError(404, 'no such order');
   const exact = exactAmount(row.amount, row.cents);
+  // The page asks every few seconds: the chains are read after the answer, so the next one knows.
+  if (row.status !== 'paid' && coinsOn(env)) ctx?.waitUntil(payCoins(env).catch((e) => console.error(e)));
   if (row.status === 'paid') return json({ status: 'paid', tier: row.tier, amount: exact, ...(await paidResponse(row.owner, env)) });
   if (Date.now() - row.created > ORDER_TTL) return json({ status: 'expired', tier: row.tier, amount: exact });
-  return json({ status: 'open', tier: row.tier, amount: exact, promptpay: promptPayPayload(env.PROMPTPAY_ID, exact), expires: row.created + ORDER_TTL, receiver: receiverOf(env) });
+  return json({ status: 'open', tier: row.tier, amount: exact, promptpay: promptPayPayload(env.PROMPTPAY_ID, exact), expires: row.created + ORDER_TTL, receiver: receiverOf(env), coins: coinsFor(env, row.amount) });
 }
 
 // ---- Slips --------------------------------------------------------------------------------------
@@ -352,19 +362,70 @@ async function slip(request: Request, env: Env): Promise<Response> {
   }
   const used = await env.DB.prepare('SELECT ref FROM slips WHERE ref = ?').bind(verified.ref).first();
   if (used) throw new HttpError(409, 'slip already used');
+  return json(await settle(row, verified.ref, verified.payer, env));
+}
+
+/** Books a payment of the whole order: the reference once only, the order, what the owner has; then the key. */
+async function settle(row: { id: string; owner: string; tier: string; amount: number }, ref: string, payer: string, env: Env, more: D1PreparedStatement[] = []) {
   const now = Date.now();
   const owned = await entitlementOf(row.owner, env);
   const next = grant(owned, row.tier, row.amount);
   await env.DB.batch([
-    env.DB.prepare('INSERT INTO slips (ref, order_id, amount, payer, created) VALUES (?, ?, ?, ?, ?)').bind(verified.ref, row.id, row.amount, verified.payer, now),
-    env.DB.prepare("UPDATE orders SET status = 'paid', paid_at = ?, slip_ref = ? WHERE id = ?").bind(now, verified.ref, row.id),
+    env.DB.prepare('INSERT INTO slips (ref, order_id, amount, payer, created) VALUES (?, ?, ?, ?, ?)').bind(ref, row.id, row.amount, payer, now),
+    env.DB.prepare("UPDATE orders SET status = 'paid', paid_at = ?, slip_ref = ? WHERE id = ?").bind(now, ref, row.id),
     env.DB.prepare(
       'INSERT INTO entitlements (owner, packs, slots, plus, paid, updated) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(owner) DO UPDATE SET packs = excluded.packs, slots = excluded.slots, plus = excluded.plus, paid = excluded.paid, updated = excluded.updated',
     ).bind(row.owner, JSON.stringify(next.packs), next.slots, next.plus ? 1 : 0, next.paid, now),
+    ...more,
   ]);
   const result = await paidResponse(row.owner, env);
   if (!row.owner.startsWith('anon:')) await mailKey(row.owner, result.key, 'paid', env).catch((e) => console.error(e));
-  return json(result);
+  return result;
+}
+
+// ---- USDT and USDC ------------------------------------------------------------------------------
+
+const coinDeps = { now: () => Date.now(), fetch: (input: RequestInfo | URL, init?: RequestInit) => fetch(input, init) };
+
+/** POST /coins {order}: what to send, and the networks and addresses to send it to. */
+async function coins(request: Request, env: Env): Promise<Response> {
+  if (!coinsOn(env)) throw new HttpError(503, 'coins are not set up');
+  const body = (await request.json().catch(() => ({}))) as { order?: string };
+  const row = await env.DB.prepare('SELECT * FROM orders WHERE id = ?').bind(String(body.order ?? '')).first<{ id: string; owner: string; amount: number; status: string; created: number }>();
+  if (!row) throw new HttpError(404, 'no such order');
+  if (row.status === 'paid') return json(await paidResponse(row.owner, env));
+  if (Date.now() - row.created > ORDER_TTL) throw new HttpError(410, 'order expired');
+  if (!coinsFor(env, row.amount)) throw new HttpError(422, 'too little for coins');
+  const made = await quote(env, coinDeps, { id: row.id, amount: row.amount, expires: row.created + ORDER_TTL });
+  if (!made) throw new HttpError(503, 'no quote, try again in a minute');
+  return json(made);
+}
+
+/** Settles every order that a transfer on the chains has paid. */
+async function payCoins(env: Env): Promise<void> {
+  if (!coinsOn(env)) return;
+  for (const due of await scan(env, coinDeps)) {
+    try {
+      await settleCoin(due.ref, due.orderId, env);
+    } catch (error) {
+      console.error('coins settle', due.ref, error instanceof Error ? error.message : 'failed');
+    }
+  }
+}
+
+/**
+ * Pays an order with a transfer: from the scan, or by hand from the admin page (an order that
+ * expired too). False when the transfer or the order is gone or used. Two settlements at once: the
+ * reference in `slips` is a primary key, so the second batch fails as a whole.
+ */
+async function settleCoin(ref: string, orderId: string, env: Env): Promise<boolean> {
+  const [transfer, row] = await Promise.all([
+    env.DB.prepare('SELECT * FROM coin_transfers WHERE ref = ? AND order_id IS NULL').bind(ref).first<{ ref: string; chain: string; symbol: string; sender: string }>(),
+    env.DB.prepare("SELECT * FROM orders WHERE id = ? AND status = 'open'").bind(orderId).first<{ id: string; owner: string; tier: string; amount: number }>(),
+  ]);
+  if (!transfer || !row) return false;
+  await settle(row, ref, payerOf(transfer), env, [env.DB.prepare('UPDATE coin_transfers SET order_id = ? WHERE ref = ?').bind(row.id, ref)]);
+  return true;
 }
 
 /** What `tier` adds to `owned`, with `amount` baht paid. */
@@ -541,6 +602,8 @@ async function angpao(request: Request, env: Env): Promise<Response> {
         'INSERT INTO entitlements (owner, packs, slots, plus, paid, updated) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(owner) DO UPDATE SET paid = excluded.paid, updated = excluded.updated',
       ).bind(row.owner, JSON.stringify(next.packs), next.slots, next.plus ? 1 : 0, next.paid, now),
       env.DB.prepare('UPDATE orders SET amount = ? WHERE id = ?').bind(row.amount - Math.round(got), row.id),
+      // A quote in coins was for the whole amount: the next one is for the rest.
+      env.DB.prepare('DELETE FROM coin_quotes WHERE order_id = ?').bind(row.id),
     ]);
     throw new HttpError(422, `gift SHORT ${Math.round(got)} ${row.amount - Math.round(got)}`);
   }

@@ -53,6 +53,7 @@ function deps(): AdminDeps {
     env,
     now: () => now,
     sleep: async () => {},
+    settleCoin: async () => true,
     sendKey: async (email) => {
       if (mailFails) throw new Error('552 mailbox full');
       sent.push(email);

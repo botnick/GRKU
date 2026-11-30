@@ -241,6 +241,8 @@ export interface Order {
   receiver?: { name: string; account: string };
   /** Whether the service takes TrueMoney อั่งเปา links too. */
   angpao?: boolean;
+  /** Whether the service takes USDT and USDC too. */
+  coins?: boolean;
 }
 
 /** The state of an order, for the page that waits while a phone pays. */
@@ -271,6 +273,25 @@ export const orderStatus = (order: string) => call<OrderStatus>(`/order/${encode
  * `gift SHORT <got> <missing>`: the gift stays as credit and the order now asks for the rest.
  */
 export const redeemAngpao = (order: string, link: string) => call<Paid>('/angpao', json({ order, link }));
+
+/** What to send in USDT or USDC for an order: the exact amount names it, on any of the options. */
+export interface CoinQuote {
+  /** Dollars with four decimals, the fee included. */
+  amount: string;
+  /** The price in baht, without the fee. */
+  baht: number;
+  /** The fee in percent. */
+  fee: number;
+  /** Baht of a dollar. */
+  rate: number;
+  expires: number;
+  /** The exchange that the address belongs to, or empty. */
+  exchange: string;
+  options: { chain: string; network: string; short: string; standard: string; symbol: string; contract: string; address: string }[];
+}
+
+/** The quote of an order in coins; the same one each time it is asked. */
+export const coinQuote = (order: string) => call<CoinQuote | Paid>('/coins', json({ order }));
 
 /** The amounts of a `gift SHORT` error, or null for another error. */
 export function giftShort(error: unknown): { got: number; missing: number } | null {

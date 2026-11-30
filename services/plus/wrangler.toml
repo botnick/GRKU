@@ -8,6 +8,10 @@ binding = "DB"
 database_name = "grku-plus"
 database_id = "e67fb824-cef1-4d18-bd37-21745eb1efd5"
 
+# Reads the chains while an order waits for USDT or USDC.
+[triggers]
+crons = ["* * * * *"]
+
 [vars]
 # The site that the magic links and the CORS allow.
 SITE_URL = "https://grku.app"
@@ -27,6 +31,20 @@ RECEIVER_DISPLAY = "นาย ธนวัฒน์ ช่างไม้"
 # (ANGPAO_PROXY, with the secret ANGPAO_PROXY_KEY). /angpao/probe shows whether that path answers.
 TRUEMONEY_LINKS = "on"
 ANGPAO_PROXY = "https://tw-angpao.nuxe.dev"
+# USDT and USDC (src/coins.ts): "on" offers each chain that has an address. The address is public;
+# it may be a deposit address of an exchange, named in COIN_EXCHANGE so that the page warns against a
+# transfer inside that exchange, which never reaches the chain. Check the exchange's least deposit.
+COIN_PAY = "on"
+COIN_ADDRESS_BSC = "0xa2Ce6E72f8C14a0b1c9a309D37AdD27BF0825d3b"
+COIN_ADDRESS_TRON = "TFiZHSMXWBtrZJQRgjsTmMMrW6cjsqqFRS"
+COIN_ADDRESS_ETHEREUM = "0xa2Ce6E72f8C14a0b1c9a309D37AdD27BF0825d3b"
+COIN_ADDRESS_BASE = ""
+COIN_ADDRESS_POLYGON = ""
+COIN_EXCHANGE = ""
+# Percent on top of the price, for USDT and USDC alike. It is no credit toward an upgrade.
+COIN_FEE_PERCENT = "10"
+# No coins for an order under this price: the exchange loses deposits under 1.00 USDT or USDC.
+COIN_MIN_BAHT = "45"
 # slipok | easyslip | mock. `mock` accepts any slip for the amount of the order (development only).
 SLIP_PROVIDER = "easyslip"
 SLIPOK_BRANCH = ""

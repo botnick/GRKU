@@ -35,6 +35,7 @@ import {
 } from "@/components/ui/sheet";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Checkbox } from "@/components/ui/checkbox";
+import { CoinPay } from "./CoinPay";
 import { Turnstile } from "./Turnstile";
 import { launcherText } from "../chat/label";
 import { MAX_EFFECTS } from "../catalog";
@@ -72,6 +73,7 @@ import {
 
 type View = "tiers" | "pay" | "done" | "key";
 type Choice = "plus" | "slots25" | "pack";
+type Method = "promptpay" | "truemoney" | "coins";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** The Turnstile language tag of each page language. */
@@ -151,6 +153,7 @@ export function PlusSheet({
   const [linkSent, setLinkSent] = useState(false);
   const [phoneQr, setPhoneQr] = useState<string | null>(null);
   const [gift, setGift] = useState("");
+  const [method, setMethod] = useState<Method>("promptpay");
   /** The sheet opened from a phone that scanned the QR of this order: it pays, the other page waits. */
   const [phoneMode, setPhoneMode] = useState(false);
   const [agreed, setAgreed] = useState(false);
@@ -221,7 +224,7 @@ export function PlusSheet({
 
   // While the QR shows, ask the service every few seconds whether a phone has paid.
   useEffect(() => {
-    if (view !== "pay" || !order || phoneMode) return;
+    if (view !== "pay" || !order || (phoneMode && !order.coins)) return;
     let live = true;
     const timer = setInterval(() => {
       orderStatus(order.order)
@@ -275,6 +278,7 @@ export function PlusSheet({
     setLinkSent(false);
     setCopied(false);
     setGift("");
+    setMethod("promptpay");
     setPhoneMode(false);
     setSaved(false);
     setAsked(false);
@@ -689,6 +693,10 @@ export function PlusSheet({
               )}
               {t.plus.pay(due)}
             </Button>
+            {/* The ways to pay, named as they are known; the next step offers those that are open. */}
+            <p className="-mt-2 text-center text-[13px] text-muted-foreground">
+              PromptPay, TrueMoney, USDT, USDC
+            </p>
             {error && (
               <p role="alert" className="text-sm text-destructive">
                 {error}
@@ -702,6 +710,23 @@ export function PlusSheet({
 
         {view === "pay" && order && (
           <div className="flex flex-col gap-5 px-4 pb-6">
+            {(order.angpao || order.coins) && (
+              <Tabs
+                value={method}
+                onValueChange={(value) => {
+                  setError(null);
+                  setMethod(value as Method);
+                }}
+              >
+                <TabsList className="h-11 w-full">
+                  <TabsTrigger value="promptpay">PromptPay</TabsTrigger>
+                  {order.angpao && <TabsTrigger value="truemoney">TrueMoney</TabsTrigger>}
+                  {order.coins && <TabsTrigger value="coins">USDT, USDC</TabsTrigger>}
+                </TabsList>
+              </Tabs>
+            )}
+            {method === "promptpay" && (
+              <>
             {/* The payment card, as a bank's Thai QR card: who is paid, how much, the order, and a
                 watermark with the buyer, the order and the time, so a copy of the picture tells on itself. */}
             {(() => {
@@ -922,9 +947,11 @@ export function PlusSheet({
               </div>
             )}
 
-            {order.angpao && (
+              </>
+            )}
+
+            {method === "truemoney" && order.angpao && (
               <div className="flex flex-col gap-2">
-                <Separator />
                 <p className="text-sm font-semibold">{t.plus.angpaoTitle}</p>
                 <p className="text-[13px] text-muted-foreground">
                   {t.plus.angpaoHint}
@@ -950,6 +977,19 @@ export function PlusSheet({
                   </Button>
                 </div>
               </div>
+            )}
+
+            {method === "coins" && order.coins && (
+              <CoinPay
+                key={`${order.order}-${order.amount}`}
+                order={order}
+                strings={t}
+                onPaid={(result) => {
+                  setPaid(result);
+                  onKey(result.key, result.entitlement);
+                  setView("done");
+                }}
+              />
             )}
 
             {error && (

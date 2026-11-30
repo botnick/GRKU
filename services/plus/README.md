@@ -25,6 +25,16 @@ Tiers: `plus` 199 (the whole library, for ever), `slots25` 79 (25 looks on the c
 10), `pack:<kodak|fuji|slide|mono|cinema|instant|indie>` 49 each. Earlier purchases count toward
 `plus` and `slots25`. `SLIP_PROVIDER = "mock"` accepts any slip for development.
 
+## USDT and USDC
+
+`src/coins.ts`: set `COIN_PAY = "on"` and an address per chain (`COIN_ADDRESS_BSC`, `_TRON`,
+`_ETHEREUM`, `_BASE`, `_POLYGON`) in `wrangler.toml`, apply `schema.sql` again (it only adds tables), and deploy. The order
+gets an exact amount in dollars (the price, `COIN_FEE_PERCENT`, the Bitkub rate, and a tag under a
+cent); the Worker reads the token transfers of the address from public nodes while a page waits and
+each minute (cron). `COIN_RPC_<CHAIN>` (a secret) puts an own node first. With a deposit address of
+an exchange, set `COIN_EXCHANGE`: a transfer inside that exchange never reaches the chain. A transfer
+that names no order shows on the admin page (Sales), to settle by hand.
+
 ## The GRKU assistant
 
 The same Worker serves the site's assistant (`src/chat/`): `POST /chat/session` (a Turnstile

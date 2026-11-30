@@ -301,6 +301,27 @@ async function loadSales() {
     tiers.length ? h('div', { class: 'tiers' }, tiers.map(([t, v]) => h('div', { class: 'tier' }, h('span', null, tierLabel(t), h('span', { style: 'color:var(--muted)' }, ' ×' + v.n)), h('b', null, baht(v.baht)))))
       : h('div', { class: 'card empty' }, tr('noSales')));
 }
+async function loadCoins() {
+  const box = $('#coins');
+  let data;
+  try { data = await api('/admin/api/coins'); } catch { box.replaceChildren(); return; }
+  if (!data.transfers.length) return box.replaceChildren();
+  box.replaceChildren(h('h2', null, tr('coinsTitle')), h('div', { class: 'card' }, h('ul', { class: 'list' }, data.transfers.map((c) => {
+    const input = h('input', { type: 'text', placeholder: tr('coinsOrder'), 'aria-label': tr('coinsOrder'), autocapitalize: 'off', spellcheck: 'false' });
+    const button = h('button', { class: 'btn', type: 'button' }, tr('coinsSettle'));
+    button.addEventListener('click', async () => {
+      const order = input.value.trim().toLowerCase();
+      if (!order) return input.focus();
+      if (!confirm(tr('coinsConfirm', { amount: c.amount + ' ' + c.symbol, order }))) return;
+      button.disabled = true;
+      try { await api('/admin/api/coins/settle', { ref: c.ref, order }); toast(tr('coinsSettled')); loadCoins(); loadOrders(); } catch (e) { button.disabled = false; if (e.message !== 'signed out') toast(tr('coinsFailed'), true); }
+    });
+    return h('li', null,
+      h('div', { class: 'main' }, c.amount + ' ' + c.symbol + ' · ' + c.chain),
+      h('div', { class: 'end' }, button),
+      h('div', { class: 'meta' }, time(c.time) + ' · ', h('span', { class: 'mono' }, c.sender + ' · ' + c.ref.split(':')[2])), input);
+  }))));
+}
 async function loadOrders() {
   const box = $('#orders');
   box.replaceChildren(skeleton(5));
@@ -578,7 +599,7 @@ async function loadChat() {
     form);
 }
 
-const LOAD = { sales: () => { loadSales(); loadOrders(); }, customers: () => runSearch(), mail: loadMail, chat: loadChat };
+const LOAD = { sales: () => { loadSales(); loadCoins(); loadOrders(); }, customers: () => runSearch(), mail: loadMail, chat: loadChat };
 
 async function start() {
   try { await api('/admin/api/me'); } catch { return; }
@@ -637,6 +658,7 @@ export function page(nonce: string): string {
   <main>
     <section id="tab-sales">
       <div id="sales"></div>
+      <div id="coins"></div>
       <div class="row-head">
         <h2>${t('recentOrders')}</h2>
         <div id="order-filter" class="seg" role="group">

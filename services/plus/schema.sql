@@ -87,3 +87,35 @@ CREATE TABLE IF NOT EXISTS chat_cache (
   hits INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS chat_cache_created ON chat_cache(created);
+-- USDT and USDC (src/coins.ts). The amount that names an order, in millionths of a dollar, reserved
+-- for it until `reserved`.
+CREATE TABLE IF NOT EXISTS coin_quotes (
+  order_id TEXT PRIMARY KEY,
+  units INTEGER NOT NULL,
+  rate REAL NOT NULL,             -- baht of a dollar when the quote was made
+  fee REAL NOT NULL DEFAULT 0,    -- percent on top of the price
+  created INTEGER NOT NULL,
+  expires INTEGER NOT NULL,       -- the end of the order, as the page shows it
+  reserved INTEGER NOT NULL       -- a transfer on the chain until here still pays
+);
+CREATE INDEX IF NOT EXISTS coin_quotes_units ON coin_quotes(units, reserved);
+CREATE INDEX IF NOT EXISTS coin_quotes_reserved ON coin_quotes(reserved);
+-- What arrived at our addresses; order_id is null until a transfer paid an order.
+CREATE TABLE IF NOT EXISTS coin_transfers (
+  ref TEXT PRIMARY KEY,           -- coin:<chain>:<transaction>:<log>
+  chain TEXT NOT NULL,
+  symbol TEXT NOT NULL,
+  units INTEGER NOT NULL,
+  exact INTEGER NOT NULL,         -- 0: finer than six decimals, so units is rounded down
+  sender TEXT NOT NULL,
+  time INTEGER NOT NULL,          -- the time of the block
+  seen INTEGER NOT NULL,
+  order_id TEXT
+);
+CREATE INDEX IF NOT EXISTS coin_transfers_open ON coin_transfers(order_id, time);
+-- How far each chain was read, and when.
+CREATE TABLE IF NOT EXISTS coin_cursor (
+  chain TEXT PRIMARY KEY,
+  block INTEGER NOT NULL,
+  scanned INTEGER NOT NULL
+);

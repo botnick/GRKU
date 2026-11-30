@@ -1954,7 +1954,7 @@ export const zhHant: DocsContent = {
           "items": [
             "開啟 [GRKU Plus](site:plus) 並選擇要解鎖的項目。",
             "輸入你的電子郵件並同意[使用條款](site:terms)。",
-            "使用任何泰國銀行 App 掃描 PromptPay QR 碼付款，再上傳水單。或在表單提供時，貼上 TrueMoney 禮物連結。",
+            "使用任何泰國銀行 App 掃描 PromptPay QR 碼付款，再上傳水單。或在表單提供時，貼上 TrueMoney 禮物連結。若表單提供 USDT 或 USDC 選項，你可改以錢包或交易所付款：選擇幣種與網路後，精準傳送顯示的金額。表單顯示的手續費會一併計入，且無須上傳水單。",
             "風格會立刻解鎖。",
             "金鑰會寄到你的電子郵件信箱，可在各裝置使用。"
           ]

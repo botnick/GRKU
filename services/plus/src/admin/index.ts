@@ -26,6 +26,8 @@ export interface AdminDeps {
   sleep: (ms: number) => Promise<void>;
   /** Emails the owner's key (minting one when it has none) and records the attempt in mail_log. */
   sendKey: (email: string) => Promise<void>;
+  /** Pays an open or expired order with a transfer of USDT or USDC that named none (src/coins.ts). */
+  settleCoin: (ref: string, orderId: string) => Promise<boolean>;
 }
 
 export const COOKIE = '__Host-grku_admin';
@@ -143,6 +145,8 @@ async function route(request: Request, deps: AdminDeps): Promise<Response> {
   if (method === 'GET' && api === 'orders') return reply(await orders(url.searchParams.get('status') ?? 'all', deps));
   if (method === 'GET' && api === 'sales') return reply(await sales(deps));
   if (method === 'GET' && api === 'mail') return reply(await mailLog(deps));
+  if (method === 'GET' && api === 'coins') return reply(await coinTransfers(deps));
+  if (method === 'POST' && api === 'coins/settle') return settleTransfer(request, deps);
   if (method === 'POST' && api === 'resend') return resend(request, deps);
   if (method === 'GET' && api === 'chat') return reply(await chatView(deps));
   if (method === 'POST' && api === 'settings') return saveSettings(request, deps);
@@ -270,8 +274,8 @@ interface OrderRow {
   code?: string | null;
 }
 
-/** What the owner paid for an order: the baht and satang of a slip, the baht of a gift link. */
-const paidAmount = (o: OrderRow) => (o.slip_ref?.startsWith('tmn:') ? o.amount : Math.round(o.amount * 100 + (o.cents ?? 0)) / 100);
+/** What the owner paid for an order: the baht and satang of a slip, the baht of a gift link or of a payment in coins (its fee aside). */
+const paidAmount = (o: OrderRow) => (/^(tmn|coin):/.test(o.slip_ref ?? '') ? o.amount : Math.round(o.amount * 100 + (o.cents ?? 0)) / 100);
 
 /** An order as the page shows it: an open order past its hour is expired. */
 function orderView(o: OrderRow, now: number) {
@@ -365,7 +369,7 @@ export async function sales(deps: AdminDeps) {
   const from = today - 29 * DAY;
   const [paid, all, open, buyers] = await Promise.all([
     DB.prepare("SELECT tier, amount, cents, slip_ref, paid_at FROM orders WHERE status = 'paid' AND paid_at >= ?").bind(from).all<OrderRow>(),
-    DB.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(CASE WHEN slip_ref LIKE 'tmn:%' THEN amount ELSE amount + cents / 100.0 END), 0) AS baht FROM orders WHERE status = 'paid'").first<{ n: number; baht: number }>(),
+    DB.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(CASE WHEN slip_ref LIKE 'tmn:%' OR slip_ref LIKE 'coin:%' THEN amount ELSE amount + cents / 100.0 END), 0) AS baht FROM orders WHERE status = 'paid'").first<{ n: number; baht: number }>(),
     DB.prepare("SELECT COUNT(*) AS n FROM orders WHERE status = 'open' AND created > ?").bind(now - ORDER_TTL).first<{ n: number }>(),
     DB.prepare('SELECT COUNT(*) AS n FROM entitlements WHERE paid > 0').first<{ n: number }>(),
   ]);
@@ -398,6 +402,22 @@ export async function sales(deps: AdminDeps) {
   }
   for (const d of days) d.baht = round(d.baht);
   return { ...periods, days, allTime: { n: all?.n ?? 0, baht: round(all?.baht ?? 0) }, openNow: open?.n ?? 0, buyers: buyers?.n ?? 0 };
+}
+
+/** The transfers of USDT and USDC that paid no order, newest first. */
+async function coinTransfers(deps: AdminDeps) {
+  const rows = await deps.env.DB.prepare('SELECT ref, chain, symbol, units, sender, time FROM coin_transfers WHERE order_id IS NULL ORDER BY time DESC LIMIT 50').all<{
+    ref: string; chain: string; symbol: string; units: number; sender: string; time: number;
+  }>();
+  return { transfers: (rows.results ?? []).map(({ units, ...t }) => ({ ...t, amount: (units / 1e6).toFixed(6) })) };
+}
+
+async function settleTransfer(request: Request, deps: AdminDeps): Promise<Response> {
+  const body = (await request.json().catch(() => ({}))) as { ref?: unknown; order?: unknown };
+  const order = String(body.order ?? '').trim().toLowerCase();
+  if (typeof body.ref !== 'string' || !/^[a-z0-9]{10,20}$/.test(order)) throw new AdminError(400, 'send a transfer and an order');
+  if (!(await deps.settleCoin(body.ref, order))) throw new AdminError(409, 'the transfer or the order is used or unknown');
+  return reply({ ok: true });
 }
 
 async function mailLog(deps: AdminDeps) {

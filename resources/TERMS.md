@@ -32,6 +32,7 @@ GRKU Plus is a one-time purchase that unlocks more film looks on the site: more 
 
 - Prices are in Thai baht and are shown on the site before you pay. They can change; a change does not affect a purchase already made.
 - Payment is by PromptPay transfer to the account shown on the payment card, or by a TrueMoney Wallet gift link, as the site offers at the time. We do not take card numbers and never ask for your banking password.
+- Where the site offers it, you can also pay in USDT or USDC on the networks shown, plus the fee shown before you pay. Send exactly the amount shown, of the coin and on the network you chose, before the order ends; the amount names your order. A transfer of another amount does not pay the order by itself: write to us with the order number and the transaction, and we settle it by hand. Coins sent on another network, other coins, and transfers inside an exchange that never reach the network may be lost and we cannot get them back.
 - The QR of an order carries the exact amount and is valid for the time shown. Pay exactly the amount of your order; the slip must match the amount, the receiving account, and the time of the order.
 - The payment card is issued for you and carries your email, the order number, and the time. Do not forward it; a payment made with a forwarded card goes to the order of the person it was issued to.
 - Banks settle around midnight; a transfer between 23:00 and 00:10 can produce a slip that is read late. Prefer another time, or wait and upload the slip later: the order stays open for the time shown.
@@ -48,6 +49,7 @@ GRKU Plus is a one-time purchase that unlocks more film looks on the site: more 
 - We refund in full when we cannot deliver: the key does not arrive and we cannot provide it, or the unlocked looks do not work on the site for your account because of an error on our side that we cannot fix within fourteen days of your report.
 - We do not refund because GRKU does not work on a particular camera or firmware, because a look does not look as you expected, or because you no longer own the camera. GRKU is experimental and free, and GRKU Plus unlocks looks on the site; it does not sell camera functionality.
 - A refund goes back by PromptPay to the account that paid, within fourteen days of our decision.
+- A refund of a payment in USDT or USDC goes back in the same coin to an address you give us, as the price in baht without the fee at the rate of the order, less the network fee.
 
 ### Fair use and misuse
 
@@ -58,6 +60,7 @@ GRKU Plus is a one-time purchase that unlocks more film looks on the site: more 
 ### Personal data
 
 - To sell GRKU Plus we process: your email (to send and bind the key), the order (tier, amount, time), the slip image you upload (sent to the verification service, not kept by us beyond the verification), the transfer reference, the sender name as the slip shows it, and the amount. For a TrueMoney gift, the gift link and the name of the giver as TrueMoney returns it.
+- For a payment in USDT or USDC we keep the sending address, the transaction, the coin, the amount, and the time. They are public on the blockchain. We read them through public blockchain nodes.
 - We use this data to deliver the purchase, to prevent fraud, and to keep the accounts the law requires. We keep orders and references for five years for tax and accounting; we do not use your email for marketing and we do not sell data.
 - The verification service and our hosting provider (Cloudflare, Inc.) process data on our behalf under their own terms. The slip you upload passes through them.
 - You may ask what we hold about your email, ask for a correction, or ask for deletion of what the law does not require us to keep, by contacting us. This section is our notice under the Personal Data Protection Act B.E. 2562.
