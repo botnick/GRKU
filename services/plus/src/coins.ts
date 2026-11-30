@@ -47,11 +47,12 @@ interface Chain {
   confirmations: number;
   /** Milliseconds per block, on the low side: how far back a first scan looks. */
   blockMs: number;
+  /** Free public nodes, checked from a Worker on 2026-11-30: many refuse Cloudflare's shared addresses. */
+  rpc: string[];
   /** Blocks of one eth_getLogs. */
   span: number;
   /** Blocks read again on every scan, in case a node answered before it had them. */
   overlap: number;
-  rpc: string[];
   tokens: { symbol: Symbol; address: string; decimals: number }[];
 }
 
@@ -63,9 +64,9 @@ export const CHAINS: Record<ChainId, Chain> = {
     standard: 'BEP20',
     confirmations: 20,
     blockMs: 400,
-    span: 2000,
-    overlap: 150,
-    rpc: ['https://bsc-rpc.publicnode.com'],
+    span: 900,
+    overlap: 600,
+    rpc: ['https://rpc-bsc.48.club', 'https://bsc.api.pocket.network', 'https://bsc-rpc.publicnode.com'],
     tokens: [
       { symbol: 'USDT', address: '0x55d398326f99059ff775485246999027b3197955', decimals: 18 },
       { symbol: 'USDC', address: '0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d', decimals: 18 },
@@ -78,9 +79,9 @@ export const CHAINS: Record<ChainId, Chain> = {
     standard: 'TRC20',
     confirmations: 20,
     blockMs: 2900,
-    span: 2000,
-    overlap: 60,
-    rpc: ['https://tron-evm-rpc.publicnode.com'],
+    span: 900,
+    overlap: 120,
+    rpc: ['https://tron-evm-rpc.publicnode.com', 'https://tron.api.pocket.network'],
     tokens: [{ symbol: 'USDT', address: '0xa614f803b6fd780986a42c78ec9c7f77e6ded13c', decimals: 6 }],
   },
   // USDC only: the owner's exchange showed no USDT deposit on Ethereum.
@@ -90,9 +91,9 @@ export const CHAINS: Record<ChainId, Chain> = {
     standard: 'ERC20',
     confirmations: 6,
     blockMs: 11_500,
-    span: 2000,
-    overlap: 20,
-    rpc: ['https://ethereum-rpc.publicnode.com'],
+    span: 900,
+    overlap: 30,
+    rpc: ['https://gateway.tenderly.co/public/mainnet', 'https://rpc.flashbots.net', 'https://rpc.mevblocker.io', 'https://eth.api.pocket.network'],
     tokens: [{ symbol: 'USDC', address: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48', decimals: 6 }],
   },
   base: {
@@ -101,7 +102,7 @@ export const CHAINS: Record<ChainId, Chain> = {
     standard: 'Base',
     confirmations: 15,
     blockMs: 1900,
-    span: 2000,
+    span: 900,
     overlap: 60,
     rpc: ['https://base-rpc.publicnode.com'],
     tokens: [{ symbol: 'USDC', address: '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913', decimals: 6 }],
@@ -112,7 +113,7 @@ export const CHAINS: Record<ChainId, Chain> = {
     standard: 'Polygon',
     confirmations: 20,
     blockMs: 1700,
-    span: 2000,
+    span: 900,
     overlap: 60,
     rpc: ['https://polygon-bor-rpc.publicnode.com'],
     tokens: [
@@ -306,27 +307,35 @@ export interface Transfer {
   time: number;
 }
 
-async function rpc<T>(env: CoinEnv, chain: ChainId, deps: Deps, method: string, params: unknown[]): Promise<T> {
+const nodesOf = (env: CoinEnv, chain: ChainId): string[] => {
   const extra = { bsc: env.COIN_RPC_BSC, tron: env.COIN_RPC_TRON, ethereum: env.COIN_RPC_ETHEREUM, base: env.COIN_RPC_BASE, polygon: env.COIN_RPC_POLYGON }[chain] ?? '';
-  const urls = [...extra.split(',').map((u) => u.trim()).filter(Boolean), ...CHAINS[chain].rpc];
-  let last = 'no node';
-  for (const url of urls) {
+  return [...extra.split(',').map((u) => u.trim()).filter(Boolean), ...CHAINS[chain].rpc];
+};
+
+async function rpc<T>(url: string, deps: Deps, method: string, params: unknown[]): Promise<T> {
+  const response = await deps.fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
+    signal: AbortSignal.timeout(8000),
+  });
+  const body = (await response.json().catch(() => ({}))) as { result?: T; error?: { code?: number } };
+  if (body.result === undefined || body.result === null) throw new Error(`${method} ${response.status} ${body.error?.code ?? ''}`);
+  return body.result;
+}
+
+/** Reads one chain from the first node that answers: the head and the logs of one node, never mixed. */
+async function scanChain(env: CoinEnv, deps: Deps, chain: ChainId, oldest: number): Promise<void> {
+  const failed: string[] = [];
+  for (const [index, url] of nodesOf(env, chain).entries()) {
     try {
-      const response = await deps.fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
-        signal: AbortSignal.timeout(8000),
-      });
-      const body = (await response.json()) as { result?: T; error?: { code?: number } };
-      if (body.result !== undefined && body.result !== null) return body.result;
-      last = `rpc ${response.status} ${body.error?.code ?? ''}`;
+      return await scanNode(env, deps, chain, oldest, url);
     } catch (error) {
       // Not the URL: it may hold a key.
-      last = error instanceof Error ? error.name : 'failed';
+      failed.push(`${index}: ${error instanceof Error ? error.message.slice(0, 80) : 'failed'}`);
     }
   }
-  throw new Error(`${chain} ${method}: ${last}`);
+  throw new Error(`${chain} ${failed.join('; ')}`);
 }
 
 const hexOf = (n: number) => `0x${n.toString(16)}`;
@@ -340,10 +349,10 @@ export function unitsOf(raw: bigint, decimals: number): number | null {
 }
 
 /** Reads one chain from its cursor to the last confirmed block and keeps what arrived. */
-async function scanChain(env: CoinEnv, deps: Deps, chain: ChainId, oldest: number): Promise<void> {
+async function scanNode(env: CoinEnv, deps: Deps, chain: ChainId, oldest: number, url: string): Promise<void> {
   const { confirmations, blockMs, span, overlap, tokens } = CHAINS[chain];
   const receiver = bytesOf(chain, addressOf(env, chain)!)!;
-  const head = parseInt(await rpc<string>(env, chain, deps, 'eth_blockNumber', []), 16) - confirmations;
+  const head = parseInt(await rpc<string>(url, deps, 'eth_blockNumber', []), 16) - confirmations;
   const cursor = await env.DB.prepare('SELECT block FROM coin_cursor WHERE chain = ?').bind(chain).first<{ block: number }>();
   // Never further back than the oldest order that waits.
   const floor = head - Math.ceil((deps.now() - oldest) / blockMs) - overlap;
@@ -351,7 +360,7 @@ async function scanChain(env: CoinEnv, deps: Deps, chain: ChainId, oldest: numbe
   const times = new Map<string, number>();
   for (let request = 0; request < MAX_REQUESTS && from <= head; request++) {
     const to = Math.min(from + span - 1, head);
-    const logs = await rpc<Log[]>(env, chain, deps, 'eth_getLogs', [
+    const logs = await rpc<Log[]>(url, deps, 'eth_getLogs', [
       { address: tokens.map((t) => t.address), topics: [TRANSFER, null, `0x${receiver.padStart(64, '0')}`], fromBlock: hexOf(from), toBlock: hexOf(to) },
     ]);
     const found: Transfer[] = [];
@@ -365,7 +374,7 @@ async function scanChain(env: CoinEnv, deps: Deps, chain: ChainId, oldest: numbe
       const units = exact ?? Number(raw / 10n ** BigInt(token.decimals - 6));
       if (units < DUST) continue;
       if (!times.has(log.blockNumber)) {
-        const block = await rpc<{ timestamp: string }>(env, chain, deps, 'eth_getBlockByNumber', [log.blockNumber, false]);
+        const block = await rpc<{ timestamp: string }>(url, deps, 'eth_getBlockByNumber', [log.blockNumber, false]);
         times.set(log.blockNumber, parseInt(block.timestamp, 16) * 1000);
       }
       found.push({

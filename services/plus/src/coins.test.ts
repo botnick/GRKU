@@ -241,19 +241,33 @@ describe('the scan', () => {
     now += 10_000;
     expect(await scan(env, deps)).toHaveLength(1);
   });
+  it('goes to the next node when one refuses, and never mixes two', async () => {
+    const q = (await order('order00001'))!;
+    logs = [log(wei(q.amount))];
+    const refuse: Deps = {
+      now: deps.now,
+      fetch: (async (input: string, init?: RequestInit) =>
+        String(input) === CHAINS.bsc.rpc[0] && String(init?.body).includes('eth_getLogs')
+          ? Response.json({ error: { code: -32005 } }, { status: 429 })
+          : deps.fetch(input, init)) as unknown as typeof fetch,
+    };
+    expect(await scan(env, refuse)).toHaveLength(1);
+    expect(calls.filter((c) => c.method === 'eth_blockNumber').map((c) => c.url)).toEqual(CHAINS.bsc.rpc.slice(0, 2));
+    expect(new Set(calls.filter((c) => c.method === 'eth_getLogs').map((c) => c.url))).toEqual(new Set([CHAINS.bsc.rpc[1]]));
+  });
   it('never asks for more blocks than a node gives, and goes on where it stopped', async () => {
     await order('order00001');
     now += 2.9 * HOUR;
     await scan(env, deps);
     const spans = calls.filter((c) => c.method === 'eth_getLogs').map((c) => c.params[0] as { fromBlock: string; toBlock: string });
     expect(spans.length).toBeLessThanOrEqual(3);
-    for (const s of spans) expect(parseInt(s.toBlock, 16) - parseInt(s.fromBlock, 16)).toBeLessThan(2000);
+    for (const s of spans) expect(parseInt(s.toBlock, 16) - parseInt(s.fromBlock, 16)).toBeLessThan(900);
     const last = parseInt(spans.at(-1)!.toBlock, 16);
     calls = [];
     now += 10_000;
     await scan(env, deps);
     const first = calls.find((c) => c.method === 'eth_getLogs')!.params[0] as { fromBlock: string };
     expect(parseInt(first.fromBlock, 16)).toBeLessThanOrEqual(last);
-    expect(parseInt(first.fromBlock, 16)).toBeGreaterThan(last - 200);
+    expect(parseInt(first.fromBlock, 16)).toBeGreaterThan(last - 700);
   });
 });

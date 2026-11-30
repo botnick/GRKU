@@ -31,7 +31,8 @@ Tiers: `plus` 199 (the whole library, for ever), `slots25` 79 (25 looks on the c
 `_ETHEREUM`, `_BASE`, `_POLYGON`) in `wrangler.toml`, apply `schema.sql` again (it only adds tables), and deploy. The order
 gets an exact amount in dollars (the price, `COIN_FEE_PERCENT`, the Bitkub rate, and a tag under a
 cent); the Worker reads the token transfers of the address from public nodes while a page waits and
-each minute (cron). `COIN_RPC_<CHAIN>` (a secret) puts an own node first. With a deposit address of
+each minute (cron). Many public nodes answer 429 to Cloudflare's shared addresses: test a node
+from a Worker (`wrangler dev --remote`), not from a desk. `COIN_RPC_<CHAIN>` (a secret) puts an own node first. With a deposit address of
 an exchange, set `COIN_EXCHANGE`: a transfer inside that exchange never reaches the chain. A transfer
 that names no order shows on the admin page (Sales), to settle by hand.
 
