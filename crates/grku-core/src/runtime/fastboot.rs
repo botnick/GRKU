@@ -59,33 +59,6 @@ pub const FAST_STATUS_NOT_READ: u32 = 999;
 pub const FAST_SCAN_VECTOR: u32 = FAST_BASE + FAST_HEAD_SIZE as u32;
 pub const FAST_INSTALL_VECTOR: u32 = FAST_SCAN_VECTOR + 4;
 
-/// The code sums in the head (`runtime/fastboot/head.S`): one word for each
-/// code page, from the scan vector to the end of the code (`_code_end`).
-pub const FAST_SUMS_OFFSET: usize = 0x280;
-pub const FAST_SUMS_WORDS: usize = 84;
-/// The number of code pages: 0 in a fast-boot file, which loads the file.
-pub const FAST_PAGES_OFFSET: usize = FAST_SUMS_OFFSET + FAST_SUMS_WORDS * 4;
-/// The size of a code page as a shift: 12 is 4 KB.
-pub const FAST_SHIFT_OFFSET: usize = FAST_PAGES_OFFSET + 4;
-/// The end of the code (`_code_end` of `fast.ld`), which the linker writes.
-pub const FAST_CODE_END_OFFSET: usize = FAST_SHIFT_OFFSET + 4;
-/// SCAN writes the plan header (`abi::PLAN_FIELDS`) over the code sums of the
-/// head, which a fast-boot file does not use: the loader reads it as
-/// `ba[FAST_PLAN_INDEX..]`, so no plan file reaches the card.
-pub const FAST_PLAN_INDEX: usize = FAST_SUMS_OFFSET / 4;
-pub const FAST_PLAN_WORDS: usize = crate::abi::PLAN_HEADER_SIZE / 4;
-
-fn word_at(bytes: &[u8], offset: usize) -> u32 {
-    u32::from_le_bytes(bytes[offset..offset + 4].try_into().expect("a word"))
-}
-
-/// The sum of the code page `words`, as the head computes it.
-fn page_sum(words: &[u8]) -> u32 {
-    words.as_chunks::<4>().0.iter().fold(0, |sum, word| {
-        u32::from_le_bytes(*word).wrapping_add(sum.rotate_right(27))
-    })
-}
-
 /// The install file of a fast-boot file: the head of `fast_file`, with the
 /// install vector as the entry word. The head loads the whole fast-boot file
 /// again, so INSTALL does not depend on memory that SCAN left.
@@ -310,54 +283,6 @@ mod tests {
         let mut unmarked = file.clone();
         unmarked[FAST_STATUS_OFFSET] = 0;
         assert!(check_fast_file(&release, &unmarked).is_err());
-    }
-
-    #[test]
-    #[ignore = "GRKU ships no fast-boot file (HANDOFF: card script only)"]
-    fn the_install_file_has_the_sum_of_each_code_page() {
-        let release = FastRelease::new(&GR4, "1.20").unwrap();
-        let mut file = crate::testing::fast_file(&release);
-        // 9 KB of code: three 4 KB pages, the last one short.
-        let code: Vec<u8> = (0..9 * 1024).map(|i| (i * 7 + i / 251) as u8).collect();
-        file.truncate(FAST_HEAD_SIZE);
-        file.extend_from_slice(&code);
-        let end = FAST_BASE + file.len() as u32;
-        file[FAST_CODE_END_OFFSET..FAST_CODE_END_OFFSET + 4].copy_from_slice(&end.to_le_bytes());
-        // Bytes after the end of the code (.data) do not count.
-        file.extend_from_slice(&[0xa5; 64]);
-        let install = install_file(&file).unwrap();
-        assert_eq!(word_at(&install, FAST_PAGES_OFFSET), 3);
-        assert_eq!(word_at(&install, FAST_SHIFT_OFFSET), 12);
-        // The sum of the head: add each word to the sum rotated right by 27.
-        let mut sum = 0u32;
-        for word in code[8192..].as_chunks::<4>().0 {
-            sum = u32::from_le_bytes(*word).wrapping_add(sum.rotate_right(27));
-        }
-        assert_eq!(word_at(&install, FAST_SUMS_OFFSET + 8), sum);
-        assert_ne!(
-            word_at(&install, FAST_SUMS_OFFSET),
-            word_at(&install, FAST_SUMS_OFFSET + 4)
-        );
-        assert_eq!(word_at(&install, FAST_SUMS_OFFSET + 12), 0);
-        // More code than the sums can hold in 4 KB pages takes larger pages.
-        let mut large = file[..FAST_HEAD_SIZE].to_vec();
-        large.resize(FAST_HEAD_SIZE + 600 * 1024, 1);
-        let end = FAST_BASE + large.len() as u32;
-        large[FAST_CODE_END_OFFSET..FAST_CODE_END_OFFSET + 4].copy_from_slice(&end.to_le_bytes());
-        let install = install_file(&large).unwrap();
-        assert_eq!(word_at(&install, FAST_SHIFT_OFFSET), 13);
-        assert_eq!(word_at(&install, FAST_PAGES_OFFSET), 75);
-        // A head without the end of its code, or with sums, has no install file.
-        let mut unmarked = file.clone();
-        unmarked[FAST_CODE_END_OFFSET..FAST_CODE_END_OFFSET + 4].fill(0);
-        assert!(install_file(&unmarked).is_err());
-        let mut past = file.clone();
-        let beyond = FAST_BASE + file.len() as u32 + 4;
-        past[FAST_CODE_END_OFFSET..FAST_CODE_END_OFFSET + 4].copy_from_slice(&beyond.to_le_bytes());
-        assert!(install_file(&past).is_err());
-        let mut summed = file.clone();
-        summed[FAST_PAGES_OFFSET] = 1;
-        assert!(install_file(&summed).is_err());
     }
 
     #[test]

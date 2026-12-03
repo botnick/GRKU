@@ -479,7 +479,7 @@ static int read_plan(void)
         listed_choice[i] = get32(entry + GRKU_PLANNED_CHOICE);
         listed_record[i] = get32(entry + GRKU_PLANNED_RECORD);
         if (listed_status[i] > EFFECT_CODE_TAKEN || listed_choice[i] >= EFFECT_CHOICE_VALUES ||
-            (listed_record[i] != EFFECTS_NO_RECORD && listed_record[i] >= count)) return plan_failed(PLAN_CHECK_LISTED, i);
+            (listed_record[i] != EFFECTS_NO_RECORD && listed_record[i] >= count)) return STATUS_PLAN;
     }
     for (u32 i = 0; i < count; ++i) {
         copy(profiles[i], plan + GRKU_PLAN_HEADER_SIZE + i * GRKU_GRF_MAX_SIZE, GRKU_GRF_MAX_SIZE);
