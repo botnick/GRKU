@@ -16,7 +16,8 @@ The Film-like style of the Grain module (`modules/grain/grain.c`) follows the gr
 
 `sources/SPEKTRAFILM_LICENSE.txt` contains the upstream notice. `sources/CHANGELOG.txt` describes
 the changes: GRKit scans the four slide films directly instead of printing them, sets the scan
-levels of Vision3 500T, and fits each LUT to the effect model.
+levels of Vision3 500T, fits each LUT to the effect model, and extends the highlights of the
+color negatives above mid gray + 2 EV.
 
 ## Spectral Film LUT
 

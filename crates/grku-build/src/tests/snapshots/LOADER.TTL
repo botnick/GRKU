@@ -68,7 +68,7 @@ if modulewords < 0 goto reject
 if modulewords > 65536 goto reject
 if moduletiles < 0 goto reject
 if moduletiles > 128 goto reject
-expected = 2135 + count * 1088
+expected = 2140 + count * 1088
 if words != expected goto reject
 expectedchunks = (count + moduletiles + 65) / 40
 if chunks != expectedchunks goto reject
@@ -107,7 +107,7 @@ intdim artwork5 iconwords
 if modulewords <= 0 goto modules_ready
 intdim modulecode modulewords
 :modules_ready
-intdim tailarea 37023
+intdim tailarea 37799
 intdim textarea 29312
 failure = 62
 call write_error
