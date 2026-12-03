@@ -104,7 +104,13 @@ impl Look {
             "defaultCover":self.default_cover.as_ref().map(Cover::to_json)})
     }
     fn info(&self) -> Value {
-        json!({"id":self.file.id,"source":self.source,"loaded":self.loaded,"selected":self.selected,
+        // A look unlocked from Ricoh firmware is `native` also without a
+        // native cover, so that the phone does not show it as imported.
+        let source = match self.source {
+            "custom" if grku_core::native_look::is_firmware_look(&self.file.id) => "native",
+            source => source,
+        };
+        json!({"id":self.file.id,"source":source,"loaded":self.loaded,"selected":self.selected,
             "usedBy":self.used_by,"uses":self.uses.iter().map(use_json).collect::<Vec<_>>(),
             "pending":self.pending})
     }
