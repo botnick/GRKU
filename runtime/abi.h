@@ -605,10 +605,10 @@
 #define GRKU_HOST_DIAL_SHARED_OFF 6488
 /* The copy of the switch, Enable at Start, Distance Unit, Uncropped RAW,
    Simplified Info. Battery, Custom Picture, Show Text, Effect Icons in
-   Playback, Battery Percentage, and Keep Color Base, `MANAGE_COPY_WORDS` words
-   (runtime/manage.h), right after HOST_DIAL_SHARED_OFF, in the same file.
-   INSTALL takes them from the copy before the main state file, and writes the
-   values of the start here. */
+   Playback, Battery Percentage, and Partial Color Base, `MANAGE_COPY_WORDS`
+   words (runtime/manage.h), right after HOST_DIAL_SHARED_OFF, in the same
+   file. INSTALL takes them from the copy before the main state file, and
+   writes the values of the start here. */
 #define GRKU_HOST_MANAGE_COPY 6492
 #define GRKU_HOST_MANAGE_COPY_WORDS 10
 /* The native Image Control type plus 1 when ADJ last opened, or 0 when it was
@@ -645,23 +645,23 @@
    (runtime/menu.c: toning_track): an 8-byte icon descriptor, then the pixels,
    in a firmware block that the core makes at its first use; else 0. */
 #define GRKU_HOST_TONING_TRACK 6572
-/* The Keep Color track that the parameter page shows for a monochrome effect
-   (runtime/menu.c: keep_track): the native track of its row with a label for
-   each color, as HOST_TONING_TRACK keeps it; else 0. */
+/* The Partial Color track that the parameter page shows for a monochrome
+   effect (runtime/menu.c: keep_track): the native track of its row with a
+   label for each color, as HOST_TONING_TRACK keeps it; else 0. */
 #define GRKU_HOST_KEEP_TRACK 6576
-/* The look matrix of each look of Keep Color (`keep_color::LOOKS`), i16[9]
+/* The look matrix of each look of Partial Color (`keep_color::LOOKS`), i16[9]
    each, which INSTALL copies from the camera: a kept color renders with the
-   matrix of the look that Keep Color Base chooses (runtime/keep_color.h). */
+   matrix of the look that Partial Color Base chooses (runtime/keep_color.h). */
 #define GRKU_HOST_KEEP_LOOKS 6580
 #define GRKU_HOST_KEEP_LOOKS_WORDS 14
 /* The camera's Standard base gamma (u16[256], 0..16384 for scene-linear light
-   at the index K * linear), which INSTALL copies from the firmware: Keep Color
-   finds the light that the hue-sector stage sees for a color of a picture
-   through it and the curves of a record (runtime/keep_color.h). */
+   at the index K * linear), which INSTALL copies from the firmware: Partial
+   Color finds the light that the hue-sector stage sees for a color of a
+   picture through it and the curves of a record (runtime/keep_color.h). */
 #define GRKU_HOST_BASE_GAMMA 6636
 #define GRKU_HOST_BASE_GAMMA_WORDS 128
-/* The work area of Keep Color when it places the hue sectors of a kept color
-   (runtime/keep_color.h: keep_color_sectors). */
+/* The work area of Partial Color when it places the hue sectors of a kept
+   color (runtime/keep_color.h: keep_color_sectors). */
 #define GRKU_HOST_KEEP_SCRATCH 7148
 #define GRKU_HOST_KEEP_SCRATCH_WORDS 340
 /* The record whose Toning in the RAW development differs from its own
@@ -921,8 +921,8 @@
 /* UTF-16 effect name with its NUL. */
 #define GRKU_RECORD_NAME 0x668
 /* Bit 0 while the record renders monochrome, which the processing and the
-   picture hooks read; bit 1 for a monochrome effect, which keeps it while Keep
-   Color renders it in color (`keep_color`); bit 2 for a Solarized look
+   picture hooks read; bit 1 for a monochrome effect, which keeps it while
+   Partial Color renders it in color (`keep_color`); bit 2 for a Solarized look
    (GRKU_SOLARIZED_PREFIX), which takes only the Fn adjustments of
    GRKU_SOLARIZED_FN. */
 #define GRKU_RECORD_MONOCHROME 0x690
@@ -972,7 +972,7 @@
    fields at +0x6c, 60 3x3 i32 Q10 matrices at +0x98, the highlight-correction
    set at +0x908, and its control fields at +0x920. Zero without hue sectors. */
 #define GRKU_RECORD_MULTIAXIAL 0x740
-/* Keep Color of a monochrome effect: the Q13 gray row of the GRF (i16[3]),
+/* Partial Color of a monochrome effect: the Q13 gray row of the GRF (i16[3]),
    which INSTALL writes (`runtime/keep_color.h`). Zero for a color effect. */
 #define GRKU_RECORD_KEEP_COLOR 0x10c0
 /* The R, G, and B tone curves in the coefficients: 256 14-bit samples each,
@@ -985,7 +985,7 @@
    stay neutral. */
 #define GRKU_SOLARIZED_PREFIX "gr4-mono-solarized-"
 #define GRKU_SOLARIZED_FN 0x144U
-/* Keep Color of a monochrome effect (grku_core::keep_color): the count of
+/* Partial Color of a monochrome effect (grku_core::keep_color): the count of
    colors with Off, the count of its looks and the index of each in
    NATIVE_TYPE_CODES, the label of each color on the parameter page, and the
    selective color bytes of each color after Off. Then the rows of the bank of
@@ -1297,7 +1297,7 @@
 #define GRKU_TEXT_SUMMARY 8704
 /* The parameter page title of a GRKU session, after the summaries: the page,
    its vtable, the descriptor of the effect name, and the descriptor of the
-   Keep Color row of a monochrome effect. */
+   Partial Color row of a monochrome effect. */
 #define GRKU_TEXT_PARAMETER_TITLE 28648
 /* The native settings page of a GRKU session, before the parameter page title:
    the borrowed submenu entry, the text descriptors, and the views that show
@@ -1389,10 +1389,10 @@
 #define TEXT_UNIT 76
 /* The settings row that orders the options of a module page. */
 #define TEXT_ORDER 80
-/* The Keep Color row of the parameter page of a monochrome effect, in the
+/* The Partial Color row of the parameter page of a monochrome effect, in the
    place of the native Filter Effect row. */
 #define TEXT_KEEP_COLOR 81
-/* The Keep Color Base row of Shooting Settings, then its values Standard,
+/* The Partial Color Base row of Shooting Settings, then its values Standard,
    Vivid, and Positive Film: the look whose colors a kept color has. */
 #define TEXT_KEEP_LOOK 82
 /* The Uncropped RAW row of GRKU Settings. Its On and Off are TEXT_ON and
