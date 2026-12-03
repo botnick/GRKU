@@ -512,7 +512,8 @@
 #define GRKU_HOST_DEVELOP_CHANGES_WORDS 3
 /* CORE.CROP: 0 Off, then a focal-length crop step (runtime/crop.h). */
 #define GRKU_HOST_CROP 1044
-/* CORE.CROP_MODE: 0 crops photos, 1 draws the frame only. */
+/* CORE.CROP_MODE: 0 crops photos, 1 draws the frame only, 2 crops photos and
+   draws the frame in the uncropped live view. */
 #define GRKU_HOST_CROP_MODE 1048
 /* The native crop factor that the core set for CORE.CROP, as float bits, or 0
    while the camera keeps its own (runtime/crop.h). */
@@ -875,7 +876,7 @@
 #define GRKU_CORE_CROP_VALUES 5U
 #define GRKU_CORE_CROP_BIT 0x20
 #define GRKU_CORE_CROP_MODE 0x106U
-#define GRKU_CORE_CROP_MODE_VALUES 2U
+#define GRKU_CORE_CROP_MODE_VALUES 3U
 #define GRKU_CORE_CROP_MODE_BIT 0x40
 #define GRKU_CORE_ADJ 0x107U
 #define GRKU_CORE_ADJ_VALUES 6U
@@ -893,7 +894,7 @@
 #define GRKU_CORE_RECIPE_VALUES 0U
 #define GRKU_CORE_RECIPE_BIT 0x800
 #define GRKU_CORE_SETTING_WORDS 0,212,48,244,980,1044,1048,4048,192,1088,1092,0
-#define GRKU_CORE_SETTING_VALUES 0,9,5,4,2,5,2,6,19,4,2,0
+#define GRKU_CORE_SETTING_VALUES 0,9,5,4,2,5,3,6,19,4,2,0
 /* The state file ID of each CORE setting that has a header word, or 0
    (grku_core::runtime::state_key_id). */
 #define GRKU_CORE_SETTING_IDS 0U,484706023U,790270076U,977751003U,826089556U,660632122U,618415657U,458876999U,697053196U,862826181U,360900158U,0U
