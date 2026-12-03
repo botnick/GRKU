@@ -35,7 +35,7 @@ pub const DATA_LOCATION: u32 = 0x8000_0000;
 /// in the low half. The installer loads a module whose major equals its own
 /// and whose minor is not larger than its own (`runtime/sdk/grku.h`).
 pub const ABI_MAJOR: u32 = 2;
-pub const ABI_MINOR: u32 = 10;
+pub const ABI_MINOR: u32 = 11;
 /// The largest code, data, or BSS size of one module that the installer
 /// accepts.
 pub const MAX_SEGMENT: usize = 0x10000;
@@ -416,8 +416,10 @@ impl Module {
         let code = take(code_size as usize)?.to_vec();
         let data = take(data_size as usize)?.to_vec();
         let words = |part: &[u8]| -> Vec<u32> {
-            part.chunks_exact(4)
-                .map(|w| u32::from_le_bytes(w.try_into().unwrap()))
+            part.as_chunks::<4>()
+                .0
+                .iter()
+                .map(|w| u32::from_le_bytes(*w))
                 .collect()
         };
         let code_relocations = words(take(code_count as usize * 4)?);
@@ -428,7 +430,7 @@ impl Module {
         ensure!(at == bytes.len(), "Trailing bytes in module file");
         let mut name_list = names.split(|&b| b == 0);
         let mut imports = Vec::new();
-        for entry in entries.chunks_exact(2) {
+        for entry in entries.as_chunks::<2>().0 {
             let name = std::str::from_utf8(name_list.next().context("Missing import name")?)?;
             ensure!(
                 symbol_hash(name) == entry[0],

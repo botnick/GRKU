@@ -3737,6 +3737,32 @@ static void group_icons_follow_child_values(void)
     assert(group_icon(h,0)==GRKU_ICON_MODULE_TILE(7));
 }
 
+/* ABI 2.9: a page with an order lists the values of its setting in that
+   order in ADJ and in MENU, and each value keeps its number. The first
+   child gets three values, 0 to 2, listed 0, 2, 1. */
+static void page_order_lists_values_in_its_order(void)
+{
+    install_group_pages();
+    volatile u32 *h=test_header;
+    u32 child=TEST_PAGE+5*TEST_PAGE_SIZE, rows=child+0x200, order=child+0x3f0;
+    PAGE_WORD(rows,ROW_VALUES)=PAGE_WORD(rows+ROW_SIZE,ROW_VALUES);
+    settings_memory[SETTINGS_ENTRY(0)+2]=3;
+    settings_memory[SETTINGS_ENTRY(0)+1]=2;
+    PAGE_WORD(child,0)=PAGE_ORDER; PAGE_WORD(child,PAGE_ORDER_AT)=order+1; PAGE_WORD(order,0)=0x01020000U;
+    h[GRKU_HOST_MENU_LEVEL/4]=MENU_MODULE;
+    assert(menu_page(h,5)==&child_module && child_module.rows(h)==3);
+    assert(same(child_module.label(h,0),"Weak") && same(child_module.label(h,1),"Strong") &&
+           same(child_module.label(h,2),"Medium"));
+    assert(child_module.committed(h)==1 && child_module.checked(h,1));
+    child_module.apply(h,2);
+    assert(settings_memory[SETTINGS_ENTRY(0)+1]==1 && child_module.committed(h)==2);
+    /* The first row of the native settings page of MENU. */
+    assert(choice_settings[0].values(h)==3 && same(choice_settings[0].value_text(h,1),"Strong") &&
+           choice_settings[0].get(h)==2);
+    choice_settings[0].set(h,1);
+    assert(settings_memory[SETTINGS_ENTRY(0)+1]==2);
+}
+
 /* A choice page without an Off row shows its Off icon on row 0, as Grain
    shows its struck symbol. An Off row keeps the core Off icon, and the
    root keeps tile 0 while the setting is Off. */
@@ -4085,11 +4111,11 @@ static void the_recipes_menu_page_chooses_a_recipe_then_an_action(void)
     assert(row->get(h) == DIAL_NO_MARK && same(row->value_text(h, row->get(h)), ""));
     assert(row->values(h) == DIAL_ROWS && !dial->title(h));
     assert(dial->select(h, 0, DIAL_ROW_U(1)) && *state == (DIAL_PAGE_SHOWN | DIAL_ROW_U(1)));
-    assert(row->values(h) == 3 && same(row->value_text(h, 0), "Save Current Settings"));
-    assert(same(row->value_text(h, 1), "On"));
-    assert(same(row->value_text(h, 2), "Off") && same(row->value_text(h, 3), ""));
-    assert(menu_settings_current(1, 0, d) == 2 && menu_settings_current(2, 0, d) == 1);
-    assert(menu_settings_current(0, 0, d) == 1);
+    assert(row->values(h) == 3 && same(row->value_text(h, 0), "On"));
+    assert(same(row->value_text(h, 1), "Off"));
+    assert(same(row->value_text(h, 2), "Save Current Settings") && same(row->value_text(h, 3), ""));
+    assert(menu_settings_current(0, 0, d) == 2 && menu_settings_current(1, 0, d) == 1);
+    assert(menu_settings_current(2, 0, d) == 1);
     menu[MENU_ROWS_CURRENT / 4] = settings_pages[d];
     assert(settings_text(h, 0, settings_row_texts[d]) == (u32)services_word(h, SERVICES_MENU + MENU_ROWS_PAGE_TEXTS) + 1U);
     assert(same(dial->title(h), "U1"));
@@ -4098,7 +4124,7 @@ static void the_recipes_menu_page_chooses_a_recipe_then_an_action(void)
        which sets nothing, and on Save Current Settings saves nothing. OK
        sets a value and returns to the list. */
     assert(menu_settings_apply(DIAL_VALUE_OFF, 0, d) && dial_value(h, 1) == GRKU_DIAL_VALUE_ON);
-    assert(menu_settings_apply(DIAL_VALUE_SAVE, 0, d) && !slot_saves && !dial_has_set(h, 1));
+    assert(menu_settings_apply(dial_save_value(h, 1), 0, d) && !slot_saves && !dial_has_set(h, 1));
     assert(!h[GRKU_HOST_DIAL_SET_CHANGES / 4]);
     assert(dial->select(h, 0, DIAL_VALUE_OFF) && *state == DIAL_ROW_U(1) + 1U);
     assert(same(row->value_text(h, DIAL_ROW_U(1)), "U1: Off"));
@@ -4110,7 +4136,7 @@ static void the_recipes_menu_page_chooses_a_recipe_then_an_action(void)
     record_memory[TEST_REGIST(1)] = 1;
     dial_set(h, 1)[GRKU_DIAL_SET_COUNT] = 1;
     dial_slot_record(h, 1)[GRKU_DIAL_SLOT_NAME] = dial_name_hash(TEST_RECORD + TEST_NAME(1));
-    assert(dial->select(h, 0, DIAL_ROW_U(1)) && row->values(h) == 4 && same(row->value_text(h, 3), "Old"));
+    assert(dial->select(h, 0, DIAL_ROW_U(1)) && row->values(h) == 4 && same(row->value_text(h, DIAL_VALUE_SNAPSHOT), "Old"));
     memcpy(record_memory + TEST_NAME(1), "Mine", 5);
     assert(menu_settings_controller(settings_pages[d]) == settings_pages[d]);
     assert(!dial_has_set(h, 1) && !dial_slot_record(h, 1)[GRKU_DIAL_SLOT_NAME] && row->values(h) == 3);
@@ -5081,7 +5107,7 @@ static void dial_save_as(u32 u, const char *typed)
 {
     volatile u32 *h = test_header;
     const Setting *dial = dial_values_of(u);
-    assert(dial->select(h, TEST_OBJECTS + 0x800U, DIAL_VALUE_SAVE));
+    assert(dial->select(h, TEST_OBJECTS + 0x800U, dial_save_value(h, u)));
     dial_menu_confirmed(1, u);
     ui_word(h, UI_KEYBOARD)[0] = 0;
 #ifdef TEST_KEYBOARD_MODEL
@@ -5164,8 +5190,8 @@ static void the_mode_dial_page_sets_what_each_position_does(void)
        mark on On. */
     *state = 0;
     assert(dial->select(h, 0, DIAL_ROW_U(2)) && *state == (DIAL_PAGE_SHOWN | DIAL_ROW_U(2)) && same(dial->title(h), "U2"));
-    assert(dial->values(h) == 3 && same(dial->value_text(h, 0), "Save Current Settings"));
-    assert(same(dial->value_text(h, 1), "On") && same(dial->value_text(h, 2), "Off"));
+    assert(dial->values(h) == 3 && same(dial->value_text(h, 0), "On") && same(dial->value_text(h, 1), "Off"));
+    assert(same(dial->value_text(h, 2), "Save Current Settings"));
     assert(dial->get(h) == DIAL_VALUE_ON && dial->cursor(h) == DIAL_VALUE_ON && same(dial->value_text(h, 3), ""));
     changes = h[GRKU_HOST_DIAL_SET_CHANGES / 4];
     assert(dial->select(h, 0, DIAL_VALUE_OFF) && *state == DIAL_ROW_U(2) + 1U && dial_value(h, 2) == GRKU_DIAL_VALUE_OFF);
@@ -5195,7 +5221,7 @@ static void the_mode_dial_saves_the_current_settings_in_a_user_mode(void)
     /* OK on Save Current Settings asks with "Overwrite U2?" and saves
        nothing. Cancel saves nothing and opens no keyboard. */
     dial = dial_values_of(2);
-    assert(dial->select(h, TEST_OBJECTS + 0x800U, DIAL_VALUE_SAVE) && *state == (DIAL_PAGE_SHOWN | DIAL_ROW_U(2)));
+    assert(dial->select(h, TEST_OBJECTS + 0x800U, dial_save_value(h, 2)) && *state == (DIAL_PAGE_SHOWN | DIAL_ROW_U(2)));
     assert(same((const u16 *)recipe_text_at(h, RECIPE_BOX_AT), "Overwrite U2?"));
     assert(services_word(h, SERVICES_DIAL + DIAL_PAGE)[0] == TEST_OBJECTS + 0x800U);
     dial_menu_confirmed(0, 2);
@@ -5249,7 +5275,8 @@ static void the_mode_dial_saves_the_current_settings_in_a_user_mode(void)
     h[GRKU_HOST_MODULE / 4] = 0;
     /* The values of U2 list the snapshot by its name, with the mark on it;
        the list shows it too. */
-    assert(dial->values(h) == 4 && dial->get(h) == DIAL_VALUE_SNAPSHOT && same(dial->value_text(h, 3), "Street"));
+    assert(dial->values(h) == 4 && dial->get(h) == DIAL_VALUE_SNAPSHOT && same(dial->value_text(h, 2), "Street"));
+    assert(same(dial->value_text(h, 3), "Save Current Settings"));
     *state = 0;
     assert(same(dial->value_text(h, DIAL_ROW_U(2)), "U2: Street"));
     /* On keeps the snapshot, so its name comes back. */
@@ -6457,8 +6484,15 @@ static void battery_percent_reads_the_power_report(void)
     /* A shown value falls below 10, and the lowest step shows at once. */
     assert((battery_next(10 | 100U << BATTERY_CHANGE_SHIFT, 2, 100 + BATTERY_FALL_WAIT) & BATTERY_SHOWN_MASK) == 8);
     assert(battery_next(BATTERY_FRONT, BATTERY_PERCENT_MIN, 5) == (BATTERY_FRONT | 2 | 5U << BATTERY_CHANGE_SHIFT));
-    assert(battery_frame(0, 0, BATTERY_FILL) >> 24 == 0 && battery_frame(9, 10, BATTERY_FILL) == 0xfffefefeU &&
-           battery_frame(30, 20, BATTERY_FILL_LOW) == BATTERY_FILL_LOW && battery_frame(7, 20, BATTERY_FILL_LOW) == BATTERY_FILL && battery_frame(4, 20, BATTERY_FILL) == 0xfe000000U);
+    assert(battery_frame(0, 0, BATTERY_CHARGE, 43) >> 24 == 0 && battery_frame(9, 10, BATTERY_CHARGE, 43) == 0xfffefefeU &&
+           battery_frame(7, 20, BATTERY_FILL_LOW, 43) == BATTERY_FILL && battery_frame(4, 20, BATTERY_CHARGE, 43) == 0xfe000000U);
+    /* The fill takes the share of the charge from the right end of the inside, away from the cap. */
+    assert(battery_columns(2) == 1 && battery_columns(50) == 22 && battery_columns(100) == BATTERY_INSIDE_COLUMNS);
+    assert(battery_frame(53, 20, BATTERY_CHARGE, 1) == BATTERY_CHARGE && battery_frame(52, 20, BATTERY_CHARGE, 1) == BATTERY_FILL &&
+           battery_frame(11, 20, BATTERY_CHARGE, 43) == BATTERY_CHARGE && battery_frame(54, 20, BATTERY_CHARGE, 43) == 0xfffefefeU);
+    /* A digit is black where the table is white, and its outline keeps the pixel under it. */
+    assert(battery_ink(BATTERY_CHARGE, 255) == 0xff000000U && battery_ink(BATTERY_FILL_LOW, 0) == BATTERY_FILL_LOW &&
+           battery_ink(BATTERY_FILL, 128) == 0xff353535U);
 }
 static void playback_put(unsigned at, unsigned value, unsigned bytes)
 {
@@ -7388,6 +7422,7 @@ int main(void)
     settings_entry_enable_preserves_each_value();
     a_settings_section_row_has_no_choice_value();
     group_icons_follow_child_values();
+    page_order_lists_values_in_its_order();
     choice_off_row_shows_the_page_off_icon();
     group_ok_opens_each_child_and_returns_to_its_row();
     group_pages_open_children_and_return_without_committing();

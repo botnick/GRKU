@@ -80,11 +80,11 @@
    "upstream": "https://github.com/t3mujin/t3mujinpack/blob/0b421f3e25209ed78253d1724a29cc6255c5e7fe/LICENSE.txt"
   },
   "CHANGELOG.txt": {
-   "sha256": "8741f4335c2ee044308db7d8d65cf2e2446fac02e46e2d27a7017ae289ff8875",
+   "sha256": "b39397d2bce11d836c7433cecd5d45df713475a2e3a9b4875d8c73f290ccf271",
    "license": "upstream-changes"
   },
   "bake_spektrafilm.py": {
-   "sha256": "5157349a211a4f906a9dc433590ee7e976c2d4a709b1bb43830b8de63cc0f39a",
+   "sha256": "5cb92c7d323cc7bf92c46c66d4ca43eaeab69a6a75725bcca87ecba85f83cb77",
    "license": "project"
   },
   "bake_spectral_film_lut.py": {
@@ -860,6 +860,18 @@
    "sha256": "6a49feb230f49c8b9f82a1dfbb61c38dcb72e996f319c25cc04af1e6b1cc183d",
    "upstream": "FLog2_to_CLASSIC-Neg._65grid_V.1.00.cube",
    "recipe": "make_fujifilm_recipe.mjs FLog2_to_CLASSIC-Neg._65grid_V.1.00.cube '{\"wbRed\":1,\"wbBlue\":-3,\"highlight\":-2,\"shadow\":-1,\"color\":1,\"chrome\":1,\"chromeBlue\":1,\"dr\":\"DR-Auto\",\"wb\":\"Auto\"}'"
+  },
+  "portra-800-push1-v1.cube": {
+   "generator": "spektrafilm",
+   "sha256": "b7d6f3e94d9f824de789036b5f0b63822f6426fb553afed639204de346e4630d"
+  },
+  "verita-200d-2383-v1.cube": {
+   "generator": "spektrafilm",
+   "sha256": "4d09dc050518c5c7fba732fc10ebf6ce0fc0409524793972c6023c8b16f09c4f"
+  },
+  "vision3-200t-2393-v1.cube": {
+   "generator": "spektrafilm",
+   "sha256": "700268ec3c62a812fda10eeec88e9ba813945751c7cf5e0c352ae27a634d6535"
   }
  }
 }

@@ -48,6 +48,9 @@ RECIPES = {
     "spk-vision3-50d-2383-v1": ("kodak_vision3_50d", "kodak_2383"),
     "spk-vision3-200t-2383-v1": ("kodak_vision3_200t", "kodak_2383"),
     "spk-verita-200d-v1": ("kodak_verita_200d", "kodak_portra_endura"),
+    "portra-800-push1-v1": ("kodak_portra_800_push1", "kodak_portra_endura"),
+    "vision3-200t-2393-v1": ("kodak_vision3_200t", "kodak_2393"),
+    "verita-200d-2383-v1": ("kodak_verita_200d", "kodak_2383"),
 }
 
 # Effects whose print is scanned with fixed black and white levels.

@@ -46,7 +46,7 @@ AT(GrkuLayer, order, GRM_LAYER_ORDER_AT);
 AT(GrkuLayer, condition_count, GRM_LAYER_CONDITION_COUNT_AT);
 AT(GrkuLayer, conditions, GRM_LAYER_CONDITIONS_AT);
 
-SIZE(GrkuPage, GRM_PAGE_FN);
+SIZE(GrkuPage, GRM_PAGE_ORDER);
 AT(GrkuPage, size, 0);
 AT(GrkuPage, kind, GRM_PAGE_KIND_AT);
 AT(GrkuPage, setting, GRM_PAGE_SETTING_AT);
@@ -61,6 +61,7 @@ AT(GrkuPage, children, GRM_PAGE_CHILDREN_AT);
 AT(GrkuPage, icon, GRM_PAGE_ICON_AT);
 AT(GrkuPage, fn_value, GRM_PAGE_FN_VALUE_AT);
 AT(GrkuPage, fn_setting, GRM_PAGE_FN_SETTING_AT);
+AT(GrkuPage, order, GRM_PAGE_ORDER_AT);
 
 SIZE(GrkuIcon, GRM_ICON);
 AT(GrkuIcon, kind, GRM_ICON_KIND_AT);

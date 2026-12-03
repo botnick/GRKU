@@ -65,8 +65,10 @@ fn read_settings(backend: &mut dyn RuntimeBackend) -> Result<Vec<Option<u32>>> {
         return Err(malformed());
     }
     Ok(bytes
-        .chunks_exact(4)
-        .map(|word| u32::from_le_bytes(word.try_into().expect("a word")))
+        .as_chunks::<4>()
+        .0
+        .iter()
+        .map(|word| u32::from_le_bytes(*word))
         .map(|value| (value != CONTROL_SETTING_NONE).then_some(value))
         .collect())
 }
@@ -236,8 +238,8 @@ fn write_picture(root: &Path, body: &[u8]) -> Result<Reply> {
 fn remove_picture(root: &Path) -> Result<Reply> {
     let path = picture_path(root);
     let directory = path.parent().expect("the data folder");
-    let entries = fs::read_dir(directory).map_err(|_| card_unreadable())?;
-    for entry in entries.flatten() {
+    let entries = crate::directory::read(directory).map_err(|_| card_unreadable())?;
+    for entry in entries {
         let _ = fs::metadata(entry.path());
     }
     match fs::remove_file(&path) {

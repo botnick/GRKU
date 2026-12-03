@@ -1226,31 +1226,36 @@ export const MODULE_SETTINGS: readonly ModuleInfo[] = [
             "Off",
             "Weak",
             "Medium",
-            "Strong"
+            "Strong",
+            "Extra Weak"
           ],
           "zh-Hans": [
             "关闭",
             "弱",
             "中",
-            "强"
+            "强",
+            "特弱"
           ],
           "zh-Hant": [
             "關閉",
             "弱",
             "中",
-            "強"
+            "強",
+            "特弱"
           ],
           "ja": [
             "オフ",
             "弱",
             "中",
-            "強"
+            "強",
+            "特弱"
           ],
           "ko": [
             "꺼짐",
             "약",
             "중",
-            "강"
+            "강",
+            "매우 약"
           ]
         },
         "default": 0,
@@ -1322,31 +1327,36 @@ export const MODULE_SETTINGS: readonly ModuleInfo[] = [
             "Off",
             "Weak",
             "Medium",
-            "Strong"
+            "Strong",
+            "Extra Weak"
           ],
           "zh-Hans": [
             "关闭",
             "弱",
             "中",
-            "强"
+            "强",
+            "特弱"
           ],
           "zh-Hant": [
             "關閉",
             "弱",
             "中",
-            "強"
+            "強",
+            "特弱"
           ],
           "ja": [
             "オフ",
             "弱",
             "中",
-            "強"
+            "強",
+            "特弱"
           ],
           "ko": [
             "꺼짐",
             "약",
             "중",
-            "강"
+            "강",
+            "매우 약"
           ]
         },
         "default": 0,

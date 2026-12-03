@@ -8,9 +8,12 @@ parameters, not the LUTs.
 ## spektrafilm
 
 Portra 400, Gold 200, Ektar 100, Pro 400H, Superia 400, Vision3 250D, Vision3 500T, Portra 800 +2,
-Kodachrome 64, Velvia 100, Ektachrome E100, Fujicolor C200, UltraMax 400, Provia 100F, Portra 160, Portra 800, Vision3 50D, Vision3 200T, and Verita 200D derive from LUTs of [spektrafilm](https://github.com/andreavolpato/spektrafilm) 0.3.4 by Andrea Volpato,
-licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). These effect
-definitions are also licensed under CC BY-SA 4.0.
+Kodachrome 64, Velvia 100, Ektachrome E100, Fujicolor C200, UltraMax 400, Provia 100F, Portra 160,
+Portra 800, Portra 800 +1, Vision3 50D, Vision3 200T, V3 2393 200T, Verita 200D, and Verita 200D 2383
+derive from LUTs of
+[spektrafilm](https://github.com/andreavolpato/spektrafilm) 0.3.4 by Andrea Volpato, licensed under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). These effect definitions are also
+licensed under CC BY-SA 4.0.
 
 The Film-like style of the Grain module (`modules/grain/grain.c`) follows the grain model of spektrafilm (`src/spektrafilm/model/grain.py`); it is a new implementation in integers, not a copy of that code, written by piratenpanda for GRKit (pull request #122) and ported to GRKU.
 
