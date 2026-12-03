@@ -13,7 +13,6 @@ import { cameraTerms, RECIPE_STRINGS } from '../recipeStrings';
 import { useCatalog } from '../useCatalog';
 import { MARK, signed } from '../signature';
 import { EffectIcon } from './EffectIcon';
-import { ModeDialPlanner } from './ModeDial';
 import { Example, EXAMPLES, TILES } from './ModuleExamples';
 import cameraAdjImage from '../assets/camera-adj.webp';
 
@@ -298,9 +297,6 @@ export function Home({
             {t.landing.adjCaption} {t.landing.menuCaption}
           </figcaption>
         </figure>
-        <div className="min-w-0 lg:col-span-2">
-          <ModeDialPlanner r={r} />
-        </div>
       </section>
 
       <section id="cameras" className={cn(SECTION, 'grid gap-x-14 gap-y-12 lg:grid-cols-2')} aria-label={t.site.camerasTitle}>

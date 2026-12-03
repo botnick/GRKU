@@ -1,4 +1,4 @@
-import { Brush, Film } from 'lucide-react';
+import { Brush, Film, Thermometer } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Badge } from '@/components/ui/badge';
@@ -25,7 +25,6 @@ import {
 import type { Language, Strings } from '../i18n';
 import type { RecipeStrings } from '../recipeStrings';
 import { cameraTerms } from '../recipeStrings';
-import { TonePad } from './TonePad';
 import { RecipePhoto } from './RecipePhoto';
 import { CORRECTION_NAMES, LEVELS, PARAMETER_NAMES, RecipeSheet, WB_NAMES, recipeChips } from './RecipeSheet';
 import { encodeLibrary, type Family, type Metering, type Nd, type Recipe } from '../recipes';
@@ -374,28 +373,10 @@ export function RecipeEditor({
               </div>
             </div>
 
-            {colorControls && !monochrome ? (
-              <section className="flex flex-col gap-2">
-                <h4 className="text-sm font-medium">{r.toneTitle}</h4>
-                <TonePad
-                  x={warmth}
-                  y={levelOf('Saturation')}
-                  xRange={[-7, 7]}
-                  yRange={[-4, 4]}
-                  yDisabled={draft.lookKind !== 'native' || !hasParameter('Saturation')}
-                  onChange={(nx, ny) => {
-                    if (nx !== warmth) setWarmth(nx);
-                    if (ny !== levelOf('Saturation') && draft.lookKind === 'native' && hasParameter('Saturation')) setLevel('Saturation', ny);
-                  }}
-                  labels={[`B ${r.wizCool}`, `A ${r.wizWarm}`, r.toneMuted, r.toneVivid]}
-                  values={[`WB ${shiftText(warmth + MIDDLE, 'B', 'A')}`, `SAT ${signed(levelOf('Saturation'))}`]}
-                  hint={r.toneHint}
-                />
-              </section>
-            ) : null}
             <div className="grid gap-5 sm:grid-cols-2">
               {draft.lookKind === 'native' ? (
                 <>
+                  <Slider id="s-color" label={LEVELS[0]!.name} icon={LEVELS[0]!.icon} value={levelOf('Saturation')} min={-4} max={4} disabled={!hasParameter('Saturation')} onChange={(v) => setLevel('Saturation', v)} text={hasParameter('Saturation') ? signed(levelOf('Saturation')) : r.wizNoColor} />
                   <Slider id="s-contrast" label={LEVELS[3]!.name} icon={LEVELS[3]!.icon} value={levelOf('Contrast')} min={-4} max={4} disabled={!hasParameter('Contrast')} onChange={(v) => setLevel('Contrast', v)} text={signed(levelOf('Contrast'))} />
                   <Slider id="s-key" label={LEVELS[2]!.name} icon={LEVELS[2]!.icon} value={levelOf('ImageKey')} min={-4} max={4} disabled={!hasParameter('ImageKey')} onChange={(v) => setLevel('ImageKey', v)} text={signed(levelOf('ImageKey'))} />
                 </>
@@ -403,6 +384,7 @@ export function RecipeEditor({
                 <p className="text-sm text-muted-foreground sm:col-span-2">{draft.lookKind === 'effect' ? r.wizStartEffectText : r.wizStartKeptText}</p>
               )}
               <Slider id="s-grain" label={r.grain} icon={Film} value={draft.grain === UNSET ? 0 : Number(draft.grain)} min={0} max={4} onChange={(v) => set('grain', v === 0 ? UNSET : String(v))} text={r.grainLevels[draft.grain === UNSET ? 0 : Number(draft.grain)] ?? ''} />
+              <Slider id="s-warmth" label="WB Compensation" icon={Thermometer} value={warmth} min={-7} max={7} disabled={!colorControls || monochrome} onChange={setWarmth} text={shiftText(warmth + MIDDLE, 'B', 'A')} ends={[`B ${r.wizCool}`, `A ${r.wizWarm}`]} />
             </div>
 
             <Accordion type="single" collapsible>
