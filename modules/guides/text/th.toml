@@ -1,0 +1,21 @@
+title = "Guides"
+rows = ["ปิด", "3x3 กริด", "กลาง", "อัตราส่วนทองคำ", "เส้นทแยงมุม", "3x3 กริด + จุดกลาง", "เกลียวทอง", "สมมาตรแบบไดนามิก"]
+
+[settings.STYLE]
+label = "รูปแบบ"
+
+[settings.COLOR]
+label = "สี"
+values = ["ดำ", "ขาว", "เหลือง"]
+
+[settings.OPACITY]
+label = "ความทึบ"
+values = ["50%", "100%"]
+
+[settings.DISP]
+label = "ซ่อนด้วยปุ่ม DISP"
+values = ["เปิด", "ปิด"]
+
+[settings.SPIRAL]
+label = "จุดกลางเกลียว"
+values = ["ซ้ายบน", "ขวาบน", "ขวาล่าง", "ซ้ายล่าง"]

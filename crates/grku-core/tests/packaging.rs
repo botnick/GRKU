@@ -736,6 +736,7 @@ fn a_package_has_the_guide_of_its_language_only() {
             "GRKU インストールガイド.pdf",
             "GRKU 설치 가이드.pdf",
             "Guía de instalación de GRKU.pdf",
+            "คู่มือติดตั้ง GRKU.pdf",
         ]
     );
     // The GR IV guide names each release of GR IV; each has its own build.

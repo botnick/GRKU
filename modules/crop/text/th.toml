@@ -1,0 +1,16 @@
+title = "Crop"
+# GR IIIx shows the focal lengths of its 40 mm lens instead: 50, 57, 71, and 100 mm.
+rows = ["ปิด", "35mm", "40mm", "50mm", "70mm"]
+# The value in the root row, which has less room than a row.
+summaries = ["ปิด", "35mm", "40mm", "50mm", "70mm"]
+
+[settings."CORE.CROP"]
+label = "ความยาวโฟกัส"
+
+[settings."CORE.CROP_MODE"]
+label = "โหมด"
+values = ["ตัดส่วน", "แสดงเฉพาะกรอบ", "ตัดส่วน+แสดงกรอบ"]
+
+[settings.MASK]
+label = "การบังภาพนอกกรอบ"
+values = ["มืด", "ดำ", "เส้นกรอบ"]

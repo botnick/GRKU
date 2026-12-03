@@ -1,0 +1,27 @@
+title = "Glow"
+
+[children.BLOOM]
+title = "แสงฟุ้ง"
+
+[children.HALATION]
+title = "ขอบแสงฟิล์ม"
+
+[settings.BLOOM]
+label = "ความเข้ม"
+values = ["ปิด", "ต่ำ", "ปานกลาง", "สูง", "ต่ำมาก"]
+
+[settings.HALATION]
+label = "ความเข้ม"
+values = ["ปิด", "ต่ำ", "ปานกลาง", "สูง", "ต่ำมาก"]
+
+[settings.HALATION_COLOR]
+label = "สี"
+values = ["สีแดง", "สีส้ม", "สีทอง", "สีขาว"]
+
+[settings.BLOOM_ICON]
+label = "แสดงไอคอน"
+values = ["เปิด", "ปิด"]
+
+[settings.HALATION_ICON]
+label = "แสดงไอคอน"
+values = ["เปิด", "ปิด"]

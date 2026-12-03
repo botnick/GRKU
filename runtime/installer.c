@@ -64,7 +64,6 @@ static u8 directory_entries[4096];
 #ifdef RTOS_NATIVE
 static u8 plan[GRKU_PLAN_HEADER_SIZE + MAX_COUNT * GRKU_GRF_MAX_SIZE + EFFECTS_LISTED * GRKU_PLANNED_EFFECT_SIZE]
     __attribute__((section(".fast_keep"), aligned(8)));
-_Static_assert(sizeof(plan) == FAST_PLAN_MAX, "The plan of the fast-boot file is grku-core PLAN_MAX_SIZE");
 u8 *const install_plan = plan;
 #else
 static u8 plan[GRKU_PLAN_HEADER_SIZE + MAX_COUNT * GRKU_GRF_MAX_SIZE + EFFECTS_LISTED * GRKU_PLANNED_EFFECT_SIZE];

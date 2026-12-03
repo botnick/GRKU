@@ -561,6 +561,7 @@ int main(void)
             Language::Japanese => r#"["オフ", "オン"]"#,
             Language::Korean => r#"["꺼짐", "켜짐"]"#,
             Language::Spanish => r#"["Off", "On"]"#,
+            Language::Thai => r#"["ปิด", "เปิด"]"#,
         };
         files.insert(
             format!("text/{}.toml", language.code()),

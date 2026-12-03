@@ -1,0 +1,13 @@
+title = "Border"
+rows = ["ปิด", "กรอบบาง", "กรอบกว้าง", "กรอบอินสแตนต์"]
+
+[settings."CORE.BORDER"]
+label = "รูปแบบ"
+
+[settings."CORE.BORDER_COLOR"]
+label = "สี"
+values = ["ขาว", "ดำ"]
+
+[settings.ICON]
+label = "แสดงไอคอน"
+values = ["เปิด", "ปิด"]

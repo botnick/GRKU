@@ -2951,6 +2951,7 @@ export const TYPE_NAMES: Readonly<Record<string, readonly string[]>> = {
   'ja': ["スタンダード","ビビッド","モノトーン","ソフトモノトーン","ハードモノトーン","ハイコントラスト白黒","ネガフィルム調","ポジフィルム調","ブリーチバイパス","レトロ","HDR調","クロスプロセス","シネマ調(イエロー)","シネマ調(グリーン)","スタンダード","ソフト","ハイコントラスト","グレイニー","ソリッド","HDR調","ソラリゼーション調"],
   'ko': ["스탠다드","비비드","모노톤","소프트 모노톤","하드 모노톤","하이 콘트라스트 흑백","네거티브 필름","포지티브 필름","블리치 바이패스","레트로","HDR 톤","크로스 프로세스","시네마(옐로)","시네마(그린)","표준","소프트","하이 콘트라스트","그레이니","솔리드","HDR톤","솔라리제이션톤"],
   'es': ["Estándar","Intenso","Monótono","Monótono suave","Monótono fuerte","B&N alto contraste","Película negativa","Película positiva","Desaturación color","Retro","Tono HDR","Proceso cruzado","Cine (amarillo)","Cine (verde)","Estándar","Contraste suave","Alto contraste","Granuloso","Liso","Tono HDR","Efecto solarizado"],
+  'th': ["มาตรฐาน","ภาพคมชัดสีสด","ขาวดำ","ขาวดำนุ่มนวล","ขาวดำเข้ม","เข้มแสงสูงขาวดำ","ฟิล์มเนกาทีฟ","ฟิล์มโพสิทีฟ","บลีชบายพาส","ภาพเก่า","โทน HDR","ครอสโพสเซส","ภาพยนตร์ (เหลือง)","ภาพยนตร์ (เขียว)","มาตรฐาน","นุ่มนวล","เข้มแสงสูง","เกรนแตก","ทึบ","โทน HDR","เอฟเฟกต์โซลาไรเซชัน"],
 };
 
 /** Whether GR III, then GR IV, has each type, by portable index. */

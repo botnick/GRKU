@@ -1242,13 +1242,13 @@
 #define GRKU_SHOT_INFO_KNOWN_ALL 127
 
 /* Menu text after the picture scratch, in each menu language: 0 English, 1
-   Simplified Chinese, 2 Traditional Chinese, 3 Japanese, 4 Korean, 5 Spanish.
-   The installer copies the label table of the build to offset 0: for each
-   language, GRKU_TEXT_STRINGS u16 byte offsets from the text start, then
+   Simplified Chinese, 2 Traditional Chinese, 3 Japanese, 4 Korean, 5 Spanish,
+   6 Thai. The installer copies the label table of the build to offset 0: for
+   each language, GRKU_TEXT_STRINGS u16 byte offsets from the text start, then
    NUL-terminated UTF-16 strings. At GRKU_TEXT_SUMMARY, the installer writes
    the Image Control summary of each record in each language,
    GRKU_SUMMARY_UNITS units each, language-major. */
-#define GRKU_TEXT_SIZE 32768
+#define GRKU_TEXT_SIZE 38912
 /* Live-view labels after the menu text. The installer copies the label table
    of the build (grku_core::artwork::overlay_labels): the labels, then the
    glyphs from GRKU_GLYPH_FIRST. For entry n, a u16 width, a u16 height, and
@@ -1285,7 +1285,7 @@
 /* The tail array: the picture scratch, the profile table, and the curves. */
 #define GRKU_TAIL_SIZE 151196
 /* The text area array: the menu text, then the live-view labels. */
-#define GRKU_TEXT_AREA_SIZE 121344
+#define GRKU_TEXT_AREA_SIZE 127488
 /* The own red and blue curves of the native looks with Toning: for each of
    GRKU_TONE_SLOTS slots, 256 u16 red samples, then the blue ones. */
 #define GRKU_TONE_CURVES 142460
@@ -1303,22 +1303,22 @@
 #define GRKU_SOFT_TAG 16
 #define GRKU_SOFT_ENTRY_SIZE 1552
 #define GRKU_SOFT_ENTRIES 2
-#define GRKU_TEXT_SUMMARY 12288
-#define GRKU_TEXT_SUMMARY 12288
+#define GRKU_TEXT_SUMMARY 14336
+#define GRKU_TEXT_SUMMARY 14336
 /* The parameter page title of a GRKU session, after the summaries: the page,
    its vtable, the descriptor of the effect name, and the descriptor of the
    Partial Color row of a monochrome effect. */
-#define GRKU_TEXT_PARAMETER_TITLE 32744
+#define GRKU_TEXT_PARAMETER_TITLE 38888
 /* The native settings page of a GRKU session, before the parameter page title:
    the borrowed submenu entry, the text descriptors, and the views that show
    settings (runtime/menu.c). */
-#define GRKU_TEXT_SETTINGS 32232
+#define GRKU_TEXT_SETTINGS 38376
 /* The value of a group page in MENU and on the ADJ root, before the native
    settings page: the titles of the children that are on, joined by a slash,
    GRKU_TEXT_GROUP_UNITS units with the NUL. */
-#define GRKU_TEXT_GROUP_VALUE 31720
+#define GRKU_TEXT_GROUP_VALUE 37864
 #define GRKU_TEXT_GROUP_UNITS 256
-#define GRKU_TEXT_LANGUAGES 6
+#define GRKU_TEXT_LANGUAGES 7
 #define GRKU_TEXT_RECORDS 50
 #define GRKU_TEXT(h) ((h)[GRKU_HOST_TEXT_AREA/4])
 #define GRKU_LABELS(h) (GRKU_TEXT(h)+GRKU_TEXT_SIZE)

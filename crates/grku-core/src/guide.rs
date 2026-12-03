@@ -14,9 +14,9 @@ use crate::{
     Files,
 };
 
-/// The language of a guide: a package language, or Thai. The camera has no Thai
-/// font, so Thai is a guide language only: the site offers the Thai guide, and
-/// the menu and package text stay English.
+/// The language of a guide: a package language, or Thai. Thai is a package and
+/// menu language too (`Language::Thai`, RICOH's Thai menu with RT_TAI.bin); this
+/// variant keeps the guide list of the site.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum GuideLanguage {
     Package(Language),
@@ -102,6 +102,7 @@ impl Language {
             Language::Japanese => "GRKU インストールガイド",
             Language::Korean => "GRKU 설치 가이드",
             Language::Spanish => "Guía de instalación de GRKU",
+            Language::Thai => "คู่มือติดตั้ง GRKU",
         }
     }
 
@@ -139,6 +140,8 @@ impl Language {
             (true, Language::Spanish) => {
                 include_str!("../../../resources/INSTALLATION-GR4.es.md")
             }
+            (false, Language::Thai) => include_str!("../../../resources/INSTALLATION.th.md"),
+            (true, Language::Thai) => include_str!("../../../resources/INSTALLATION-GR4.th.md"),
         }
     }
 
@@ -146,6 +149,9 @@ impl Language {
     /// firmware 2.10" for one version, or "... firmware 2.10, 2.20, or 2.21"
     /// for the releases of the camera.
     pub fn camera_phrase(self, camera: &Camera, versions: &[&str]) -> String {
+        if self == Language::Thai {
+            return GuideLanguage::Thai.camera_phrase(camera, versions);
+        }
         // The list separator, and the word before the last version.
         let (and, word, comma, or) = match self {
             Language::English => ("and", "firmware", ", ", " or "),
@@ -154,6 +160,7 @@ impl Language {
             Language::Japanese => ("および", "ファームウェア", "、", " または "),
             Language::Korean => ("및", "펌웨어", ", ", " 또는 "),
             Language::Spanish => ("y", "con firmware", ", ", " o "),
+            Language::Thai => unreachable!(),
         };
         let list = match versions {
             [] => String::new(),
@@ -267,6 +274,7 @@ fn recovery_guide(language: Language) -> &'static str {
         Language::Japanese => include_str!("../../../resources/RECOVERY.ja.md"),
         Language::Korean => include_str!("../../../resources/RECOVERY.ko.md"),
         Language::Spanish => include_str!("../../../resources/RECOVERY.es.md"),
+        Language::Thai => include_str!("../../../resources/RECOVERY.th.md"),
     }
 }
 
@@ -281,6 +289,7 @@ fn text_settings(language: Language) -> &'static str {
         Language::Japanese => r#"font: "Noto Sans JP", lang: "ja""#,
         Language::Korean => r#"font: "Noto Sans KR", lang: "ko""#,
         Language::Spanish => r#"font: "Noto Sans SC", lang: "es""#,
+        Language::Thai => r#"font: ("Noto Sans Thai", "Noto Sans SC"), lang: "th""#,
     }
 }
 

@@ -1,0 +1,37 @@
+title = "Date Imprint"
+rows = ["ปิด", "'YY M D", "'YY M D H:MM", "M D 'YY", "D M 'YY", "D M 'YY H:MM"]
+
+[settings.STYLE]
+label = "รูปแบบวันที่"
+
+[settings.LOOK]
+label = "แบบอักษรวันที่"
+values = ["คลาสสิก", "GR1s", "GR II"]
+
+[settings.POSITION]
+label = "ตำแหน่งวันที่"
+values = ["แบบฟิล์ม", "ตั้งตรง"]
+
+[settings.ICON]
+label = "แสดงไอคอน"
+values = ["เปิด", "ปิด"]
+
+[settings.COLOR]
+label = "สีวันที่"
+values = ["มาตรฐาน", "สีส้ม", "สีขาว", "ซีเปีย", "สีเหลือง LED"]
+
+[settings.SIZE]
+label = "ขนาดวันที่"
+values = ["S", "M", "M-L", "L"]
+
+[settings.CORNER]
+label = "มุมของวันที่"
+values = ["มุมขวาล่าง", "มุมซ้ายล่าง", "มุมขวาบน", "แยกซ้ายขวาด้านล่าง"]
+
+[settings.GLOW]
+label = "แสงฟุ้งรอบวันที่"
+values = ["ปิด", "เปิด"]
+
+[settings.CAPTION]
+label = "ข้อความบนภาพ"
+values = ["ปิด", "THANK YOU", "HAPPY BIRTHDAY", "I <3 GR", "I <3 YOU", "GOOD TIMES", "HOLIDAY", "CHEERS", "GRKU <3"]

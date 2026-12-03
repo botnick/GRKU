@@ -9,11 +9,11 @@ use anyhow::{bail, ensure, Result};
 use crate::language::Language;
 
 /// The size of the text area after the picture scratch.
-pub const TEXT_SIZE: usize = 32768;
+pub const TEXT_SIZE: usize = 38912;
 /// Where the Image Control summaries start in the text area. The label table
 /// must end before it. The summaries of `abi::MAX_COUNT` records end before the
 /// value of a group page (`abi`).
-pub const TEXT_SUMMARY: usize = 12288;
+pub const TEXT_SUMMARY: usize = 14336;
 /// The last 24 bytes of the text area: the parameter page title of a GRKU
 /// session. Words: the page, its vtable, the descriptor of the effect name,
 /// then the descriptor of the Partial Color row of a monochrome effect.
@@ -731,6 +731,96 @@ const SPANISH: Words = Words {
     update: ["Actualizar", "Instalar", "¿Instalar GRKU ", "?"],
 };
 
+/// The Thai words: RICOH's Thai menu terms where the camera has them (through MaxPlus).
+const THAI: Words = Words {
+    separator: ": ",
+    image_control: "ฟิล์มลุค",
+    version: "เวอร์ชัน",
+    off: "ปิด",
+    modules: "โมดูล",
+    restart: "รีสตาร์ทเพื่อใช้งาน",
+    safe_mode: "โหมดปลอดภัย",
+    enable: "เปิดใช้งาน",
+    on: "เปิด",
+    enable_grku: "เปิดใช้งาน GRKU",
+    enable_at_start: "เปิดใช้งานเมื่อเปิดกล้อง",
+    keep_last: "ใช้ค่าล่าสุด",
+    mode_dial: "แป้นเลือกโหมด",
+    dial_save: "บันทึกค่าตั้งปัจจุบัน",
+    dial_overwrite: ("เขียนทับ ", "?"),
+    grku_settings: "ตั้งค่า GRKU",
+    distance_unit: "หน่วยวัดระยะ",
+    meters: "เมตร",
+    feet: "ฟุต",
+    uncropped_raw: "RAW ไม่ตัดส่วน",
+    battery_simple: "แบตเตอรี่ในจอข้อมูลย่อ",
+    display_settings: "ตั้งค่าการแสดงผล",
+    shutdown_settings: "การแสดงเมื่อปิดกล้อง",
+    shooting_settings: "ตั้งค่าถ่ายภาพ",
+    shutdown_screen: "ภาพที่กำหนดเอง",
+    shutdown_text: "แสดงข้อความ",
+    playback_info: "ไอคอนเอฟเฟกต์เมื่อแสดงภาพ",
+    battery_percent: "เปอร์เซ็นต์แบตเตอรี่",
+    adj_order: "จัดลำดับ ADJ",
+    adj_pins: ["ทางลัด 1", "ทางลัด 2", "ทางลัด 3", "ทางลัด 4"],
+    adj_hidden: "ซ่อน",
+    options: "ตัวเลือก",
+    order: "จัดลำดับ",
+    keep_color: "คงสีที่เลือก",
+    keep_look: "โทนต้นแบบของสีที่คงไว้",
+    look_standard: "มาตรฐาน",
+    look_vivid: "ภาพคมชัดสีสด",
+    look_positive: "ฟิล์มโพสิทีฟ",
+    about: "เกี่ยวกับ GRKU",
+    website: "เว็บไซต์",
+    adjustments: "ปรับค่า",
+    film: "ชนิดฟิล์ม",
+    turn: "",
+    back: "กลับ",
+    recipe_undo: "คืนค่าเดิม",
+    recipe_save: "บันทึกค่าตั้งปัจจุบัน",
+    recipe_saved: "บันทึกแล้ว: ",
+    recipe_delete: ("ลบ ", "?"),
+    recipe_full: "เต็มแล้ว กด Fn ที่สูตรสีเพื่อลบ",
+    recipe_missing: "ยังไม่ติดตั้งเอฟเฟกต์",
+    recipe_name: "สูตรสี",
+    recipe_unsupported: "ใช้ไม่ได้กับกล้องนี้",
+    recipe_no_grain: "ต้องใช้โมดูล Grain",
+    recipe_actions: ["เปลี่ยนชื่อ", "ลบ"],
+    recipe_apply: "ใช้สูตร",
+    recipe_view: "ดู",
+    recipe_no_module: [
+        "ต้องใช้โมดูล Glow",
+        "ต้องใช้โมดูล Border",
+        "ต้องใช้โมดูล Grain",
+    ],
+    recipe_missing_mark: "ไม่มีเอฟเฟกต์",
+    native_types: [
+        "มาตรฐาน",
+        "ภาพคมชัดสีสด",
+        "ขาวดำ",
+        "ขาวดำนุ่มนวล",
+        "ขาวดำเข้ม",
+        "เข้มแสงสูงขาวดำ",
+        "ฟิล์มเนกาทีฟ",
+        "ฟิล์มโพสิทีฟ",
+        "บลีชบายพาส",
+        "ภาพเก่า",
+        "โทน HDR",
+        "ครอสโพสเซส",
+        "ภาพยนตร์ (เหลือง)",
+        "ภาพยนตร์ (เขียว)",
+        "มาตรฐาน",
+        "นุ่มนวล",
+        "เข้มแสงสูง",
+        "เกรนแตก",
+        "ทึบ",
+        "โทน HDR",
+        "เอฟเฟกต์โซลาไรเซชัน",
+    ],
+    update: ["อัปเดต", "ติดตั้ง", "ติดตั้ง GRKU ", "?"],
+};
+
 /// The text between a page title and its value in a root row summary, such
 /// as "Guides: Thirds".
 pub fn separator(language: Language) -> &'static str {
@@ -745,6 +835,7 @@ fn words(language: Language) -> &'static Words {
         Language::Japanese => &JAPANESE,
         Language::Korean => &KOREAN,
         Language::Spanish => &SPANISH,
+        Language::Thai => &THAI,
     }
 }
 

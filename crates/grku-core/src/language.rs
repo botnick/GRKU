@@ -16,26 +16,29 @@ pub enum Language {
     Japanese,
     Korean,
     Spanish,
+    /// Thai: RICOH's Thai menu (UI language byte 16), drawn with RT_TAI.bin.
+    Thai,
 }
 
 impl Language {
-    pub const ALL: [Language; 6] = [
+    pub const ALL: [Language; 7] = [
         Language::English,
         Language::SimplifiedChinese,
         Language::TraditionalChinese,
         Language::Japanese,
         Language::Korean,
         Language::Spanish,
+        Language::Thai,
     ];
 
     /// Parses a language tag of the site: `en`, `zh-Hans`, `zh-Hant`, `ja`,
-    /// `ko`, or `es`.
+    /// `ko`, `es`, or `th`.
     pub fn parse(code: &str) -> Result<Self> {
         Self::ALL
             .into_iter()
             .find(|language| language.code() == code)
             .with_context(|| {
-                format!("Unknown language {code:?}. Use en, zh-Hans, zh-Hant, ja, ko, or es")
+                format!("Unknown language {code:?}. Use en, zh-Hans, zh-Hant, ja, ko, es, or th")
             })
     }
 
@@ -49,6 +52,10 @@ impl Language {
         match self {
             Language::Korean => text.chars().find(|&c| !KOREAN_FONT.trim_end().contains(c)),
             Language::Spanish => text.chars().find(|&c| u32::from(c) > 0xff),
+            // The Thai font (RT_TAI.bin) draws ASCII and the Thai block.
+            Language::Thai => text
+                .chars()
+                .find(|&c| !(c.is_ascii() || ('\u{0e00}'..='\u{0e7f}').contains(&c))),
             _ => None,
         }
     }
@@ -61,6 +68,7 @@ impl Language {
             Language::Japanese => "ja",
             Language::Korean => "ko",
             Language::Spanish => "es",
+            Language::Thai => "th",
         }
     }
 }

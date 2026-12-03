@@ -1,0 +1,23 @@
+title = "Diffusion"
+
+[children.FILTER]
+title = "ฟิลเตอร์"
+
+[children.SOFTNESS]
+title = "ความนุ่มนวล"
+
+[settings.STRENGTH]
+label = "ความเข้ม"
+values = ["ปิด", "1/8", "1/4", "1/2"]
+
+[settings.MIST]
+label = "แบล็กมิสต์"
+values = ["ปิด", "อ่อน", "เข้ม"]
+
+[settings.STREAK]
+label = "เส้นแสง"
+values = ["ปิด", "น้ำเงิน", "เหลืองอำพัน"]
+
+[settings.SOFTNESS]
+label = "ความนุ่มแบบฟิล์ม"
+values = ["ปิด", "ต่ำ", "ปานกลาง", "สูง"]

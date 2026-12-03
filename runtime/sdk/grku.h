@@ -256,7 +256,7 @@ typedef struct {
    list of a module has `languages` entries for each text (GrkuModule): a
    module of an earlier ABI has 5, and the core shows its English text in a
    later language. */
-#define GRKU_LANGUAGES 6U
+#define GRKU_LANGUAGES 7U
 /* A 40 x 40 tile in RGBA order. */
 #define GRKU_TILE_BYTES 6400U
 

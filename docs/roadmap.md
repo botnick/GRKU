@@ -31,5 +31,5 @@ In order of value for the people who use GRKU.
 ## Not planned
 
 - A fast-boot or patched firmware of any kind.
-- A Thai camera menu: the camera has no Thai font, and Thai users read the camera in English.
+- (Done on branch upstream-port3, 2026-12-04) A Thai camera menu: GR III 2.21 and GR IV 1.21 have RICOH's Thai menu (UI language byte 16, language table 20, font RT_TAI.bin), so GRKU follows the camera into Thai.
 - An account system for the site: a key by email is enough.

@@ -144,8 +144,8 @@ static const u16 grku_title[] = {'G','R','K','U',0};
 #endif
 #ifndef MENU_LANGUAGE
 /* The camera's UI language byte (runtime/targets): 0 is English, 3
-   Spanish, 17 Korean, 18 Traditional Chinese, 19 Simplified Chinese, and 20
-   Japanese. */
+   Spanish, 16 Thai, 17 Korean, 18 Traditional Chinese, 19 Simplified
+   Chinese, and 20 Japanese. */
 static u32 camera_language(void) {
 #if defined(UI_SETTINGS_SLOT)
     u32 settings=WORD(UI_SETTINGS_SLOT,0);
@@ -164,6 +164,7 @@ static u32 camera_menu_language(void) {
     case 20: return 3;
     case 17: return 4;
     case 3: return 5;
+    case 16: return 6;
     default: return 0;
     }
 }
@@ -185,7 +186,11 @@ static u32 menu_spaced(void) {
    text, and the Latin table index 1 draws English. Such text with index 1
    shows "?" glyphs. The firmware maps the UI language byte to this index:
    Korean and Chinese keep their bytes 17, 18, and 19, Japanese (byte 20)
-   uses index 0, and Spanish (byte 3) index 4.
+   uses index 0, Spanish (byte 3) index 4, and Thai (byte 16) index 20,
+   whose table the RICOH Thai font (RT_TAI.bin) draws. The table order is
+   Japanese 0, English 1, French 2, German 3, Spanish 4, ... Russian 16,
+   Korean 17, Traditional Chinese 18, Simplified Chinese 19, Thai 20 (read
+   from the language tables of GR III 2.21 and GR IV 1.21).
    The Korean font draws ASCII and the Hangul of KS X 1001 only
    (Language::undrawable). */
 A32_ENTRY u32 menu_table_index(void) {
@@ -195,6 +200,7 @@ A32_ENTRY u32 menu_table_index(void) {
     case 3: return 0;
     case 4: return 17;
     case 5: return 4;
+    case 6: return 20;
     default: return 1;
     }
 }

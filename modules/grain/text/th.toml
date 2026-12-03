@@ -1,0 +1,17 @@
+title = "Grain"
+rows = ["ปิด", "ต่ำ", "ปานกลาง", "สูง", "สูงมาก"]
+
+[settings."CORE.GRAIN"]
+label = "ความเข้ม"
+
+[settings."CORE.GRAIN_SIZE"]
+label = "ขนาด"
+values = ["อัตโนมัติ", "เล็ก", "กลาง", "ใหญ่"]
+
+[settings.STYLE]
+label = "รูปแบบ"
+values = ["ตามระบบ", "แบบฟิล์ม"]
+
+[settings.ICON]
+label = "แสดงไอคอน"
+values = ["เปิด", "ปิด"]

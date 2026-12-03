@@ -1,0 +1,21 @@
+title = "Light Leak"
+rows = ["ปิด", "กำหนดเอง", "สีซีด", "มีฝุ่น", "แสงรั่ว", "ฟิล์มหมดอายุ"]
+
+[settings.LOOK]
+label = "รูปแบบ"
+
+[settings.VIGNETTE]
+label = "ขอบมืด"
+values = ["ปิด", "ต่ำ", "ปานกลาง", "สูง"]
+
+[settings.DUST]
+label = "ฝุ่น"
+values = ["ปิด", "ต่ำ", "ปานกลาง", "สูง"]
+
+[settings.LEAK]
+label = "แสงรั่ว"
+values = ["ปิด", "ต่ำ", "ปานกลาง", "สูง"]
+
+[settings.SCRATCH]
+label = "รอยขีดข่วน"
+values = ["ปิด", "ต่ำ", "ปานกลาง", "สูง"]

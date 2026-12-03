@@ -2133,7 +2133,7 @@ pub fn header() -> String {
     define(
         &mut out,
         "Menu text after the picture scratch, in each menu language: 0 English, 1 \
-         Simplified Chinese, 2 Traditional Chinese, 3 Japanese, 4 Korean, 5 Spanish. The installer copies the label \
+         Simplified Chinese, 2 Traditional Chinese, 3 Japanese, 4 Korean, 5 Spanish, 6 Thai. The installer copies the label \
          table of the build to offset 0: for each language, GRKU_TEXT_STRINGS u16 \
          byte offsets from the text start, then NUL-terminated UTF-16 strings. At \
          GRKU_TEXT_SUMMARY, the installer writes the Image Control summary of each \

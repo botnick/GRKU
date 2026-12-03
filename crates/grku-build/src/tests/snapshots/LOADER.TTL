@@ -108,7 +108,7 @@ if modulewords <= 0 goto modules_ready
 intdim modulecode modulewords
 :modules_ready
 intdim tailarea 37799
-intdim textarea 30336
+intdim textarea 31872
 failure = 62
 call write_error
 mb[13] = 1

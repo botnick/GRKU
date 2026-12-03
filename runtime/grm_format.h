@@ -41,7 +41,7 @@
 #define GRM_MAX_LAYER_ORDER 0xffffU
 /* The menu languages, the tile size, the most tiles of one module, and the
    most rows of a choice page and UTF-16 units of one text. */
-#define GRM_LANGUAGES 6U
+#define GRM_LANGUAGES 7U
 #define GRM_TILE_BYTES 6400U
 #define GRM_TILES 64U
 #define GRM_PAGE_ROWS 64U

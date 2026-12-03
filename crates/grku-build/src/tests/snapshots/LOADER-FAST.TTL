@@ -147,7 +147,7 @@ if modulewords <= 0 goto modules_ready
 intdim modulecode modulewords
 :modules_ready
 intdim tailarea 37799
-intdim textarea 30336
+intdim textarea 31872
 allocated = 1
 hadcount = count
 hadwords = words

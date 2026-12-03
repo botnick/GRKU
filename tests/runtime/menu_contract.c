@@ -67,7 +67,9 @@ static unsigned test_language;
    n * TEST_PAGE_SIZE, then its text lists. Text n of all pages is at
    TEST_PAGE_TEXT + n * 128. */
 #define TEST_PAGE 0x5d000000U
-#define TEST_PAGE_SIZE 0x400U
+#define TEST_PAGE_SIZE 0x600U
+/* The text lists of a page come first, its rows after TEST_PAGE_ROWS bytes. */
+#define TEST_PAGE_ROWS 0x300U
 #define TEST_PAGE_SLOTS 10U
 #define TEST_PAGE_TEXT 0x5d800000U
 static unsigned page_memory[TEST_PAGE_SLOTS * TEST_PAGE_SIZE / 4];
@@ -532,7 +534,7 @@ static void install_page(u32 slot, const char *title, const char *const *names, 
     u32 page = TEST_PAGE + slot * TEST_PAGE_SIZE, titles = page + PAGE_TITLES, summaries = titles + TEXT_LIST,
         labels = summaries + rows * TEXT_LIST;
     char summary[64];
-    assert(slot < TEST_PAGE_SLOTS && labels + rows * TEXT_LIST <= page + 0x200);
+    assert(slot < TEST_PAGE_SLOTS && labels + rows * TEXT_LIST <= page + TEST_PAGE_ROWS);
     const unsigned fields[] = {40, 1, 0, names ? 1 : 2, titles, names ? summaries : 0, names ? labels : 0, rows, 0, 0};
     for (u32 i = 0; i < 10; ++i) *page_at(page + i * 4) = fields[i];
     for (u32 language = 0; language < GRKU_TEXT_LANGUAGES; ++language) {
@@ -559,7 +561,7 @@ static const char *const look_names[] = {"Classic", "GR1s", "GR II"};
 /* The rows of the native settings page of Date Imprint: STYLE, then LOOK. */
 static void install_setting_rows(u32 slot)
 {
-    u32 page = TEST_PAGE + slot * TEST_PAGE_SIZE, rows = page + 0x200, texts = rows + 32;
+    u32 page = TEST_PAGE + slot * TEST_PAGE_SIZE, rows = page + TEST_PAGE_ROWS, texts = rows + 32;
     const char *const labels[2] = {"Date Style", "Date Look"};
     const char *const *values[2] = {stamp_names, look_names};
     const u32 counts[2] = {6, 3};
@@ -584,7 +586,7 @@ static void install_setting_rows(u32 slot)
    COLOR (15), OPACITY (16), and DISP (17). */
 static void install_guide_rows(u32 slot)
 {
-    u32 page = TEST_PAGE + slot * TEST_PAGE_SIZE, rows = page + 0x200, texts = rows + 64;
+    u32 page = TEST_PAGE + slot * TEST_PAGE_SIZE, rows = page + TEST_PAGE_ROWS, texts = rows + 64;
     static const char *const colors[] = {"Black", "White", "Yellow"}, *const opacities[] = {"50%", "100%"},
                              *const disp[] = {"On", "Off"};
     const char *const labels[4] = {"Style", "Color", "Opacity", "Hide with DISP"};
@@ -741,6 +743,8 @@ static void each_language_reads_its_own_texts_and_font(void)
     assert(menu_table_index() == 17);
     test_language = 5;
     assert(menu_table_index() == 4);
+    test_language = 6;
+    assert(menu_table_index() == 20);
     test_language = 7;
     assert(menu_table_index() == 1);
     test_language = 0;
@@ -752,7 +756,7 @@ static void each_language_reads_its_own_texts_and_font(void)
    texts follow the languages of the module whose code calls the service. */
 static void a_module_without_the_menu_language_shows_english(void)
 {
-    static const char *const titles[] = {"en", "zh-Hans", "zh-Hant", "ja", "ko", "es"};
+    static const char *const titles[] = {"en", "zh-Hans", "zh-Hant", "ja", "ko", "es", "th"};
     volatile u32 *h = test_header;
     const u32 page = TEST_PAGE + GUIDES_MODULE * TEST_PAGE_SIZE, list = page + 0x300;
     reset();
@@ -3680,7 +3684,7 @@ static void install_group_pages(void)
     static const char *const enabled[] = {"Off", "On"}, *const strength[] = {"Weak", "Medium", "Strong"};
     for (u32 child = 0; child < 2; ++child) {
         u32 slot = 5 + child, handle = child ? 16 : 0, power = child ? 17 : 15;
-        u32 address = TEST_PAGE + slot * TEST_PAGE_SIZE, rows = address + 0x200, texts = rows + 32;
+        u32 address = TEST_PAGE + slot * TEST_PAGE_SIZE, rows = address + TEST_PAGE_ROWS, texts = rows + 32;
         install_page(slot, child ? "Second" : "First", enabled, 2, handle, 7);
         *page_at(main + 0x3c0 + child * 4) = address;
         *page_at(address + PAGE_KIND) = PAGE_SETTINGS;
@@ -3744,7 +3748,7 @@ static void page_order_lists_values_in_its_order(void)
 {
     install_group_pages();
     volatile u32 *h=test_header;
-    u32 child=TEST_PAGE+5*TEST_PAGE_SIZE, rows=child+0x200, order=child+0x3f0;
+    u32 child=TEST_PAGE+5*TEST_PAGE_SIZE, rows=child+TEST_PAGE_ROWS, order=child+TEST_PAGE_SIZE-0x10;
     PAGE_WORD(rows,ROW_VALUES)=PAGE_WORD(rows+ROW_SIZE,ROW_VALUES);
     settings_memory[SETTINGS_ENTRY(0)+2]=3;
     settings_memory[SETTINGS_ENTRY(0)+1]=2;
@@ -4350,7 +4354,7 @@ static void a_module_page_shows_nine_settings_rows(void)
 {
     install_menu_pages();
     volatile u32 *h = test_header, *menu = services_word(test_header, SERVICES_MENU);
-    const u32 guides = TEST_PAGE + 2 * TEST_PAGE_SIZE, rows = guides + 0x200;
+    const u32 guides = TEST_PAGE + 2 * TEST_PAGE_SIZE, rows = guides + TEST_PAGE_ROWS;
     const u32 style = rows + 160, extra = style + 7 * TEXT_LIST, last = extra + 3 * TEXT_LIST;
     static const char *const values[] = {"On", "Off"};
     const Setting *page;
