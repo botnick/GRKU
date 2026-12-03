@@ -18,7 +18,9 @@ export type DocScreen = 'adj-grku' | 'menu-grku' | 'menu-grku-end' | 'film-look'
 export type DocRender =
   | 'chairs-standard' | 'chairs-portra' | 'chairs-chrome' | 'chairs-date' | 'chairs-date-crop' | 'chairs-date-gr1s-crop' | 'chairs-standard-crop'
   | 'daisy-standard' | 'daisy-bloom' | 'daisy-diffusion' | 'daisy-softness'
-  | 'house-standard' | 'house-standard-crop' | 'house-grain-crop' | 'house-leak' | 'house-border-wide' | 'house-border-instant';
+  | 'house-standard' | 'house-standard-crop' | 'house-grain-crop' | 'house-leak' | 'house-border-wide' | 'house-border-instant'
+  /** Partial Color: pictures that a GR III (firmware 2.21) recorded of a photo by Franklin Aguilar Matos (CC BY-SA 4.0), with Tri-X 400, from GRKit 1.7.1 (MIT). */
+  | 'partial-off' | 'partial-red' | 'partial-yellow';
 
 /** A screen of the camera drawing (GuideArt.tsx) and the buttons it rings. */
 export type CameraScreen = 'modeset' | 'loaded' | 'adj' | 'look';

@@ -13,6 +13,7 @@ export const DOC_PAGES = [
   { slug: 'controls', group: 'start' },
   { slug: 'update', group: 'start' },
   { slug: 'film-look', group: 'camera' },
+  { slug: 'partial-color', group: 'camera' },
   { slug: 'recipes', group: 'camera' },
   { slug: 'framing', group: 'camera' },
   { slug: 'crop', group: 'camera' },

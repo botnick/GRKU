@@ -901,6 +901,140 @@ export const th: DocsContent = {
           "tone": "plain",
           "title": "เรื่องน่ารู้",
           "text": "ฟิล์มลุคเหล่านี้ทำมาสำหรับเซนเซอร์ GR III สีบน GR IV จึงอาจต่างออกไปเล็กน้อย GR IV Monochrome ไม่มี Film Look เพราะเซนเซอร์รับภาพได้เฉพาะขาวดำ"
+        },
+        {
+          "kind": "p",
+          "text": "ลุคขาวดำสามารถเลือกเก็บไว้หนึ่งสีได้เช่นกัน ดูที่ [Partial Color](doc:partial-color)"
+        }
+      ]
+    },
+    "partial-color": {
+      "title": "Partial Color",
+      "sources": [
+        "crates/grku-core/src/keep_color.rs",
+        "runtime/keep_color.h",
+        "crates/grku-core/src/menu_text.rs (keep_color, keep_look)",
+        "GRKit 1.7.1"
+      ],
+      "seo": "Partial Color บน RICOH GR: เลือกเก็บไว้หนึ่งสีในภาพขาวดำ",
+      "lead": "ฟิล์มลุคขาวดำที่เลือกเก็บไว้หนึ่งสี โดยส่วนที่เหลือของภาพจะยังเป็นขาวดำ",
+      "keywords": "partial color keep color color splash selective color black and white monochrome red orange yellow green blue purple tri-x base standard vivid positive film ดูดสี ขาวดำเหลือสีเดียว สีเฉพาะ ภาพขาวดำ สีแดง สีส้ม สีเหลือง สีเขียว สีน้ำเงิน สีม่วง",
+      "blocks": [
+        {
+          "kind": "facts",
+          "cells": [
+            [
+              "ตำแหน่ง",
+              "หน้า {{Fn}} ของลุคขาวดำ"
+            ],
+            [
+              "ตัวเลือก",
+              "-- (Off), R, O, Y, G, B, P"
+            ],
+            [
+              "DNG",
+              "เก็บข้อมูล raw ไว้"
+            ]
+          ]
+        },
+        {
+          "kind": "compare",
+          "before": "partial-off",
+          "after": "partial-red",
+          "beforeLabel": "Tri-X 400",
+          "label": "Partial Color: R",
+          "alt": "ถนนที่มีรถคลาสสิก ถ่ายด้วย Tri-X 400: ในแบบขาวดำ และแบบตั้งค่า Partial Color เป็นสีแดง ซึ่งรถสีแดงจะยังคงมีสีอยู่"
+        },
+        {
+          "kind": "compare",
+          "before": "partial-off",
+          "after": "partial-yellow",
+          "beforeLabel": "Tri-X 400",
+          "label": "Partial Color: Y",
+          "alt": "ถนนสายเดิมที่ตั้งค่า Partial Color เป็นสีเหลือง: รถสีเหลืองยังคงมีสีอยู่"
+        },
+        {
+          "kind": "h2",
+          "id": "set",
+          "text": "ตั้งค่าสี"
+        },
+        {
+          "kind": "steps",
+          "items": [
+            "กด {{ADJ}} เลือก **GRKU** จากนั้นเลือก **Film Look** แล้วเลื่อนไปที่ลุคขาวดำ เช่น Tri-X 400",
+            "กด {{Fn}}",
+            "เลือกสีที่ต้องการใน **Partial Color**"
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "ดูผลได้จากไลฟ์วิวก่อนถ่าย สีที่เลือกจะคงเดิมจนกว่าจะเปลี่ยน"
+        },
+        {
+          "kind": "h2",
+          "id": "colors",
+          "text": "สี"
+        },
+        {
+          "kind": "table",
+          "head": [
+            "ตัวเลือก",
+            "สีที่เก็บไว้"
+          ],
+          "rows": [
+            [
+              "**R**",
+              "สีแดงและแดงเข้ม"
+            ],
+            [
+              "**O**",
+              "สีส้มและแดงอมส้ม"
+            ],
+            [
+              "**Y**",
+              "สีเหลืองและสีทอง"
+            ],
+            [
+              "**G**",
+              "สีเขียวและเขียวอมฟ้า"
+            ],
+            [
+              "**B**",
+              "สีน้ำเงิน"
+            ],
+            [
+              "**P**",
+              "สีม่วงและม่วงอ่อน"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "plain",
+          "title": "สีจาง",
+          "text": "สีจางที่เกือบเป็นสีเทาจะไม่ติดมาในภาพถ่าย ไลฟ์วิวจึงอาจเห็นสีมากกว่าในภาพจริงเล็กน้อย ถ่ายตัวแบบที่มีสีชัดจะได้ผลดีที่สุด"
+        },
+        {
+          "kind": "h2",
+          "id": "base",
+          "text": "Partial Color Base"
+        },
+        {
+          "kind": "p",
+          "text": "**Partial Color Base** ใน [GRKU Settings › Shooting Settings](doc:settings#shooting) ใช้กำหนดโทนของสีที่เก็บไว้ โดยเลือกได้จาก **Standard** (ค่าเริ่มต้น), **Vivid** หรือ **Positive Film** เมื่อเปลี่ยนค่า การตั้งค่าจะมีผลทันที"
+        },
+        {
+          "kind": "h2",
+          "id": "raw",
+          "text": "การล้าง RAW"
+        },
+        {
+          "kind": "p",
+          "text": "ใน [การล้าง RAW](doc:raw) ให้เลื่อนไปที่ลุคขาวดำในรายการ Image Control แล้วกด {{Fn}} การตั้งค่า Partial Color ตรงนี้มีผลเฉพาะกับการล้างครั้งนั้น"
+        },
+        {
+          "kind": "p",
+          "text": "ภาพตัวอย่าง: ใช้ GR III ถ่ายจากภาพต้นฉบับของ Franklin Aguilar Matos (CC BY-SA 4.0)"
         }
       ]
     },
@@ -973,7 +1107,7 @@ export const th: DocsContent = {
         {
           "kind": "list",
           "items": [
-            "ADJ จะขึ้น **Undo** (เมื่อมีสิ่งที่ย้อนกลับได้) ตามด้วยสูตรสีที่เปิดอยู่ แล้วปิดท้ายด้วย **Save Settings**",
+            "รายการ ADJ แสดง **Off** เป็นตัวเลือกแรก โดยปิด Film Look ใช้ Standard ที่ตั้งค่าต่าง ๆ ไว้ระดับกลาง ปิด Grain, Bloom, Halation และ Border และใช้สมดุลแสงขาวอัตโนมัติ ตัวเลือกนี้ดูตัวอย่าง นำไปใช้ และย้อนกลับได้เหมือนสูตรสี ถัดมาคือ **Undo** (เมื่อมีรายการให้ย้อนกลับ) ตามด้วยสูตรสีที่เปิดใช้งาน และปิดท้ายด้วย **Save Settings**",
             "การ์ดเก็บสูตรสีได้สูงสุด 64 สูตร และเปิดใช้งานใน ADJ ได้สูงสุด 40 สูตร ใน MENU เลือกตั้งค่าได้ใน **Options**"
           ]
         },
@@ -1105,7 +1239,7 @@ export const th: DocsContent = {
           "module": "crop",
           "notes": {
             "CORE.CROP": "ทางยาวโฟกัส เหมือนดิจิทัลเทเลคอนเวอร์เตอร์ ส่วน GR IIIx จะแสดง 50, 57, 71 และ 100 mm แทน",
-            "CORE.CROP_MODE": "**Crop** จะครอปรูป ส่วน **Frame Only** จะแสดงกรอบเฟรมและเก็บภาพเต็มใบไว้",
+            "CORE.CROP_MODE": "**Crop** ตัดภาพตามกรอบ ส่วน **Frame Only** แสดงกรอบแต่เก็บภาพไว้เต็มภาพ และ **Crop + Frame** ตัดภาพตามกรอบพร้อมแสดงกรอบครอปในมุมมองภาพเต็ม",
             "MASK": "รูปแบบที่หน้าจอแสดงพื้นที่นอกกรอบเฟรม"
           }
         },
@@ -1732,6 +1866,10 @@ export const th: DocsContent = {
             [
               "**Uncropped RAW**",
               "ค่าเริ่มต้นคือ Off เมื่อเปิด On ไฟล์ DNG แต่ละไฟล์จะเก็บภาพเต็มเซนเซอร์ไว้ พร้อมเก็บกรอบที่ถ่ายเป็นค่าปรับที่ย้อนกลับได้ใน Lightroom และ Camera Raw ซึ่งอาจทำให้ Lightroom ไม่ใช้ค่าเริ่มต้น RAW ของตัวเอง"
+            ],
+            [
+              "**Partial Color Base**",
+              "โทนสีที่ใช้กับ [Partial Color](doc:partial-color): **Standard** (ค่าเริ่มต้น), **Vivid** หรือ **Positive Film**"
             ]
           ]
         },

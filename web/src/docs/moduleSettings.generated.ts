@@ -242,23 +242,28 @@ export const MODULE_SETTINGS: readonly ModuleInfo[] = [
         "values": {
           "en": [
             "Crop",
-            "Frame Only"
+            "Frame Only",
+            "Crop + Frame"
           ],
           "zh-Hans": [
             "裁切拍摄",
-            "仅显示取景框"
+            "仅显示取景框",
+            "裁切 + 取景框"
           ],
           "zh-Hant": [
             "裁切拍攝",
-            "僅顯示取景框"
+            "僅顯示取景框",
+            "裁切 + 取景框"
           ],
           "ja": [
             "切り抜き",
-            "枠のみ"
+            "枠のみ",
+            "切り抜き + 枠"
           ],
           "ko": [
             "자르기",
-            "프레임만"
+            "프레임만",
+            "자르기 + 프레임"
           ]
         },
         "default": 0,

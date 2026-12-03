@@ -901,6 +901,140 @@ export const zhHant: DocsContent = {
           "tone": "plain",
           "title": "實用提示",
           "text": "這些風格是針對 GR III 感光元件製作的，因此在 GR IV 上的色彩可能會有些微差異。GR IV Monochrome 沒有底片風格，因為它的感光元件沒有色彩。"
+        },
+        {
+          "kind": "p",
+          "text": "黑白外觀亦可保留單一色彩。請參閱[部分色彩](doc:partial-color)。"
+        }
+      ]
+    },
+    "partial-color": {
+      "title": "部分色彩",
+      "sources": [
+        "crates/grku-core/src/keep_color.rs",
+        "runtime/keep_color.h",
+        "crates/grku-core/src/menu_text.rs (keep_color, keep_look)",
+        "GRKit 1.7.1"
+      ],
+      "seo": "RICOH GR 的部分色彩功能：在黑白影像中保留單一色彩",
+      "lead": "黑白底片外觀可保留單一色彩，照片其餘部分則呈現黑白。",
+      "keywords": "partial color keep color color splash selective color black and white monochrome red orange yellow green blue purple tri-x base standard vivid positive film 部分色彩 局部色彩 抽色 保留色彩 黑白 單色 紅 橙 黃 綠 藍 紫 標準 生動 正片",
+      "blocks": [
+        {
+          "kind": "facts",
+          "cells": [
+            [
+              "位置",
+              "黑白外觀的 {{Fn}} 頁面"
+            ],
+            [
+              "選項",
+              "--（關閉）、R、O、Y、G、B、P"
+            ],
+            [
+              "DNG",
+              "保留原始資料"
+            ]
+          ]
+        },
+        {
+          "kind": "compare",
+          "before": "partial-off",
+          "after": "partial-red",
+          "beforeLabel": "Tri-X 400",
+          "label": "部分色彩：R",
+          "alt": "以 Tri-X 400 拍攝的老車街道：黑白效果，以及將部分色彩設為紅色時保留紅色車輛色彩的對比畫面。"
+        },
+        {
+          "kind": "compare",
+          "before": "partial-off",
+          "after": "partial-yellow",
+          "beforeLabel": "Tri-X 400",
+          "label": "部分色彩：Y",
+          "alt": "同一街道將部分色彩設為黃色：黃色車輛保留其色彩。"
+        },
+        {
+          "kind": "h2",
+          "id": "set",
+          "text": "設定色彩"
+        },
+        {
+          "kind": "steps",
+          "items": [
+            "按下 {{ADJ}}，選擇 **GRKU**，再選擇 **底片外觀**，並反白選取黑白外觀（例如 Tri-X 400）。",
+            "按下 {{Fn}}。",
+            "在 **部份色彩** 中選擇要保留的色彩。"
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "拍攝前可在即時取景畫面預覽效果。所選色彩會保留，直到您變更設定。"
+        },
+        {
+          "kind": "h2",
+          "id": "colors",
+          "text": "色彩"
+        },
+        {
+          "kind": "table",
+          "head": [
+            "選項",
+            "保留色彩"
+          ],
+          "rows": [
+            [
+              "**R**",
+              "紅色與深紅色"
+            ],
+            [
+              "**O**",
+              "橙色與朱紅色"
+            ],
+            [
+              "**Y**",
+              "黃色與金色"
+            ],
+            [
+              "**G**",
+              "綠色與藍綠色"
+            ],
+            [
+              "**B**",
+              "藍色"
+            ],
+            [
+              "**P**",
+              "紫色與淡紫色"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "plain",
+          "title": "低飽和度色彩",
+          "text": "照片不會保留接近灰色的低飽和度色彩，因此即時取景畫面可能比成片多顯示一些色彩。選擇色彩鮮明的被攝體，效果最佳。"
+        },
+        {
+          "kind": "h2",
+          "id": "base",
+          "text": "部份色彩基底"
+        },
+        {
+          "kind": "p",
+          "text": "[GRKU 設定 › 拍攝設定](doc:settings#shooting)中的 **部分色彩基準** 可設定保留色彩的色調：**標準**（預設）、**鮮明** 或 **正片**。變更會立即生效。"
+        },
+        {
+          "kind": "h2",
+          "id": "raw",
+          "text": "RAW 顯影"
+        },
+        {
+          "kind": "p",
+          "text": "在 [RAW 顯影](doc:raw)中，於影像控制清單中反白選取黑白外觀並按下 {{Fn}}。此處的部分色彩僅會變更該次顯影。"
+        },
+        {
+          "kind": "p",
+          "text": "範例照片：由 GR III 翻拍自 Franklin Aguilar Matos 的照片（CC BY-SA 4.0）。"
         }
       ]
     },
@@ -973,7 +1107,7 @@ export const zhHant: DocsContent = {
         {
           "kind": "list",
           "items": [
-            "ADJ 會依序列出 **復原**（有可還原的項目時）、已開啟的配方，最後是 **儲存設定**。",
+            "ADJ 首先列出 **關閉**：底片外觀關閉，且為各項數值中立的標準、關閉顆粒、泛光、光暈與邊框，以及自動白平衡。它與色彩配方一樣可預覽、套用和復原。接著是 **復原**（有可復原項目時）、已啟用的配方，最後則是 **儲存設定**。",
             "記憶卡最多可存 64 個配方，ADJ 裡最多可開啟其中 40 個。在 MENU 的 **選項** 中選擇要啟用哪些配方。"
           ]
         },
@@ -1105,7 +1239,7 @@ export const zhHant: DocsContent = {
           "module": "crop",
           "notes": {
             "CORE.CROP": "焦距，就像數位增距鏡一樣。GR IIIx 則會改為顯示 50、57、71 與 100 mm。",
-            "CORE.CROP_MODE": "**裁切**會裁掉照片。**僅顯示框線**會顯示框線，並保留整張照片。",
+            "CORE.CROP_MODE": "**裁切** 會裁切照片。**僅框線** 會顯示框線並保留完整照片。**裁切 + 框線** 會裁切照片，並在未裁切的檢視中顯示其框線。",
             "MASK": "畫面如何顯示框線外的區域。"
           }
         },
@@ -1732,6 +1866,10 @@ export const zhHant: DocsContent = {
             [
               "**RAW 不裁切**",
               "預設為關閉。開啟：每張 DNG 都會保留完整的感光元件畫面，拍攝時的裁切會變成可還原的設定（Lightroom 和 Camera Raw 可取消）。這樣 Lightroom 可能不會套用它自己的 RAW 預設值。"
+            ],
+            [
+              "**部分色彩基準**",
+              "[部分色彩](doc:partial-color)的色彩表現：**標準**（預設）、**鮮明** 或 **正片**。"
             ]
           ]
         },

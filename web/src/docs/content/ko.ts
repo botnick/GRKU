@@ -901,6 +901,140 @@ export const ko: DocsContent = {
           "tone": "plain",
           "title": "알아두면 좋은 점",
           "text": "이 룩들은 GR III 센서에 맞춰 만들어졌기 때문에 GR IV에서는 색감이 조금 다를 수 있습니다. GR IV Monochrome은 센서에 색 정보가 없으므로 필름 룩이 없습니다."
+        },
+        {
+          "kind": "p",
+          "text": "흑백 룩에서도 한 가지 색상을 남길 수 있습니다. [파트 컬러](doc:partial-color)를 참조하십시오."
+        }
+      ]
+    },
+    "partial-color": {
+      "title": "파트 컬러",
+      "sources": [
+        "crates/grku-core/src/keep_color.rs",
+        "runtime/keep_color.h",
+        "crates/grku-core/src/menu_text.rs (keep_color, keep_look)",
+        "GRKit 1.7.1"
+      ],
+      "seo": "RICOH GR의 파트 컬러: 흑백 사진에 한 가지 색상 남기기",
+      "lead": "흑백 필름 룩에서 한 가지 색상만 유지하고 사진의 나머지 부분은 흑백으로 남깁니다.",
+      "keywords": "partial color keep color color splash selective color black and white monochrome red orange yellow green blue purple tri-x base standard vivid positive film 파트 컬러 특정 색상 추출 흑백 모노크롬 빨강 주황 노랑 초록 파랑 보라 표준 비비드 포지티브 필름",
+      "blocks": [
+        {
+          "kind": "facts",
+          "cells": [
+            [
+              "위치",
+              "흑백 룩의 {{Fn}} 페이지"
+            ],
+            [
+              "선택 항목",
+              "-- (끔), R, O, Y, G, B, P"
+            ],
+            [
+              "DNG",
+              "RAW 데이터 유지"
+            ]
+          ]
+        },
+        {
+          "kind": "compare",
+          "before": "partial-off",
+          "after": "partial-red",
+          "beforeLabel": "Tri-X 400",
+          "label": "파트 컬러: R",
+          "alt": "Tri-X 400으로 촬영한 오래된 자동차가 있는 거리: 흑백 사진 및 파트 컬러를 레드로 설정하여 빨간색 자동차만 색상을 유지한 사진."
+        },
+        {
+          "kind": "compare",
+          "before": "partial-off",
+          "after": "partial-yellow",
+          "beforeLabel": "Tri-X 400",
+          "label": "파트 컬러: Y",
+          "alt": "파트 컬러를 옐로우로 설정한 동일한 거리: 노란색 자동차만 색상을 유지한 사진."
+        },
+        {
+          "kind": "h2",
+          "id": "set",
+          "text": "색상 설정"
+        },
+        {
+          "kind": "steps",
+          "items": [
+            "{{ADJ}}를 누르고 **GRKU**, **필름 룩**을 차례로 선택한 다음 Tri-X 400 등의 흑백 룩에 커서를 맞춥니다.",
+            "{{Fn}}을 누릅니다.",
+            "**파트 컬러**에서 남길 색을 선택합니다."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "촬영 전에 라이브 뷰에서 효과를 확인할 수 있습니다. 선택한 색은 변경할 때까지 유지됩니다."
+        },
+        {
+          "kind": "h2",
+          "id": "colors",
+          "text": "색상"
+        },
+        {
+          "kind": "table",
+          "head": [
+            "옵션",
+            "남는 색"
+          ],
+          "rows": [
+            [
+              "**R**",
+              "빨간색과 진홍색"
+            ],
+            [
+              "**O**",
+              "주황색과 주홍색"
+            ],
+            [
+              "**Y**",
+              "노란색과 금색"
+            ],
+            [
+              "**G**",
+              "녹색과 청록색"
+            ],
+            [
+              "**B**",
+              "파란색"
+            ],
+            [
+              "**P**",
+              "보라색과 연보라색"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "plain",
+          "title": "채도가 낮은 색",
+          "text": "회색에 가까운 색은 사진에서 무채색으로 처리되므로 라이브 뷰에서는 실제 사진보다 색이 조금 더 많이 남아 보일 수 있습니다. 색이 선명한 피사체를 촬영하면 효과가 가장 잘 드러납니다."
+        },
+        {
+          "kind": "h2",
+          "id": "base",
+          "text": "파트 컬러 베이스"
+        },
+        {
+          "kind": "p",
+          "text": "[GRKU 설정 › 촬영 설정](doc:settings#shooting)의 **파트 컬러 베이스**에서 남겨 둘 색의 색감을 **스탠다드**(기본값), **비비드**, **포지티브 필름** 중에서 선택할 수 있습니다. 변경 사항은 즉시 적용됩니다."
+        },
+        {
+          "kind": "h2",
+          "id": "raw",
+          "text": "RAW 현상"
+        },
+        {
+          "kind": "p",
+          "text": "[RAW 현상](doc:raw)에서 이미지 컨트롤 목록의 흑백 항목에 커서를 맞춘 다음 {{Fn}}을 누릅니다. 여기서 변경한 파트 컬러 설정은 해당 현상에만 적용됩니다."
+        },
+        {
+          "kind": "p",
+          "text": "예시 사진: Franklin Aguilar Matos의 사진(CC BY-SA 4.0)을 GR III로 다시 촬영했습니다."
         }
       ]
     },
@@ -973,7 +1107,7 @@ export const ko: DocsContent = {
         {
           "kind": "list",
           "items": [
-            "ADJ에는 **실행 취소**(되돌릴 내용이 있을 때), 켜진 레시피, 마지막으로 **설정 저장**이 차례로 나옵니다.",
+            "ADJ 목록의 첫 항목은 **끄기**입니다. 필름 룩은 끄고, 이미지 컨트롤은 각 조정값이 중립인 스탠다드로 설정합니다. 입자감, 블룸, 할레이션, 테두리는 끄고, 화이트 밸런스는 자동으로 설정합니다. 레시피와 마찬가지로 미리 보기, 적용 및 실행 취소가 가능합니다. 그다음에는 **실행 취소**(되돌릴 변경 사항이 있을 때만), 활성화된 레시피가 차례로 표시되며, 맨 끝에는 **설정 저장**이 표시됩니다.",
             "카드에는 레시피를 최대 64개까지 보관할 수 있고, 이 중 최대 40개를 ADJ에서 켜 둘 수 있습니다. MENU의 **옵션**에서 어떤 레시피를 쓸지 고릅니다."
           ]
         },
@@ -1105,7 +1239,7 @@ export const ko: DocsContent = {
           "module": "crop",
           "notes": {
             "CORE.CROP": "디지털 텔레컨버터 같은 초점 거리입니다. GR IIIx에서는 대신 50, 57, 71, 100 mm로 표시됩니다.",
-            "CORE.CROP_MODE": "**크롭**은 사진을 잘라냅니다. **프레임만**은 프레임을 보여주고 사진 전체를 그대로 둡니다.",
+            "CORE.CROP_MODE": "**크롭**은 사진을 잘라냅니다. **프레임만**은 프레임을 표시하고 사진 전체를 유지합니다. **크롭 + 프레임**은 사진을 잘라내고, 잘라내기 전의 전체 화면에 크롭 범위를 프레임으로 표시합니다.",
             "MASK": "프레임 바깥 영역을 화면에 어떻게 보여줄지 정합니다."
           }
         },
@@ -1732,6 +1866,10 @@ export const ko: DocsContent = {
             [
               "**RAW 크롭 없음**",
               "기본값은 **꺼짐**입니다. **켜짐**으로 두면 각 DNG에 센서 전체 사진이 남고, 촬영한 크롭은 Lightroom과 Camera Raw에서 되돌릴 수 있는 설정으로 들어갑니다. 이때 Lightroom이 자체 RAW 기본값을 적용하지 않을 수 있습니다."
+            ],
+            [
+              "**파트 컬러 베이스**",
+              "[파트 컬러](doc:partial-color)에서 남겨 둘 색의 색감을 **스탠다드**(기본값), **비비드**, **포지티브 필름** 중에서 선택합니다."
             ]
           ]
         },
