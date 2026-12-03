@@ -7,7 +7,7 @@
 /* The private header: the start of the registry array. ARM code addresses it
    through the literal GRKU_HEADER_REFERENCE, which the installer relocates. */
 #define GRKU_HEADER_REFERENCE 0x58012340
-#define GRKU_HOST_HEADER_SIZE 6596
+#define GRKU_HOST_HEADER_SIZE 8540
 /* The most module pages, layers, and plane filters that the header holds. */
 #define GRKU_MODULE_PAGES_MAX 16
 #define GRKU_MODULE_LAYERS_MAX 16
@@ -166,7 +166,8 @@
 #define GRKU_MANAGE_COPY_GOODBYE_TEXT 6U
 #define GRKU_MANAGE_COPY_PLAYBACK_INFO 7U
 #define GRKU_MANAGE_COPY_BATTERY_PERCENT 8U
-#define GRKU_MANAGE_COPY_WORDS 9U
+#define GRKU_MANAGE_COPY_KEEP_LOOK 9U
+#define GRKU_MANAGE_COPY_WORDS 10U
 #define GRKU_MANAGE_COPY_KEY 992003007U
 #define GRKU_DIAL_VALUE_ON 0U
 #define GRKU_DIAL_VALUE_OFF 1U
@@ -231,7 +232,7 @@
 #define GRKU_ICON_MODULE_TILE(n) (0x7000+(n))
 #define GRKU_ICON_RECIPE(n) (0x7080+(n))
 #define GRKU_ICON_CORE_LABEL(n) (0x70c0+(n))
-#define GRKU_ICON_TONING_TRACK(n) (0x70d8+(n))
+#define GRKU_ICON_SLIDER_TRACK(n) (0x70d8+(n))
 #define GRKU_ICON_EFFECT(n) (0x8000+(n))
 #define GRKU_STATE_CHANGED(h) (++(h)[GRKU_HOST_STATE_CHANGES/4])
 #define GRKU_RECIPES_CHANGED(h) (++(h)[GRKU_HOST_RECIPE_CHANGES/4])
@@ -595,71 +596,96 @@
    position has, is the older value for each of them off. */
 #define GRKU_HOST_DIAL_SHARED_OFF 6488
 /* The copy of the switch, Enable at Start, Distance Unit, Uncropped RAW,
-   Simplified Info. Battery, Custom Picture, Show Text, and Effect Icons in
-   Playback, `MANAGE_COPY_WORDS` words (runtime/manage.h), right after
-   HOST_DIAL_SHARED_OFF, in the same file. INSTALL takes them from the copy
-   before the main state file, and writes the values of the start here. */
+   Simplified Info. Battery, Custom Picture, Show Text, Effect Icons in
+   Playback, Battery Percentage, and Keep Color Base, `MANAGE_COPY_WORDS` words
+   (runtime/manage.h), right after HOST_DIAL_SHARED_OFF, in the same file.
+   INSTALL takes them from the copy before the main state file, and writes the
+   values of the start here. */
 #define GRKU_HOST_MANAGE_COPY 6492
-#define GRKU_HOST_MANAGE_COPY_WORDS 9
+#define GRKU_HOST_MANAGE_COPY_WORDS 10
 /* The native Image Control type plus 1 when ADJ last opened, or 0 when it was
    not readable. A half-press on the native Image Control slot with another
    type selects that type, as OK does (runtime/menu.c). */
-#define GRKU_HOST_ADJ_IC_TYPE 6528
+#define GRKU_HOST_ADJ_IC_TYPE 6532
 /* Word index of the PERSIST buffer within modulecode, not a native address. */
-#define GRKU_HOST_PERSIST_WORD 6532
+#define GRKU_HOST_PERSIST_WORD 6536
 /* The word index of the mailbox of the Wi-Fi service in the module array, or 0
    without modules (runtime/control_mailbox.h). */
-#define GRKU_HOST_CONTROL_WORD 6536
+#define GRKU_HOST_CONTROL_WORD 6540
 /* The record of the ADJ preview of a recipe whose Fn adjustments the live view
    takes from GRKU_HOST_PREVIEW_FN_BYTES, not from the record, while
    GRKU_HOST_PREVIEW is that record; else 0 (runtime/recipe_preview.h,
    runtime/processing.h). */
-#define GRKU_HOST_PREVIEW_FN 6540
+#define GRKU_HOST_PREVIEW_FN 6544
 /* Those adjustments: one stored byte each, in the order of RECORD_PARAMETERS.
    It follows GRKU_HOST_PREVIEW_FN. */
-#define GRKU_HOST_PREVIEW_FN_BYTES 6544
+#define GRKU_HOST_PREVIEW_FN_BYTES 6548
 #define GRKU_HOST_PREVIEW_FN_BYTES_WORDS 3
 /* The copy of the native settings record from the start of the ADJ preview of
    a recipe, in the services block, or 0 while no preview writes native
    settings. A capture of the current settings reads the native settings from
    it (runtime/recipes.h). */
-#define GRKU_HOST_RECIPE_PREVIEW 6556
+#define GRKU_HOST_RECIPE_PREVIEW 6560
 /* Battery Percentage: the value that the icon shows, 0 for the native icon,
    the picture that has it, and the time of its last change
    (runtime/battery_percent.h). */
-#define GRKU_HOST_BATTERY_ICON 6560
+#define GRKU_HOST_BATTERY_ICON 6564
 /* Battery Percentage: the average of the charge and the time of its last
    sample (runtime/battery_percent.h). */
-#define GRKU_HOST_BATTERY_AVERAGE 6564
+#define GRKU_HOST_BATTERY_AVERAGE 6568
 /* The Toning track that the parameter page shows for a native look with Toning
    (runtime/menu.c: toning_track): an 8-byte icon descriptor, then the pixels,
    in a firmware block that the core makes at its first use; else 0. */
-#define GRKU_HOST_TONING_TRACK 6568
+#define GRKU_HOST_TONING_TRACK 6572
+/* The Keep Color track that the parameter page shows for a monochrome effect
+   (runtime/menu.c: keep_track): the native track of its row with a label for
+   each color, as HOST_TONING_TRACK keeps it; else 0. */
+#define GRKU_HOST_KEEP_TRACK 6576
+/* The look matrix of each look of Keep Color (`keep_color::LOOKS`), i16[9]
+   each, which INSTALL copies from the camera: a kept color renders with the
+   matrix of the look that Keep Color Base chooses (runtime/keep_color.h). */
+#define GRKU_HOST_KEEP_LOOKS 6580
+#define GRKU_HOST_KEEP_LOOKS_WORDS 14
+/* The camera's Standard base gamma (u16[256], 0..16384 for scene-linear light
+   at the index K * linear), which INSTALL copies from the firmware: Keep Color
+   finds the light that the hue-sector stage sees for a color of a picture
+   through it and the curves of a record (runtime/keep_color.h). */
+#define GRKU_HOST_BASE_GAMMA 6636
+#define GRKU_HOST_BASE_GAMMA_WORDS 128
+/* The work area of Keep Color when it places the hue sectors of a kept color
+   (runtime/keep_color.h: keep_color_sectors). */
+#define GRKU_HOST_KEEP_SCRATCH 7148
+#define GRKU_HOST_KEEP_SCRATCH_WORDS 340
 /* The record whose Toning in the RAW development differs from its own
    (runtime/develop.h): while a development runs, its builds take the curves at
    GRKU_DEVELOP_CURVES of the tail for it; else 0. */
-#define GRKU_HOST_DEVELOP_TONED 6572
+#define GRKU_HOST_DEVELOP_TONED 8508
+/* The record whose kept color the RAW development changed (runtime/menu.c:
+   develop_keep), else 0, then the kept color of that record for shooting,
+   which the record gets back when the development ends. */
+#define GRKU_HOST_DEVELOP_KEPT 8512
+#define GRKU_HOST_DEVELOP_KEPT_WORDS 2
 /* An update over Wi-Fi (grku_core::runtime::update): UPDATE_WAITING while its
    journal waits for the confirmation on the camera, which the resident loader
    sets; UPDATE_CONFIRMED after the confirmation in GRKU Settings
    (runtime/menu_settings.h); UPDATE_READY after the resident loader made the
    journal run at the next power-on; else 0. */
-#define GRKU_HOST_UPDATE 6576
+#define GRKU_HOST_UPDATE 8520
 /* The version of that update, from `card::VERSION_FILE`: major << 16, minor <<
    8, and patch, or 0 when the package does not name it. */
-#define GRKU_HOST_UPDATE_VERSION 6580
+#define GRKU_HOST_UPDATE_VERSION 8524
 /* The text of the load cue (GRKU_HOST_LOAD_CUE): 0 for GRKU Loaded,
    CUE_UPDATE_READY while an update over Wi-Fi waits, or CUE_UPDATE_RESTART
    after its confirmation in ADJ. The cue sets it back to 0 when it ends
    (runtime/viewfinder.h). */
-#define GRKU_HOST_CUE_LABEL 6584
+#define GRKU_HOST_CUE_LABEL 8528
 /* 1 while the Wi-Fi access point of the camera is on, else 0. The App task
    copies it at each timer dispatch (runtime/menu.c); the resident loader
    starts the Wi-Fi service while it is 1 and stops it at 0. */
-#define GRKU_HOST_WLAN 6588
+#define GRKU_HOST_WLAN 8532
 /* Address of the text area, an array of its own: the menu text, then the
    live-view labels (`TEXT_AREA_SIZE`). INSTALL writes it. */
-#define GRKU_HOST_TEXT_AREA 6592
+#define GRKU_HOST_TEXT_AREA 8536
 /* Consumer request ticket, 1..2147483647. Zero means no request. */
 #define GRKU_PERSIST_REQUEST 0
 /* Producer publishes this ticket after all payload stores are visible. */
@@ -876,7 +902,9 @@
 #define GRKU_RECORD_COEFFICIENTS 0x54
 /* UTF-16 effect name with its NUL. */
 #define GRKU_RECORD_NAME 0x668
-/* Nonzero for a monochrome effect. */
+/* Bit 0 while the record renders monochrome, which the processing and the
+   picture hooks read; bit 1 for a monochrome effect, which keeps it while Keep
+   Color renders it in color (`keep_color`). */
 #define GRKU_RECORD_MONOCHROME 0x690
 /* Address of the effect icon. */
 #define GRKU_RECORD_ICON 0x694
@@ -911,7 +939,8 @@
 #define GRKU_RECORD_FN_DEFAULTS 0x735
 /* The Toning of a native look whose red or blue curve differs from green, as a
    stored Fn byte: (shown value) mod 9, -4..4, 0 the look's own toning. The
-   curves of the record hold the toned curves. */
+   curves of the record hold the toned curves. A monochrome effect has no
+   Toning, and the byte holds its kept color (`keep_color::COLORS`, 0 Off). */
 #define GRKU_RECORD_TONING 0x73e
 /* 1 + the slot of the look's own red and blue curves in the tail
    (`TONE_CURVES`), or 0 for an effect without Toning. */
@@ -923,10 +952,26 @@
    fields at +0x6c, 60 3x3 i32 Q10 matrices at +0x98, the highlight-correction
    set at +0x908, and its control fields at +0x920. Zero without hue sectors. */
 #define GRKU_RECORD_MULTIAXIAL 0x740
+/* Keep Color of a monochrome effect: the Q13 gray row of the GRF (i16[3]),
+   which INSTALL writes (`runtime/keep_color.h`). Zero for a color effect. */
+#define GRKU_RECORD_KEEP_COLOR 0x10c0
 /* The R, G, and B tone curves in the coefficients: 256 14-bit samples each,
    GRKU_RECORD_CURVE_SIZE bytes apart. */
 #define GRKU_RECORD_CURVES 0x68
 #define GRKU_RECORD_CURVE_SIZE 0x200
+/* Keep Color of a monochrome effect (grku_core::keep_color): the count of
+   colors with Off, the count of its looks and the index of each in
+   NATIVE_TYPE_CODES, the label of each color on the parameter page, and the
+   selective color bytes of each color after Off. Then the rows of the bank of
+   the MultiAxial stage that removes chroma (Q10), which shows the kept color
+   in the live view (runtime/keep_color.h). */
+#define GRKU_KEEP_COLORS 7U
+#define GRKU_KEEP_COLOR_LOOKS 3U
+#define GRKU_KEEP_COLOR_LOOK_TYPES {0U,1U,7U}
+#define GRKU_KEEP_COLOR_LABELS "--","R","O","Y","G","B","P"
+#define GRKU_KEEP_COLOR_SELECTIVE {0x0d,0xfe,0xe1,0x0f,0x29,0x00,0x62,0x00,0x1f,0x00,0x58,0x00,0x01,0x05,0xb7,0xf5,0x42,0x0c,0x40,0x00,0x7d,0x00,0x32,0x00,0x6d,0x00,0x01,0x05,0xdf,0xf0,0x36,0x05,0x29,0x00,0x62,0x00,0x2d,0x00,0x67,0x00,0x01,0x05,0x7d,0xf8,0xdf,0xf1,0x09,0x01,0x9a,0x01,0x00,0x01,0x8a,0x01,0x01,0x05,0x92,0x0d,0x85,0xf7,0x67,0x00,0xad,0x00,0x62,0x00,0xa6,0x00,0x14,0x3c,0xd6,0x0e,0xfe,0x05,0x72,0x00,0xba,0x00,0x94,0x00,0xd7,0x00,0x01,0x05}
+#define GRKU_KEEP_COLOR_ADJUST {5385,-1080,-209,-554,4859,-209,-554,-1080,5730,5385,-1080,-209,-554,4859,-209,-554,-1080,5730,5639,-939,-604,-766,4884,-22,-134,-1584,5814,5528,-1200,-232,-616,4944,-232,-616,-1200,5912,4669,-480,-93,-246,4435,-93,-246,-480,4822,3666,360,70,185,3842,70,185,360,3551}
+#define GRKU_KEEP_COLOR_DESATURATE {308,600,116}
 /* A GRFX0001 effect file has GRKU_GRF_SIZE bytes, or GRKU_GRF_MAX_SIZE with
    hue levels (feature 16). Each byte that no field holds is zero. */
 #define GRKU_GRF_SIZE 8192U
@@ -1214,18 +1259,19 @@
    (GRKU_HOST_DEVELOP_TONED), 256 u16 samples each. */
 #define GRKU_DEVELOP_CURVES 146556
 #define GRKU_DEVELOP_CURVES_SIZE 1536
-#define GRKU_TEXT_SUMMARY 8192
+#define GRKU_TEXT_SUMMARY 8704
 /* The parameter page title of a GRKU session, after the summaries: the page,
-   its vtable, and the descriptor of the effect name. */
-#define GRKU_TEXT_PARAMETER_TITLE 28656
+   its vtable, the descriptor of the effect name, and the descriptor of the
+   Keep Color row of a monochrome effect. */
+#define GRKU_TEXT_PARAMETER_TITLE 28648
 /* The native settings page of a GRKU session, before the parameter page title:
    the borrowed submenu entry, the text descriptors, and the views that show
    settings (runtime/menu.c). */
-#define GRKU_TEXT_SETTINGS 28144
+#define GRKU_TEXT_SETTINGS 28136
 /* The value of a group page in MENU and on the ADJ root, before the native
    settings page: the titles of the children that are on, joined by a slash,
    GRKU_TEXT_GROUP_UNITS units with the NUL. */
-#define GRKU_TEXT_GROUP_VALUE 27632
+#define GRKU_TEXT_GROUP_VALUE 27624
 #define GRKU_TEXT_GROUP_UNITS 256
 #define GRKU_TEXT_LANGUAGES 5
 #define GRKU_TEXT_RECORDS 50
@@ -1308,28 +1354,34 @@
 #define TEXT_UNIT 76
 /* The settings row that orders the options of a module page. */
 #define TEXT_ORDER 80
+/* The Keep Color row of the parameter page of a monochrome effect, in the
+   place of the native Filter Effect row. */
+#define TEXT_KEEP_COLOR 81
+/* The Keep Color Base row of Shooting Settings, then its values Standard,
+   Vivid, and Positive Film: the look whose colors a kept color has. */
+#define TEXT_KEEP_LOOK 82
 /* The Uncropped RAW row of GRKU Settings. Its On and Off are TEXT_ON and
    TEXT_OFF. */
-#define TEXT_RAW 81
+#define TEXT_RAW 86
 /* The Simplified Info. Battery row of Display Settings. Its values are
    TEXT_OFF and TEXT_ON. */
-#define TEXT_BATTERY 82
+#define TEXT_BATTERY 87
 /* The rows of the groups of GRKU Settings and the titles of their pages:
    Display Settings, Shooting Settings, then Shutdown Screen. */
-#define TEXT_DISPLAY 83
+#define TEXT_DISPLAY 88
 /* The Custom Picture row of Shutdown Screen, then its Show Text row. The
    values of both are TEXT_OFF and TEXT_ON. */
-#define TEXT_GOODBYE 86
+#define TEXT_GOODBYE 91
 /* The Effect Icons in Playback row of Display Settings. Its values are
    TEXT_OFF and TEXT_ON. */
-#define TEXT_PLAYBACK_INFO 88
+#define TEXT_PLAYBACK_INFO 93
 /* The Battery Percentage row of Display Settings. Its values are TEXT_OFF and
    TEXT_ON. */
-#define TEXT_BATTERY_PERCENT 89
+#define TEXT_BATTERY_PERCENT 94
 /* The GRKU Settings row of an update over Wi-Fi that waits for its
    confirmation, then its value Install, then the text of its confirm before
    and after the version. */
-#define TEXT_UPDATE 90
-#define GRKU_TEXT_STRINGS 94
+#define TEXT_UPDATE 95
+#define GRKU_TEXT_STRINGS 99
 
 #endif

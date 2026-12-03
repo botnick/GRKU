@@ -272,7 +272,8 @@ export const PRESETS: readonly Preset[] = [
             0,
             0,
             0
-          ]
+          ],
+          "keepColor": 0
         },
         "grain": {
           "level": 2,
@@ -323,7 +324,8 @@ export const PRESETS: readonly Preset[] = [
             0,
             0,
             0
-          ]
+          ],
+          "keepColor": 0
         },
         "grain": {
           "level": 2,
