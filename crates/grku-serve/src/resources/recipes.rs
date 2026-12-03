@@ -2,20 +2,23 @@
 //! recipes live in the App task, so each change applies at once, and the
 //! camera saves the recipe file as after a change in MENU. A recipe is
 //! found by its ID, which stays with it when it moves.
-use super::{problem, try_lock, RequestContext, Resources, Result};
+use super::{looks::EffectName, problem, try_lock, RequestContext, Resources, Result};
 use crate::codec::{word, Codes, Page};
 use crate::{
     api::Reply,
     camera_looks::recipe_name,
     changes::{Changed, Changes},
-    protocol::Problem,
+    protocol::{Problem, ProblemCode},
     route::RecipeRoute,
     runtime_backend::RuntimeBackend,
     Request,
 };
 use grku_core::abi::*;
 use grku_core::recipes::{self, name_words, Family, Look, Recipe};
-use serde_json::{json, Value};
+use grku_protocol::recipes::{
+    ImageControl, RecipeCounts, RecipeLimits, RecipeList, RecipeStatus, Skipped,
+};
+use serde_json::Value;
 
 /// A recipe of the camera as its words give it.
 struct Entry {
@@ -29,6 +32,8 @@ struct List {
     current: Option<u32>,
     revision: u32,
     undo: u32,
+    /// The native Image Control type of the camera, when it has settings.
+    image_control: Option<u32>,
 }
 
 const CODES: Codes = Codes {
@@ -79,6 +84,7 @@ fn read_list(backend: &mut dyn RuntimeBackend) -> Result<List> {
     })?;
     let header = |i: usize| word(&last, 4 * i).ok_or_else(malformed);
     let (on, current, revision, undo) = (header(1)?, header(2)?, header(3)?, header(4)?);
+    let image_control = header(7)?.checked_sub(1);
     let current = (current != CONTROL_RECIPE_NONE)
         .then(|| entries.get(current as usize).map(|e| e.id))
         .flatten();
@@ -88,6 +94,7 @@ fn read_list(backend: &mut dyn RuntimeBackend) -> Result<List> {
         current,
         revision,
         undo,
+        image_control,
     })
 }
 
@@ -106,26 +113,29 @@ impl Resources {
             let family = context.family.ok_or_else(|| {
                 problem(
                     503,
-                    "camera_unavailable",
+                    ProblemCode::CameraUnavailable,
                     "The camera model is not known yet.",
                 )
             })?;
             let mut backend = try_lock(&self.backend)?;
-            let names = self.effect_names(backend.as_mut(), context);
+            let names = self.effect_names(context);
             if request.method == "GET" {
-                return Ok(Reply::json(
-                    200,
-                    list_json(&read_list(backend.as_mut())?, family, &names, context),
-                ));
+                return Ok(list_reply(recipe_list(
+                    &read_list(backend.as_mut())?,
+                    family,
+                    &names,
+                    context,
+                )));
             }
             let value: Value = if body.is_empty() {
                 Value::Null
             } else {
-                serde_json::from_slice(body)
-                    .map_err(|_| problem(400, "invalid_json", "The body is not valid JSON."))?
+                serde_json::from_slice(body).map_err(|_| {
+                    problem(400, ProblemCode::InvalidJson, "The body is not valid JSON.")
+                })?
             };
             let b = backend.as_mut();
-            let mut extra = json!({});
+            let mut outcome = Outcome::default();
             match (request.method.as_str(), route) {
                 ("PATCH", RecipeRoute::Recipe(id)) => patch(b, *id, &value)?,
                 ("DELETE", RecipeRoute::Recipe(id)) => {
@@ -138,46 +148,54 @@ impl Resources {
                     if result == CONTROL_INVALID {
                         return Err(problem(
                             409,
-                            "nothing_to_undo",
+                            ProblemCode::NothingToUndo,
                             "The camera has no recipe to undo.",
                         ));
                     }
                     let bytes = checked(result, bytes)?;
-                    extra = json!({"undo": word(&bytes, 0).ok_or_else(malformed)?});
+                    outcome.undo = Some(word(&bytes, 0).ok_or_else(malformed)?);
                 }
-                (_, RecipeRoute::Apply(id)) => extra = apply(b, *id)?,
-                (_, RecipeRoute::Collection) => extra = add(b, family, &value)?,
+                (_, RecipeRoute::Apply(id)) => outcome = apply(b, *id)?,
+                (_, RecipeRoute::Collection) => outcome = add(b, family, &value)?,
                 (_, RecipeRoute::Recipe(_)) => unreachable!("the route takes PATCH and DELETE"),
             }
             changes.note(Changed::Looks);
-            let mut body = list_json(&read_list(b)?, family, &names, context);
-            if let (Some(body), Some(extra)) = (body.as_object_mut(), extra.as_object()) {
-                body.extend(extra.clone());
+            let mut list = recipe_list(&read_list(b)?, family, &names, context);
+            if let Some(undo) = outcome.undo {
+                list.undo = undo;
             }
-            Ok(Reply::json(200, body))
+            list.applied = outcome.applied;
+            list.skipped = outcome.skipped;
+            list.added = outcome.added;
+            Ok(list_reply(list))
         })();
         result.unwrap_or_else(Reply::problem)
     }
-
-    /// The ID and name of each Look on the card, by the recipe code of its
-    /// effect. Empty while the Looks cannot be read.
-    fn effect_names(
-        &self,
-        backend: &mut dyn RuntimeBackend,
-        context: &RequestContext<'_>,
-    ) -> Vec<(u16, String, String)> {
-        self.view(backend, context)
-            .map(|view| view.effect_names())
-            .unwrap_or_default()
-    }
 }
 
-fn list_json(
+/// What a change adds to the list that it answers with.
+#[derive(Default)]
+struct Outcome {
+    /// The undo steps after an undo, which the camera counts.
+    undo: Option<u32>,
+    applied: Option<u32>,
+    skipped: Option<Skipped>,
+    added: Option<u32>,
+}
+
+fn list_reply(list: RecipeList) -> Reply {
+    Reply::json(
+        200,
+        serde_json::to_value(list).expect("the recipes serialize"),
+    )
+}
+
+fn recipe_list(
     list: &List,
     family: Family,
-    names: &[(u16, String, String)],
+    names: &[EffectName],
     context: &RequestContext<'_>,
-) -> Value {
+) -> RecipeList {
     let recipes: Vec<Value> = list
         .entries
         .iter()
@@ -188,39 +206,71 @@ fn list_json(
                     .ok()?;
             let mut value = serde_json::to_value(&recipe).ok()?;
             let effect = match &recipe.look {
-                Look::Effect { code, .. } => names.iter().find(|(c, _, _)| c == code),
+                Look::Effect { code, .. } => names.iter().find(|look| look.code == *code),
                 _ => None,
             };
-            value["id"] = json!(entry.id);
-            value["name"] = json!(entry.name);
-            value["enabled"] = json!(slot < list.on);
-            value["current"] = json!(list.current == Some(entry.id));
-            value["effectId"] = json!(effect.map(|(_, id, _)| id));
-            value["effectName"] = json!(effect.map(|(_, _, name)| name));
-            value["ready"] = json!(!matches!(recipe.look, Look::Effect { .. }) || effect.is_some());
+            let status = RecipeStatus {
+                id: entry.id,
+                name: entry.name.clone(),
+                enabled: slot < list.on,
+                current: list.current == Some(entry.id),
+                effect_id: effect.map(|look| look.id.clone()),
+                effect_name: effect.map(|look| look.name.clone()),
+                // A Look on the card only does not apply (`recipe_look_missing`).
+                ready: match recipe.look {
+                    Look::Effect { .. } => effect.is_some_and(|look| !look.stored),
+                    _ => true,
+                },
+                effect_stored: effect.is_some_and(|look| look.stored),
+            };
+            if let (Some(value), Value::Object(status)) =
+                (value.as_object_mut(), serde_json::to_value(status).ok()?)
+            {
+                value.extend(status);
+            }
             Some(value)
         })
         .collect();
-    json!({"bootId":context.boot_id,"revision":list.revision,"undo":list.undo,
-        "counts":{"listed":list.entries.len(),"on":list.on},
-        "limits":{"listed":RECIPE_SLOTS,"on":RECIPE_ON_MAX},"recipes":recipes})
+    RecipeList {
+        boot_id: context.boot_id.to_owned(),
+        revision: list.revision,
+        undo: list.undo,
+        counts: RecipeCounts {
+            listed: list.entries.len(),
+            on: list.on,
+        },
+        limits: RecipeLimits {
+            listed: RECIPE_SLOTS,
+            on: RECIPE_ON_MAX,
+        },
+        recipes,
+        image_control: list.image_control.map(|kind| ImageControl {
+            kind: kind as usize,
+        }),
+        applied: None,
+        skipped: None,
+        added: None,
+    }
 }
 
 fn patch(backend: &mut dyn RuntimeBackend, id: u32, value: &Value) -> Result<()> {
-    let object = value
-        .as_object()
-        .filter(|o| o.len() == 1)
-        .ok_or_else(|| problem(422, "invalid_patch", "Change one of enabled or name."))?;
+    let object = value.as_object().filter(|o| o.len() == 1).ok_or_else(|| {
+        problem(
+            422,
+            ProblemCode::InvalidPatch,
+            "Change one of enabled or name.",
+        )
+    })?;
     if let Some(enabled) = object.get("enabled") {
         let enabled = enabled
             .as_bool()
-            .ok_or_else(|| problem(422, "invalid_patch", "enabled is true or false."))?;
+            .ok_or_else(|| problem(422, ProblemCode::InvalidPatch, "enabled is true or false."))?;
         let payload = [id.to_le_bytes(), u32::from(!enabled).to_le_bytes()].concat();
         let (result, bytes) = backend.exchange(CONTROL_RECIPE_TURN, &payload)?;
         if result == CONTROL_INVALID {
             return Err(Problem::new(
                 409,
-                "menu_full",
+                ProblemCode::MenuFull,
                 format!(
                     "The camera menu shows at most {RECIPE_ON_MAX} recipes. Turn one off first."
                 ),
@@ -236,7 +286,7 @@ fn patch(backend: &mut dyn RuntimeBackend, id: u32, value: &Value) -> Result<()>
             recipes::check_name(&name).map_err(|_| {
                 Problem::new(
                     422,
-                    "invalid_name",
+                    ProblemCode::InvalidName,
                     format!("Use 1 to {RECIPE_NAME_CHARS} letters, digits, spaces, or symbols."),
                 )
             })?;
@@ -245,7 +295,7 @@ fn patch(backend: &mut dyn RuntimeBackend, id: u32, value: &Value) -> Result<()>
         _ => {
             return Err(problem(
                 422,
-                "invalid_patch",
+                ProblemCode::InvalidPatch,
                 "Change one of enabled or name.",
             ))
         }
@@ -268,7 +318,7 @@ fn order(backend: &mut dyn RuntimeBackend, value: &Value) -> Result<()> {
         .ok_or_else(|| {
             problem(
                 422,
-                "invalid_order",
+                ProblemCode::InvalidOrder,
                 "Send the IDs of the recipes that are on.",
             )
         })?;
@@ -277,7 +327,7 @@ fn order(backend: &mut dyn RuntimeBackend, value: &Value) -> Result<()> {
     if result == CONTROL_INVALID {
         return Err(problem(
             422,
-            "invalid_order",
+            ProblemCode::InvalidOrder,
             "Each recipe that is on, once.",
         ));
     }
@@ -285,7 +335,7 @@ fn order(backend: &mut dyn RuntimeBackend, value: &Value) -> Result<()> {
 }
 
 /// Apply as OK in ADJ does; the answer names the settings it left out.
-fn apply(backend: &mut dyn RuntimeBackend, id: u32) -> Result<Value> {
+fn apply(backend: &mut dyn RuntimeBackend, id: u32) -> Result<Outcome> {
     let (result, bytes) = backend.exchange(CONTROL_RECIPE_APPLY, &id.to_le_bytes())?;
     let bytes = checked(result, bytes)?;
     let outcome = word(&bytes, 0).ok_or_else(malformed)?;
@@ -294,48 +344,90 @@ fn apply(backend: &mut dyn RuntimeBackend, id: u32) -> Result<Value> {
         1 => {
             return Err(problem(
                 409,
-                "recipe_look_missing",
+                ProblemCode::RecipeLookMissing,
                 "The Film Look of this recipe is not on the camera.",
             ))
         }
         _ => {
             return Err(problem(
                 409,
-                "recipe_unsupported",
+                ProblemCode::RecipeUnsupported,
                 "This camera does not have a setting of this recipe.",
             ))
         }
     }
-    let modules: Vec<&str> = recipes::setting_modules()
+    let modules = recipes::setting_modules()
         .into_iter()
         .enumerate()
         .filter(|(m, _)| outcome & (0x200 << m) != 0)
-        .map(|(_, module)| module)
+        .map(|(_, module)| module.to_owned())
         .collect();
-    Ok(json!({"applied": id, "skipped": {"grain": outcome & 0x100 != 0, "modules": modules}}))
+    Ok(Outcome {
+        applied: Some(id),
+        skipped: Some(Skipped {
+            grain: outcome & 0x100 != 0,
+            modules,
+        }),
+        ..Outcome::default()
+    })
 }
 
-/// Add a preset of the site for this camera family.
-fn add(backend: &mut dyn RuntimeBackend, family: Family, value: &Value) -> Result<Value> {
+/// The preset `{"preset": <id>}` for this camera family.
+fn preset(family: Family, value: &Value) -> Result<Recipe> {
     let id = value["preset"]
         .as_str()
-        .ok_or_else(|| problem(422, "invalid_preset", "Name a preset."))?;
-    let recipe = recipes::presets()
+        .ok_or_else(|| problem(422, ProblemCode::InvalidPreset, "Name a preset."))?;
+    recipes::presets()
         .into_iter()
         .find(|preset| preset.id == id)
         .and_then(|preset| preset.recipes.into_iter().find(|r| r.family == family))
         .ok_or_else(|| {
             problem(
                 404,
-                "preset_not_found",
+                ProblemCode::PresetNotFound,
                 "This camera has no preset with this ID.",
             )
-        })?;
+        })
+}
+
+/// A whole recipe from the phone. It must be of this camera family; the
+/// family tables check its values (`Recipe::words`). It comes on and shown in
+/// ADJ: what the person who shared it hid or turned off is theirs.
+fn shared(family: Family, value: &Value) -> Result<Recipe> {
+    let mut recipe: Recipe = serde_json::from_value(value.clone())
+        .map_err(|_| problem(422, ProblemCode::InvalidRecipe, "The recipe is not valid."))?;
+    if recipe.family != family {
+        return Err(problem(
+            409,
+            ProblemCode::RecipeFamily,
+            "The recipe is for another camera line.",
+        ));
+    }
+    recipe.enabled = true;
+    recipe.hidden = false;
+    Ok(recipe)
+}
+
+/// Add a recipe for this camera family: a preset of the site
+/// (`{"preset": <id>}`), or a whole recipe that the phone sends
+/// (`{"recipe": <recipe>}`), as one that another person shared.
+fn add(backend: &mut dyn RuntimeBackend, family: Family, value: &Value) -> Result<Outcome> {
+    let recipe = match value.get("recipe") {
+        Some(recipe) if value.get("preset").is_none() => shared(family, recipe)?,
+        Some(_) => {
+            return Err(problem(
+                422,
+                ProblemCode::InvalidRecipe,
+                "Send a preset or a recipe, not both.",
+            ))
+        }
+        None => preset(family, value)?,
+    };
     let words = recipe.words().map_err(|_| {
         problem(
             422,
-            "invalid_preset",
-            "The preset does not fit this camera.",
+            ProblemCode::InvalidRecipe,
+            "The recipe does not fit this camera.",
         )
     })?;
     let payload: Vec<u8> = words
@@ -348,17 +440,21 @@ fn add(backend: &mut dyn RuntimeBackend, family: Family, value: &Value) -> Resul
     if result == CONTROL_INVALID && list.entries.len() >= RECIPE_SLOTS {
         return Err(Problem::new(
             409,
-            "card_full",
+            ProblemCode::CardFull,
             format!("The card holds at most {RECIPE_SLOTS} recipes. Delete one first."),
         ));
     }
     let bytes = checked(result, bytes)?;
-    Ok(json!({"added": word(&bytes, 0).ok_or_else(malformed)?}))
+    Ok(Outcome {
+        added: Some(word(&bytes, 0).ok_or_else(malformed)?),
+        ..Outcome::default()
+    })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use serde_json::json;
 
     /// A camera with `recipes` (ID, words, name words), the first `on` on.
     struct Fake {
@@ -388,6 +484,8 @@ mod tests {
                 0,
                 first as u32,
                 page.len() as u32,
+                // Negative Film (type 6) plus 1.
+                7,
             ];
             for (id, w, name) in page {
                 words.push(*id);
@@ -442,11 +540,12 @@ mod tests {
             release_keys: &[],
             family: Some(Family::Gr3),
         };
-        let value = list_json(&list, Family::Gr3, &[], &context);
+        let value = serde_json::to_value(recipe_list(&list, Family::Gr3, &[], &context)).unwrap();
         assert_eq!(value["recipes"][0]["enabled"], true);
         assert_eq!(value["recipes"][1]["enabled"], false);
         assert_eq!(value["recipes"][1]["current"], true);
         assert_eq!(value["recipes"][0]["look"]["kind"], "native");
+        assert_eq!(value["imageControl"]["type"], 6);
     }
 
     #[test]
@@ -454,7 +553,7 @@ mod tests {
         let mut camera = fake(1);
         camera.answer = CONTROL_INVALID;
         let full = patch(&mut camera, 100, &json!({"enabled": true})).unwrap_err();
-        assert_eq!(full.code, "menu_full");
+        assert_eq!(full.code, ProblemCode::MenuFull);
         assert_eq!(
             camera.sent[0].1,
             [100u32.to_le_bytes(), 0u32.to_le_bytes()].concat()
@@ -464,7 +563,7 @@ mod tests {
             patch(&mut camera, 100, &json!({"name": "Street"}))
                 .unwrap_err()
                 .code,
-            "camera_busy"
+            ProblemCode::CameraBusy
         );
         // NUL-padded to whole words.
         assert_eq!(
@@ -475,12 +574,121 @@ mod tests {
             patch(&mut camera, 100, &json!({"name": "日本"}))
                 .unwrap_err()
                 .code,
-            "invalid_name"
+            ProblemCode::InvalidName
         );
         camera.answer = 0;
-        let applied = apply(&mut camera, 100).unwrap();
-        assert_eq!(applied["skipped"]["grain"], true);
-        assert_eq!(applied["skipped"]["modules"].as_array().unwrap().len(), 1);
+        let skipped = apply(&mut camera, 100).unwrap().skipped.unwrap();
+        assert!(skipped.grain);
+        assert_eq!(skipped.modules.len(), 1);
+    }
+
+    #[test]
+    fn a_shared_recipe_adds_on_and_shown_on_its_camera_line_only() {
+        let mut camera = fake(1);
+        let mut recipe = recipes::presets()
+            .into_iter()
+            .find(|p| p.id == "bennet-800")
+            .unwrap()
+            .recipes[0]
+            .clone();
+        let family = recipe.family;
+        let words: Vec<u8> = recipe
+            .words()
+            .unwrap()
+            .iter()
+            .flat_map(|w| w.to_le_bytes())
+            .collect();
+        // What the sender hid or turned off does not come with the recipe.
+        recipe.enabled = false;
+        recipe.hidden = true;
+        let added = add(&mut camera, family, &json!({ "recipe": recipe })).unwrap();
+        assert_eq!(added.added, Some(0x300));
+        let (command, payload) = camera.sent.last().unwrap();
+        assert_eq!(*command, CONTROL_RECIPE_ADD);
+        assert_eq!(payload[..4 * RECIPE_WORDS], words[..]);
+        let other = if family == Family::Gr3 {
+            Family::Gr4
+        } else {
+            Family::Gr3
+        };
+        let code = |camera: &mut Fake, family, body: Value| {
+            add(camera, family, &body).map(drop).unwrap_err().code
+        };
+        assert_eq!(
+            code(&mut camera, other, json!({ "recipe": recipe })),
+            ProblemCode::RecipeFamily
+        );
+        let mut named = serde_json::to_value(&recipe).unwrap();
+        named["name"] = json!("日本");
+        assert_eq!(
+            code(&mut camera, family, json!({ "recipe": named })),
+            ProblemCode::InvalidRecipe
+        );
+        assert_eq!(
+            code(
+                &mut camera,
+                family,
+                json!({ "recipe": recipe, "preset": "bennet-800" })
+            ),
+            ProblemCode::InvalidRecipe
+        );
+        assert_eq!(
+            code(&mut camera, family, json!({ "recipe": 1 })),
+            ProblemCode::InvalidRecipe
+        );
+    }
+
+    #[test]
+    fn a_recipe_whose_look_is_on_the_card_only_is_not_ready() {
+        let preset = recipes::presets()
+            .into_iter()
+            .find(|p| p.id == "cinestill-800t")
+            .unwrap();
+        let recipe = &preset.recipes[0];
+        let list = List {
+            entries: vec![Entry {
+                id: 7,
+                words: recipe.words().unwrap(),
+                name: None,
+            }],
+            on: 1,
+            current: None,
+            revision: 0,
+            undo: 0,
+            image_control: None,
+        };
+        let id = "vision3-500t-supra-v1";
+        let mut names = [EffectName {
+            code: recipes::effect_code(id),
+            id: id.into(),
+            name: "Vision3".into(),
+            stored: true,
+        }];
+        let context = RequestContext {
+            boot_id: "b",
+            card_id: Some("c".into()),
+            root: std::path::Path::new("/"),
+            release_keys: &[],
+            family: Some(recipe.family),
+        };
+        let item = |names: &[EffectName]| {
+            recipe_list(&list, recipe.family, names, &context).recipes[0].clone()
+        };
+        let stored = item(&names);
+        assert_eq!(
+            (
+                &stored["effectName"],
+                &stored["ready"],
+                &stored["effectStored"]
+            ),
+            (&json!("Vision3"), &json!(false), &json!(true))
+        );
+        names[0].stored = false;
+        let on_camera = item(&names);
+        assert_eq!(
+            (&on_camera["ready"], &on_camera["effectStored"]),
+            (&json!(true), &json!(false))
+        );
     }
 
     #[test]

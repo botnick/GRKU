@@ -4,7 +4,7 @@
 //! the service admits each change once (`api::Service`) and gives the
 //! handler of the route its typed route.
 
-use crate::protocol::Problem;
+use crate::protocol::{Problem, ProblemCode};
 use grku_core::effects;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -31,6 +31,8 @@ pub enum LookRoute {
     Collection,
     Configuration(String),
     Content(String),
+    /// `/v1/looks/<id>/apply`: the Look becomes Film Look.
+    Apply(String),
     Order,
 }
 
@@ -91,14 +93,14 @@ impl Body {
             if !lengths.contains(&length) {
                 return Err(Problem::new(
                     413,
-                    "invalid_content_length",
+                    ProblemCode::InvalidContentLength,
                     "The body does not have a length that this resource takes.",
                 ));
             }
         } else if length > self.limit {
             return Err(Problem::new(
                 413,
-                "body_too_large",
+                ProblemCode::BodyTooLarge,
                 "The body exceeds this resource's limit.",
             ));
         }
@@ -106,7 +108,7 @@ impl Body {
         if media != Some(self.media) {
             return Err(Problem::new(
                 415,
-                "unsupported_media_type",
+                ProblemCode::UnsupportedMediaType,
                 "The request content type is not supported.",
             ));
         }
@@ -136,6 +138,7 @@ impl Route {
             ["looks"] => Self::Looks(LookRoute::Collection),
             ["looks", id] => Self::Looks(LookRoute::Configuration(look(id)?)),
             ["looks", id, "content"] => Self::Looks(LookRoute::Content(look(id)?)),
+            ["looks", id, "apply"] => Self::Looks(LookRoute::Apply(look(id)?)),
             ["params", "looks", "order"] => Self::Looks(LookRoute::Order),
             ["recipes"] => Self::Recipes(RecipeRoute::Collection),
             ["recipes", "order"] => Self::Recipes(RecipeRoute::Order),
@@ -164,6 +167,7 @@ impl Route {
             Self::Looks(L::Collection) => &["GET"],
             Self::Looks(L::Configuration(_)) => &["GET", "PATCH", "DELETE"],
             Self::Looks(L::Content(_) | L::Order) => &["GET", "PUT"],
+            Self::Looks(L::Apply(_)) => &["POST"],
             Self::Recipes(R::Collection) => &["GET", "POST"],
             Self::Recipes(R::Order) => &["PUT"],
             Self::Recipes(R::Undo | R::Apply(_)) => &["POST"],
@@ -235,6 +239,34 @@ mod tests {
         for path in ["/v1/recipes/x", "/v1/looks/BAD ID", "/v2/ping", "/v1/other"] {
             assert_eq!(Route::parse(path), None, "{path}");
         }
+        // The paths of the wire contract are routes of the service.
+        use grku_protocol::routes as paths;
+        for path in [
+            paths::PING.to_owned(),
+            paths::CHANGES.to_owned(),
+            paths::PROPS.to_owned(),
+            paths::UPDATE.to_owned(),
+            paths::UPDATE_CANCEL.to_owned(),
+            paths::LOOKS.to_owned(),
+            paths::look("alpha"),
+            paths::look_content("alpha"),
+            paths::LOOKS_ORDER.to_owned(),
+            paths::RECIPES.to_owned(),
+            paths::recipe(1),
+            paths::recipe_apply(1),
+            paths::RECIPES_ORDER.to_owned(),
+            paths::RECIPES_UNDO.to_owned(),
+            paths::MODULES_CATALOG.to_owned(),
+            paths::module_icon("film"),
+            paths::MODULES_PARAMS.to_owned(),
+            paths::module_params("film"),
+            paths::MODULES_ORDER.to_owned(),
+            paths::MODULES_LAYOUT.to_owned(),
+            paths::SETTINGS.to_owned(),
+            paths::SHUTDOWN_PICTURE.to_owned(),
+        ] {
+            assert!(Route::parse(&path).is_some(), "{path}");
+        }
         // Each method with a body is a method of its route.
         for path in [
             "/v1/update",
@@ -265,11 +297,11 @@ mod tests {
                 .check(100, Some("application/octet-stream"))
                 .unwrap_err()
                 .code,
-            "invalid_content_length"
+            ProblemCode::InvalidContentLength
         );
         assert_eq!(
             JSON_SMALL.check(10, Some("text/plain")).unwrap_err().code,
-            "unsupported_media_type"
+            ProblemCode::UnsupportedMediaType
         );
     }
 }

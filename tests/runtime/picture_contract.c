@@ -974,6 +974,7 @@ static void xmp_page(void)
     WORD(XMP_PAGE + 0x400, GRM_ROW_VALUES_AT) = xmp_texts(XMP_PAGE + 0x600, XMP_PAGE + 0x3000, color, 2);
     header[GRKU_HOST_MODULE_PAGES / 4] = XMP_PAGE;
     header[GRKU_HOST_MODULE_PAGES / 4 + 1] = GRKU_CORE_GRAIN;
+    header[GRKU_HOST_MODULE_PAGES / 4 + 3] = GRKU_TEXT_LANGUAGES;
     /* A child page of a group: its setting is a row, and the page has no
        rows of its own. */
     WORD(XMP_PAGE + 0x8000, 0) = GRM_PAGE_SETTINGS_AT + 4;
@@ -981,8 +982,9 @@ static void xmp_page(void)
     WORD(XMP_PAGE + 0x8000, GRM_PAGE_SETTINGS_AT) = XMP_PAGE + 0x8400;
     WORD(XMP_PAGE + 0x8400, GRM_ROW_SETTING_AT) = GRKU_CORE_BORDER;
     WORD(XMP_PAGE + 0x8400, GRM_ROW_VALUES_AT) = xmp_texts(XMP_PAGE + 0x8600, XMP_PAGE + 0x9000, border, 2);
-    header[GRKU_HOST_MODULE_PAGES / 4 + 3] = XMP_PAGE + 0x8000;
-    header[GRKU_HOST_MODULE_PAGES / 4 + 4] = GRKU_CORE_BORDER;
+    header[GRKU_HOST_MODULE_PAGES / 4 + GRKU_MODULE_PAGE_WORDS] = XMP_PAGE + 0x8000;
+    header[GRKU_HOST_MODULE_PAGES / 4 + GRKU_MODULE_PAGE_WORDS + 1] = GRKU_CORE_BORDER;
+    header[GRKU_HOST_MODULE_PAGES / 4 + GRKU_MODULE_PAGE_WORDS + 3] = GRKU_TEXT_LANGUAGES;
     header[GRKU_HOST_MODULE_PAGE_COUNT / 4] = 2;
 }
 static void jpeg_xmp_contract(void)

@@ -31,6 +31,14 @@ pub fn turn(backend: &mut dyn RuntimeBackend, key: u32, off: bool) -> Result<()>
         .map(drop)
 }
 
+/// Commit an effect as Film Look, as its row of Film Look in ADJ does. The
+/// effect must be On and loaded.
+pub fn apply(backend: &mut dyn RuntimeBackend, key: u32) -> Result<()> {
+    CODES
+        .checked(backend.exchange(CONTROL_LOOK_APPLY, &key.to_le_bytes())?)
+        .map(drop)
+}
+
 /// Set the order of the effects: each listed effect once.
 pub fn order(backend: &mut dyn RuntimeBackend, keys: &[u32]) -> Result<()> {
     let payload: Vec<u8> = keys.iter().flat_map(|key| key.to_le_bytes()).collect();
@@ -229,6 +237,7 @@ pub fn look_key(id: &str) -> u32 {
 mod tests {
     use super::*;
     use crate::control::{tests::Memory, Client};
+    use crate::protocol::ProblemCode;
     use crate::runtime_backend::ControlBackend;
 
     /// `codes` are the words of the uses, `count` how many uses they hold.
@@ -352,15 +361,18 @@ mod tests {
         let backend = &mut backend;
         assert_eq!(read(backend).unwrap().looks[0].key, 10);
         turn(backend, 10, true).unwrap();
-        assert_eq!(turn(backend, 10, false).unwrap_err().code, "camera_busy");
+        assert_eq!(
+            turn(backend, 10, false).unwrap_err().code,
+            ProblemCode::CameraBusy
+        );
         assert_eq!(
             turn(backend, 11, false).unwrap_err().code,
-            "runtime_changed"
+            ProblemCode::RuntimeChanged
         );
         order(backend, &[10]).unwrap();
         assert_eq!(
             order(backend, &[10, 11]).unwrap_err().code,
-            "runtime_protocol_unsupported"
+            ProblemCode::RuntimeProtocolUnsupported
         );
     }
 

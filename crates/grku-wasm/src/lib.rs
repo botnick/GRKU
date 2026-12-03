@@ -236,6 +236,8 @@ pub struct Builder {
     imports: Option<Vec<u8>>,
     /// The recipe library of the package (`grku_core::recipes`), which INSTALL merges.
     recipes: Option<Vec<u8>>,
+    /// The signed statement of the release and its signature (`grku_core::release`).
+    release: Option<(Vec<u8>, Vec<u8>)>,
 }
 
 impl Builder {
@@ -251,6 +253,7 @@ impl Builder {
             guide: None,
             imports: None,
             recipes: None,
+            release: None,
         })
     }
 
@@ -350,6 +353,13 @@ impl Builder {
         self.recipes = Some(bytes.to_vec());
     }
 
+    /// Sets the signed statement of the release for the camera and its signature, which the site
+    /// publishes in `release/<camera>/`. The package puts them on the card, as a release package
+    /// does: the service on the camera then knows the official Looks and their covers.
+    pub fn set_release(&mut self, statement: &[u8], signature: &[u8]) {
+        self.release = Some((statement.to_vec(), signature.to_vec()));
+    }
+
     /// Verifies each runtime build against its manifest and returns the verified
     /// package ZIP.
     pub fn build(&self) -> Result<Vec<u8>> {
@@ -358,24 +368,38 @@ impl Builder {
             .iter()
             .map(|build| packaging::load_runtime(&build.manifest, &build.files))
             .collect::<Result<Vec<_>>>()?;
-        let package = packaging::assemble_with(
-            &runtimes,
-            &self.effects,
-            &self.modules,
-            self.camera,
-            &packaging::Guide {
-                language: self.language,
-                pdf: self
-                    .guide
-                    .as_deref()
-                    .context("Set the installation guide first")?,
-            },
-            packaging::Extras {
-                imports: self.imports.as_deref(),
-                recipes: self.recipes.as_deref(),
-                ..Default::default()
-            },
-        )?;
+        let guide = packaging::Guide {
+            language: self.language,
+            pdf: self
+                .guide
+                .as_deref()
+                .context("Set the installation guide first")?,
+        };
+        let assemble = |release: Option<(&[u8], &[u8])>| {
+            packaging::assemble_with(
+                &runtimes,
+                &self.effects,
+                &self.modules,
+                self.camera,
+                &guide,
+                packaging::Extras {
+                    imports: self.imports.as_deref(),
+                    recipes: self.recipes.as_deref(),
+                    release,
+                    ..Default::default()
+                },
+            )
+        };
+        let release = self
+            .release
+            .as_ref()
+            .map(|(statement, signature)| (statement.as_slice(), signature.as_slice()));
+        // A statement that does not sign these files, as on a site whose data is newer than its
+        // release, leaves the package without it: the camera still runs it.
+        let package = match release {
+            Some(release) => assemble(Some(release)).or_else(|_| assemble(None))?,
+            None => assemble(None)?,
+        };
         Ok(package.bytes)
     }
 
@@ -543,6 +567,13 @@ impl Package {
     #[wasm_bindgen(js_name = setImports)]
     pub fn set_imports(&mut self, library: &[u8]) -> Result<(), JsError> {
         self.0.set_imports(library).map_err(js_error)
+    }
+
+    /// Sets the signed statement of the release for the camera and its signature
+    /// (`release/<camera>/RELEASE.JSON` and `RELEASE.SIG` of the site).
+    #[wasm_bindgen(js_name = setRelease)]
+    pub fn set_release(&mut self, statement: &[u8], signature: &[u8]) {
+        self.0.set_release(statement, signature);
     }
 
     /// Puts the recipe library (`encodeRecipes`) in the package, at
@@ -843,6 +874,136 @@ pub fn decode_recipes(bytes: &[u8]) -> Result<String, JsError> {
     recipes::decode(bytes)
         .and_then(|library| Ok(serde_json::to_string(&library)?))
         .map_err(js_error)
+}
+
+/// What a share link holds (`grku_core::share`): the text after `#`.
+#[wasm_bindgen(js_name = SharedLink)]
+pub struct SharedLink {
+    summary: String,
+    look: Vec<u8>,
+}
+
+#[wasm_bindgen(js_class = SharedLink)]
+impl SharedLink {
+    /// JSON: `kind` (`recipe` or `filmlook`), the `recipe` (the JSON of
+    /// `Recipe`) and its `lookId` for a recipe, and for a Look in the link its
+    /// `look` (`id`, `name`, `monochrome`, and the JSON `cover`).
+    pub fn summary(&self) -> String {
+        self.summary.clone()
+    }
+
+    /// The GRF of the Look in the link, or empty without one.
+    pub fn look(&self) -> Vec<u8> {
+        self.look.clone()
+    }
+}
+
+/// Decodes the text after `#` of a share link, after each check of the
+/// format. Throws for a link that it cannot trust; `shareNeedsUpdate` tells a
+/// link of a newer GRKU apart.
+#[wasm_bindgen(js_name = decodeShare)]
+pub fn decode_share(text: &str) -> Result<SharedLink, JsError> {
+    use grku_core::share::{self, Shared};
+    let shared = share::from_text(text)
+        .and_then(|payload| share::decode(&payload))
+        .map_err(js_error)?;
+    let look_json = |look: &share::SharedLook| -> anyhow::Result<serde_json::Value> {
+        let (effect, _) = grku_core::effects::decode(&look.grf)?;
+        Ok(serde_json::json!({
+            "id": effect.id,
+            "name": effect.name,
+            "monochrome": effect.monochrome(),
+            "cover": look.cover.to_json(),
+        }))
+    };
+    let (summary, look) = match &shared {
+        Shared::Recipe {
+            recipe,
+            look_id,
+            look,
+        } => (
+            serde_json::json!({
+                "kind": "recipe",
+                "recipe": recipe,
+                "lookId": look_id,
+                "look": look.as_ref().map(&look_json).transpose().map_err(js_error)?,
+            }),
+            look.as_ref()
+                .map(|look| look.grf.clone())
+                .unwrap_or_default(),
+        ),
+        Shared::Look(look) => (
+            serde_json::json!({"kind": "filmlook", "look": look_json(look).map_err(js_error)?}),
+            look.grf.clone(),
+        ),
+    };
+    Ok(SharedLink {
+        summary: summary.to_string(),
+        look,
+    })
+}
+
+/// The Look of a share link under another ID, for a receiver that already has
+/// a Look with its ID and other content (`grku_core::share::with_id`).
+/// `recipe` is the JSON of the recipe that uses the Look, or empty; the
+/// answer is the JSON `{recipe}` with the code of the new ID, and `grf` gives
+/// the new GRF.
+#[wasm_bindgen(js_name = RenamedLook)]
+pub struct RenamedLook {
+    recipe: String,
+    grf: Vec<u8>,
+}
+
+#[wasm_bindgen(js_class = RenamedLook)]
+impl RenamedLook {
+    pub fn recipe(&self) -> String {
+        self.recipe.clone()
+    }
+
+    pub fn grf(&self) -> Vec<u8> {
+        self.grf.clone()
+    }
+}
+
+#[wasm_bindgen(js_name = renameSharedLook)]
+pub fn rename_shared_look(
+    grf: &[u8],
+    cover: &str,
+    recipe: &str,
+    id: &str,
+) -> Result<RenamedLook, JsError> {
+    use grku_core::{cover::Cover, share};
+    let renamed = (|| -> anyhow::Result<RenamedLook> {
+        let cover = Cover::from_json(&serde_json::from_str(cover)?)?;
+        let look = share::SharedLook {
+            grf: grf.to_vec(),
+            cover,
+        };
+        let mut recipe: Option<recipes::Recipe> = if recipe.is_empty() {
+            None
+        } else {
+            Some(serde_json::from_str(recipe)?)
+        };
+        let moved = share::with_id(&look, recipe.as_mut(), id)?;
+        Ok(RenamedLook {
+            recipe: recipe
+                .map(|r| serde_json::to_string(&r))
+                .transpose()?
+                .unwrap_or_default(),
+            grf: moved.grf,
+        })
+    })();
+    renamed.map_err(js_error)
+}
+
+/// True when the share link comes from a newer GRKU than this site.
+#[wasm_bindgen(js_name = shareNeedsUpdate)]
+pub fn share_needs_update(text: &str) -> bool {
+    grku_core::share::from_text(text).is_ok_and(|payload| {
+        payload
+            .first()
+            .is_some_and(|version| *version > grku_core::share::VERSION)
+    })
 }
 
 /// The recipes of the recipe file (`GRKU/RECIPES.TXT`) in its text, as a

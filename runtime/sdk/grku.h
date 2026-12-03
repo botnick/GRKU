@@ -21,7 +21,7 @@ typedef signed int s32;
    equals that of the core and whose minor version is not larger. A minor
    version adds functions, registration types, or trailing descriptor fields. */
 #define GRKU_ABI_MAJOR 2U
-#define GRKU_ABI_MINOR 9U
+#define GRKU_ABI_MINOR 10U
 #define GRKU_ABI (GRKU_ABI_MAJOR << 16 | GRKU_ABI_MINOR)
 
 /* ---- overlay.layer -------------------------------------------------------- */
@@ -252,8 +252,11 @@ typedef struct {
 /* ---- menu.page ------------------------------------------------------------ */
 
 /* The menu languages, in this order: English, Simplified Chinese,
-   Traditional Chinese, Japanese, Korean. */
-#define GRKU_LANGUAGES 5U
+   Traditional Chinese, Japanese, Korean, Spanish (since ABI 2.8). Each text
+   list of a module has `languages` entries for each text (GrkuModule): a
+   module of an earlier ABI has 5, and the core shows its English text in a
+   later language. */
+#define GRKU_LANGUAGES 6U
 /* A 40 x 40 tile in RGBA order. */
 #define GRKU_TILE_BYTES 6400U
 
@@ -551,6 +554,11 @@ typedef struct {
     /* Since ABI 2.4: GRKU_MODULE_COLOR_ONLY, or 0. A 40-byte descriptor of
        an earlier ABI has no flags. */
     u32 flags;
+    /* Since ABI 2.8: the number of languages of each text of the module,
+       from 5 to GRKU_LANGUAGES: GRKU_LANGUAGES for a module of this
+       header. A descriptor of an earlier ABI has none, and its texts have
+       5 languages. */
+    u32 languages;
 } GrkuModule;
 
 /* The module loads only on a camera with a color sensor. On GR IV
@@ -569,6 +577,6 @@ extern const GrkuModule grku_module;
 #define GRKU_MODULE(registrations, settings, setting_count, uses, use_count, tiles, tile_count) \
     __attribute__((used)) const GrkuModule grku_module = { \
         sizeof(GrkuModule), GRKU_ABI, (registrations), GRKU_COUNT(registrations), \
-        (settings), (setting_count), (uses), (use_count), (tiles), (tile_count) }
+        (settings), (setting_count), (uses), (use_count), (tiles), (tile_count), 0, GRKU_LANGUAGES }
 
 #endif

@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/grku-core", "crates/grku-build", "crates/grku-cli", "crates/grku-wasm", "crates/grku-firmware", "crates/grku-serve"]
+members = ["crates/grku-core", "crates/grku-build", "crates/grku-cli", "crates/grku-wasm", "crates/grku-firmware", "crates/grku-serve", "crates/grku-protocol"]
 resolver = "2"
 
 [workspace.package]
@@ -34,6 +34,7 @@ zip = { version = "9.0", default-features = false, features = ["deflate"] }
 grku-core = { path = "crates/grku-core" }
 grku-build = { path = "crates/grku-build" }
 grku-firmware = { path = "crates/grku-firmware" }
+grku-protocol = { path = "crates/grku-protocol" }
 
 [profile.release]
 lto = "thin"

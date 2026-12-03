@@ -1,0 +1,21 @@
+title = "Fuga de luz"
+rows = ["Desactivado", "Personalizado", "Desvaído", "Polvoriento", "Con fugas", "Caducado"]
+
+[settings.LOOK]
+label = "Estilo"
+
+[settings.VIGNETTE]
+label = "Viñeta"
+values = ["Desactivado", "Ligera", "Media", "Alta"]
+
+[settings.DUST]
+label = "Polvo"
+values = ["Desactivado", "Baja", "Media", "Alta"]
+
+[settings.LEAK]
+label = "Fuga de luz"
+values = ["Desactivado", "Baja", "Media", "Alta"]
+
+[settings.SCRATCH]
+label = "Arañazos"
+values = ["Desactivado", "Baja", "Media", "Alta"]

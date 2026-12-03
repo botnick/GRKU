@@ -1607,7 +1607,7 @@ fn descriptor(m: &Manifest, registrations: &[String], c: &mut String) -> Result<
         registrations.join(", ")
     )?;
     let mut fields = format!(
-        ".size = sizeof(GrkuModule), .abi = GRKU_ABI, .registrations = registrations, .registration_count = {}",
+        ".size = sizeof(GrkuModule), .abi = GRKU_ABI, .languages = GRKU_LANGUAGES, .registrations = registrations, .registration_count = {}",
         registrations.len()
     );
     if !m.settings.is_empty() {

@@ -32,7 +32,11 @@ fn synthetic_probe_module_builds() -> Result<()> {
         |offset: u32| u32::from_le_bytes(module.code[offset as usize..][..4].try_into().unwrap());
     assert_eq!(
         word(module.descriptor),
-        grku_core::grm::DESCRIPTOR_FLAGS_SIZE
+        grku_core::grm::DESCRIPTOR_LANGUAGES_SIZE
+    );
+    assert_eq!(
+        word(module.descriptor + grku_core::grm::DESCRIPTOR_LANGUAGES_SIZE - 4),
+        grku_core::language::Language::ALL.len() as u32
     );
     assert_eq!(
         word(module.descriptor + 4),

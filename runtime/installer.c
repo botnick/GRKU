@@ -57,8 +57,18 @@ static u8 profiles[MAX_COUNT + 1][GRKU_GRF_MAX_SIZE];
 static u8 temporary[GRKU_GRF_MAX_SIZE];
 static u8 directory_entries[4096];
 /* The plan (runtime/abi.h: GRKU_PLAN_*): the header, the installed
-   effects, then the listed effects. */
+   effects, then the listed effects. On the RTOS side it is also the bytes of
+   the RAM file of the plan (runtime/fastboot/backend.c), so it is in the
+   kept data, which lasts from SCAN to INSTALL, and the fast-boot file holds
+   the plan once. INSTALL only reads it, so a retry finds it unchanged. */
+#ifdef RTOS_NATIVE
+static u8 plan[GRKU_PLAN_HEADER_SIZE + MAX_COUNT * GRKU_GRF_MAX_SIZE + EFFECTS_LISTED * GRKU_PLANNED_EFFECT_SIZE]
+    __attribute__((section(".fast_keep"), aligned(8)));
+_Static_assert(sizeof(plan) == FAST_PLAN_MAX, "The plan of the fast-boot file is grku-core PLAN_MAX_SIZE");
+u8 *const install_plan = plan;
+#else
 static u8 plan[GRKU_PLAN_HEADER_SIZE + MAX_COUNT * GRKU_GRF_MAX_SIZE + EFFECTS_LISTED * GRKU_PLANNED_EFFECT_SIZE];
+#endif
 static u32 count, size, icon_chunks;
 /* The package folder holds the core, the package list, the package modules,
    and the inbox of the package effects. GRKU holds the data of the person:
@@ -469,7 +479,7 @@ static int read_plan(void)
         listed_choice[i] = get32(entry + GRKU_PLANNED_CHOICE);
         listed_record[i] = get32(entry + GRKU_PLANNED_RECORD);
         if (listed_status[i] > EFFECT_CODE_TAKEN || listed_choice[i] >= EFFECT_CHOICE_VALUES ||
-            (listed_record[i] != EFFECTS_NO_RECORD && listed_record[i] >= count)) return STATUS_PLAN;
+            (listed_record[i] != EFFECTS_NO_RECORD && listed_record[i] >= count)) return plan_failed(PLAN_CHECK_LISTED, i);
     }
     for (u32 i = 0; i < count; ++i) {
         copy(profiles[i], plan + GRKU_PLAN_HEADER_SIZE + i * GRKU_GRF_MAX_SIZE, GRKU_GRF_MAX_SIZE);
@@ -963,7 +973,7 @@ static int write_modules(const struct arrays *a, u32 pixels, u32 code)
           wifi_enabled() ? (SERVICES_CONTROL_ADDRESS(services_block) - a->module_array) / 4U : 0);
     store(base + GRKU_HOST_CAPABILITIES, capabilities_running);
     store(base + GRKU_HOST_MODULE_PAGE_COUNT, module_page_count);
-    for (u32 i = 0; i < module_page_count * 3; ++i) store(base + GRKU_HOST_MODULE_PAGES + i * 4, module_pages[i]);
+    for (u32 i = 0; i < module_page_count * GRKU_MODULE_PAGE_WORDS; ++i) store(base + GRKU_HOST_MODULE_PAGES + i * 4, module_pages[i]);
     store(base + GRKU_HOST_MODULE_LAYER_COUNT, module_layer_count);
     for (u32 i = 0; i < module_layer_count * 4; ++i) store(base + GRKU_HOST_MODULE_LAYERS + i * 4, module_layers[i]);
     store(base + GRKU_HOST_LEGACY_TONE_OWNER, module_legacy_tone_owner);

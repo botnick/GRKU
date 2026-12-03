@@ -329,12 +329,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "grku-protocol"
+version = "1.13.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "grku-serve"
 version = "1.13.0"
 dependencies = [
  "anyhow",
  "crc32fast",
  "grku-core",
+ "grku-protocol",
  "libc",
  "serde",
  "serde_json",

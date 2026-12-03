@@ -97,7 +97,7 @@ static volatile unsigned *mapped_settings(unsigned address)
 #define TEST_EFFECTS (TEST_MANAGE + 0x300U)
 static unsigned manage_memory[(TEST_EFFECTS - TEST_MANAGE + 12 + 3 * 44) / 4];
 /* The module list: the header, then module i at word MANAGE_ENTRY(i). */
-#define MANAGE_ENTRY(i) (MANAGE_HEADER / 4 + (i) * 14)
+#define MANAGE_ENTRY(i) (MANAGE_HEADER / 4 + (i) * (MANAGE_STRIDE / 4))
 static volatile unsigned *mapped_manage(unsigned address)
 {
     assert(address >= TEST_MANAGE && address < TEST_MANAGE + sizeof(manage_memory) && !(address & 3));
@@ -546,9 +546,10 @@ static void install_page(u32 slot, const char *title, const char *const *names, 
         }
     }
     if (test_header[GRKU_HOST_MODULE_PAGE_COUNT / 4] <= slot) test_header[GRKU_HOST_MODULE_PAGE_COUNT / 4] = slot + 1;
-    test_header[GRKU_HOST_MODULE_PAGES / 4 + slot * 3] = page;
-    test_header[GRKU_HOST_MODULE_PAGES / 4 + slot * 3 + 1] = handle;
-    test_header[GRKU_HOST_MODULE_PAGES / 4 + slot * 3 + 2] = tile;
+    test_header[GRKU_HOST_MODULE_PAGES / 4 + slot * GRKU_MODULE_PAGE_WORDS] = page;
+    test_header[GRKU_HOST_MODULE_PAGES / 4 + slot * GRKU_MODULE_PAGE_WORDS + 1] = handle;
+    test_header[GRKU_HOST_MODULE_PAGES / 4 + slot * GRKU_MODULE_PAGE_WORDS + 2] = tile;
+    test_header[GRKU_HOST_MODULE_PAGES / 4 + slot * GRKU_MODULE_PAGE_WORDS + 3] = GRKU_TEXT_LANGUAGES;
 }
 static const char *const grain_names[] = {"Off", "Weak", "Medium", "Strong", "Extra Strong"};
 /* The summaries of Framing, which name the ratios shorter. */
@@ -738,10 +739,42 @@ static void each_language_reads_its_own_texts_and_font(void)
     assert(menu_table_index() == 0);
     test_language = 4;
     assert(menu_table_index() == 17);
+    test_language = 5;
+    assert(menu_table_index() == 4);
     test_language = 7;
     assert(menu_table_index() == 1);
     test_language = 0;
     assert(menu_table_index() == 1);
+}
+
+/* A module of ABI 2.7 or earlier has 5 languages: a later menu language
+   shows its English text, and its lists have 5 texts for each value. The UI
+   texts follow the languages of the module whose code calls the service. */
+static void a_module_without_the_menu_language_shows_english(void)
+{
+    static const char *const titles[] = {"en", "zh-Hans", "zh-Hant", "ja", "ko", "es"};
+    volatile u32 *h = test_header;
+    const u32 page = TEST_PAGE + GUIDES_MODULE * TEST_PAGE_SIZE, list = page + 0x300;
+    reset();
+    for (u32 l = 0; l < GRKU_TEXT_LANGUAGES; ++l) *page_at(page + PAGE_TITLES + l * 4) = page_text(titles[l]);
+    test_language = 5;
+    assert(same(MODULE(GUIDES_MODULE).title(h), "es"));
+    h[GRKU_HOST_MODULE_PAGES / 4 + GUIDES_MODULE * GRKU_MODULE_PAGE_WORDS + 3] = GRM_LANGUAGES_BEFORE;
+    assert(same(MODULE(GUIDES_MODULE).title(h), "en"));
+    for (u32 i = 0; i < 2 * GRM_LANGUAGES_BEFORE; ++i) *page_at(list + i * 4) = page_text(i < GRM_LANGUAGES_BEFORE ? "zero" : "one");
+    *page_at(page + PAGE_LABELS) = list;
+    assert(same(MODULE(GUIDES_MODULE).label(h, 1), "one"));
+    test_language = 4;
+    assert(same(MODULE(GUIDES_MODULE).title(h), "ko"));
+    test_language = 0;
+    h[GRKU_HOST_MANAGE / 4] = TEST_MANAGE;
+    manage_memory[0] = 1;
+    manage_memory[MANAGE_ENTRY(0) + MANAGE_CODE / 4] = 0x5e000000;
+    manage_memory[MANAGE_ENTRY(0) + MANAGE_CODE_END / 4] = 0x5e001000;
+    manage_memory[MANAGE_ENTRY(0) + MANAGE_LANGUAGES / 4] = GRM_LANGUAGES_BEFORE;
+    assert(manage_languages_at(h, 0x5e000800) == GRM_LANGUAGES_BEFORE);
+    assert(manage_languages_at(h, 0x5e001000) == GRKU_TEXT_LANGUAGES);
+    assert(manage_languages_at(h, 0) == GRKU_TEXT_LANGUAGES);
 }
 
 static void the_viewfinder_shows_the_committed_record(void)
@@ -2587,7 +2620,7 @@ static void the_date_imprint_settings_page_reads_and_stores_values(void)
 static void install_module_list(void)
 {
     u32 entry;
-    _Static_assert(MANAGE_STRIDE == 56 && MANAGE_HEADER == 60, "The test list matches manage.h");
+    _Static_assert(MANAGE_STRIDE == 60 && MANAGE_HEADER == 60, "The test list matches manage.h");
     settings_memory[0] = 12;
     for (u32 i = 0; i < 3; ++i) {
         settings_memory[2 + (3 + 3 * i) * 3 + 1] = 0;
@@ -2603,14 +2636,16 @@ static void install_module_list(void)
     manage_memory[entry] = MANAGE_LOADED;
     manage_memory[entry + 1] = TEST_PAGE + 2 * TEST_PAGE_SIZE + PAGE_TITLES;
     manage_memory[entry + 2] = 7;
-    entry += 14;
+    manage_memory[entry + MANAGE_LANGUAGES / 4] = GRKU_TEXT_LANGUAGES;
+    entry += MANAGE_STRIDE / 4;
     manage_memory[entry] = MANAGE_LOADED;
     manage_memory[entry + 1] = TEST_PAGE + 3 * TEST_PAGE_SIZE + PAGE_TITLES;
     manage_memory[entry + 2] = MANAGE_NO_TILE;
-    entry += 14;
+    manage_memory[entry + MANAGE_LANGUAGES / 4] = GRKU_TEXT_LANGUAGES;
+    entry += MANAGE_STRIDE / 4;
     manage_memory[entry] = 52;
     manage_memory[entry + 2] = MANAGE_NO_TILE;
-    ascii((unsigned short *)&manage_memory[entry + 6], "BROKEN (52)");
+    ascii((unsigned short *)&manage_memory[entry + MANAGE_NAME / 4], "BROKEN (52)");
     test_header[GRKU_HOST_MANAGE / 4] = TEST_MANAGE;
 }
 
@@ -2990,7 +3025,8 @@ static void the_adj_order_page_has_a_row_for_each_module(void)
         manage_memory[entry] = MANAGE_LOADED;
         manage_memory[entry + 1] = TEST_PAGE + i * TEST_PAGE_SIZE + PAGE_TITLES;
         manage_memory[entry + 2] = MANAGE_NO_TILE;
-        ascii((unsigned short *)&manage_memory[entry + 6], name);
+        manage_memory[entry + MANAGE_LANGUAGES / 4] = GRKU_TEXT_LANGUAGES;
+        ascii((unsigned short *)&manage_memory[entry + MANAGE_NAME / 4], name);
     }
     manage_memory[0] = MANAGE_MODULES;
     manage_memory[1] = 3;
@@ -3205,6 +3241,21 @@ static void the_service_reads_and_sets_the_effect_choices(void)
     assert(look_command(GRKU_CONTROL_LOOKS_ORDER, words, 3, &length) == GRKU_CONTROL_INVALID);
     words[2] = 0x2000;
     assert(look_command(GRKU_CONTROL_LOOKS_ORDER, words, 3, &length) == GRKU_CONTROL_CHANGED);
+    /* Apply commits an effect as its row of Film Look in ADJ does. An
+       effect that is Off, or that did not install (Gold 200), does not
+       apply. */
+    words[0] = 0x1000;
+    assert(look_command(GRKU_CONTROL_LOOK_APPLY, words, 1, &length) == 0 && !length && setting_value(h, GRKU_CORE_TONE) == 1);
+    words[0] = 0x1002;
+    assert(look_command(GRKU_CONTROL_LOOK_APPLY, words, 1, &length) == GRKU_CONTROL_INVALID && setting_value(h, GRKU_CORE_TONE) == 1);
+    effects_turn(h, 1, 1);
+    words[0] = 0x1001;
+    assert(look_command(GRKU_CONTROL_LOOK_APPLY, words, 1, &length) == GRKU_CONTROL_INVALID && setting_value(h, GRKU_CORE_TONE) == 1);
+    effects_turn(h, 1, 0);
+    assert(look_command(GRKU_CONTROL_LOOK_APPLY, words, 1, &length) == 0 && setting_value(h, GRKU_CORE_TONE) == 2);
+    words[0] = 0x2000;
+    assert(look_command(GRKU_CONTROL_LOOK_APPLY, words, 1, &length) == GRKU_CONTROL_CHANGED);
+    assert(look_command(GRKU_CONTROL_LOOK_APPLY, words, 2, &length) == GRKU_CONTROL_BAD_LENGTH);
     assert(look_command(99, 0, 0, &length) == GRKU_CONTROL_UNSUPPORTED);
     /* Each poll copies the count of setting changes into the mailbox, where
        the service reads it without a command. */
@@ -3244,10 +3295,15 @@ static void the_service_reads_and_changes_the_recipes(void)
     /* Two recipes on, one off. */
     put_recipe(h, 0, 11, 0); put_recipe(h, 1, 12, 0); put_recipe(h, 2, 13, 1);
     words[0] = 0;
+    /* Negative Film: the camera's code of portable type 6. */
+    native_ic_value = native_type_codes[6] + 1U;
     assert(look_command(GRKU_CONTROL_RECIPES_READ, words, 1, &length) == 0);
     assert(length == GRKU_CONTROL_RECIPES_HEADER + 3 * GRKU_CONTROL_RECIPE_ENTRY);
     assert(control_words[0] == 3 && control_words[1] == 2 && control_words[5] == 0 && control_words[6] == 3);
-    assert(control_words[7] == 11 && control_words[7 + 11] == 12 && control_words[7 + 22] == 13);
+    /* The native Image Control type plus 1, for the phone. */
+    assert(control_words[7] == 7);
+    assert(control_words[8] == 11 && control_words[8 + 11] == 12 && control_words[8 + 22] == 13);
+    native_ic_value = 0;
     words[0] = 4;
     assert(look_command(GRKU_CONTROL_RECIPES_READ, words, 1, &length) == GRKU_CONTROL_INVALID);
     /* Off goes before the others that are off; on, after the ones on. */
@@ -3347,6 +3403,7 @@ static void install_menu_pages(void)
         manage_memory[entry] = MANAGE_LOADED;
         manage_memory[entry + 1] = TEST_PAGE + i * TEST_PAGE_SIZE + PAGE_TITLES;
         manage_memory[entry + 2] = MANAGE_NO_TILE;
+        manage_memory[entry + MANAGE_LANGUAGES / 4] = GRKU_TEXT_LANGUAGES;
     }
     h[GRKU_HOST_MANAGE / 4] = TEST_MANAGE;
     h[GRKU_HOST_EFFECTS / 4] = TEST_EFFECTS;
@@ -3619,7 +3676,7 @@ static void install_group_pages(void)
     *page_at(main + PAGE_SETTING_ROWS) = 0;
     *page_at(main + PAGE_CHILDREN) = main + 0x3c0;
     manage_memory[MANAGE_ENTRY(2) + 1] = titles;
-    h[GRKU_HOST_MODULE_PAGES / 4 + GUIDES_MODULE * 3 + 1] = 0xffffffffU;
+    h[GRKU_HOST_MODULE_PAGES / 4 + GUIDES_MODULE * GRKU_MODULE_PAGE_WORDS + 1] = 0xffffffffU;
     static const char *const enabled[] = {"Off", "On"}, *const strength[] = {"Weak", "Medium", "Strong"};
     for (u32 child = 0; child < 2; ++child) {
         u32 slot = 5 + child, handle = child ? 16 : 0, power = child ? 17 : 15;
@@ -4746,10 +4803,10 @@ static void the_order_page_orders_the_values_of_a_setting(void)
     /* A page whose values are steps of one scale has no order. */
     settings_memory[order] = 0x52431;
     {
-        u32 handle = h[GRKU_HOST_MODULE_PAGES / 4 + 2 * 3 + 1];
-        h[GRKU_HOST_MODULE_PAGES / 4 + 2 * 3 + 1] = GRKU_CORE_CROP;
+        u32 handle = h[GRKU_HOST_MODULE_PAGES / 4 + 2 * GRKU_MODULE_PAGE_WORDS + 1];
+        h[GRKU_HOST_MODULE_PAGES / 4 + 2 * GRKU_MODULE_PAGE_WORDS + 1] = GRKU_CORE_CROP;
         assert(!choice_orders(h));
-        h[GRKU_HOST_MODULE_PAGES / 4 + 2 * 3 + 1] = handle;
+        h[GRKU_HOST_MODULE_PAGES / 4 + 2 * GRKU_MODULE_PAGE_WORDS + 1] = handle;
         assert(choice_orders(h) && choice_row_value(h, 2) == 3);
     }
     /* Without options, the page has no Order row, and ADJ the order of
@@ -5960,6 +6017,7 @@ static void install_stock_tab(u32 rows, u32 sections)
     for (u32 i = 0; i < 3; ++i) {
         manage_memory[MANAGE_ENTRY(i)] = i ? 52 : MANAGE_LOADED;
         manage_memory[MANAGE_ENTRY(i) + 1] = i ? 0 : TEST_PAGE + 2 * TEST_PAGE_SIZE + PAGE_TITLES;
+        manage_memory[MANAGE_ENTRY(i) + MANAGE_LANGUAGES / 4] = i ? 0 : GRKU_TEXT_LANGUAGES;
     }
     for (u32 i = 0; i < MENU_TAB_SIZE; i += 4) WORD(TEST_TAB, i) = 0xa5000000U | i;
     BYTE(TEST_TAB, MENU_TAB_ROWS) = (u8)rows;
@@ -7274,6 +7332,7 @@ int main(void)
     registered_icons_use_committed_values_and_restore_the_native_slot();
     the_root_reads_off_without_a_committed_effect();
     each_language_reads_its_own_texts_and_font();
+    a_module_without_the_menu_language_shows_english();
     the_viewfinder_shows_the_committed_record();
     fn_applies_to_effect_rows_of_film_look();
     switch_presses_and_back_events_are_filtered();

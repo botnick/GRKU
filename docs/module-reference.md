@@ -18,7 +18,7 @@ The sources of each contract:
 | Path | Required | Contents |
 | --- | --- | --- |
 | `module.toml` | yes | the manifest |
-| `text/<language>.toml` | with a page | the page text in one menu language: `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko` |
+| `text/<language>.toml` | with a page | the page text in one menu language: `en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `es` |
 | C sources | no | the code that `sources` names. A module with only data has none. |
 | `test.c` | with C sources | the host test of `grku module test` |
 | tiles | with a choice page | the 40 x 40 PNG files that `tiles` names |
@@ -201,7 +201,7 @@ At most one table. It registers the event subscriber of the module.
 
 ## Text files
 
-A module with a page has one text file for each menu language: `text/en.toml`, `text/zh-Hans.toml`, `text/zh-Hant.toml`, `text/ja.toml`, and `text/ko.toml`. An unknown key is an error.
+A module with a page has one text file for each menu language: `text/en.toml`, `text/zh-Hans.toml`, `text/zh-Hant.toml`, `text/ja.toml`, `text/ko.toml`, and `text/es.toml`. An unknown key is an error.
 
 | Key | Type | Description |
 | --- | --- | --- |
@@ -439,7 +439,7 @@ The UI services work only in an event handler, a timer callback, or a UI callbac
 
 ## ABI and compatibility
 
-**ABI version.** `GRKU_ABI` is 2.9: the major version in the high 16 bits, the minor version in the low 16 bits. The build writes it into the file header and into the descriptor. The installer loads a module whose major version equals that of the core and whose minor version is not larger. A minor version adds capabilities without changing existing contracts. A major version can change an existing layout.
+**ABI version.** `GRKU_ABI` is 2.10: the major version in the high 16 bits, the minor version in the low 16 bits. The build writes it into the file header and into the descriptor. The installer loads a module whose major version equals that of the core and whose minor version is not larger. A minor version adds capabilities without changing existing contracts. A major version can change an existing layout.
 
 In 2.0, each text list also has a Korean text. The installer rejects a module with ABI 1.0 (status 51). Build such a module again with a `text/ko.toml`.
 
@@ -471,6 +471,8 @@ ABI 2.7 adds the capability `CORE.RECIPE`, the recipes of the camera, and the `m
 ABI 2.8 adds the capabilities `CORE.BORDER` and `CORE.BORDER_COLOR`, a border around each recorded picture that the core draws on a larger canvas, and the `picture.canvas` point (GRKU has them in its ABI 2.6). The `print` filter stage of the test builds of GRKU 1.8.5 is gone: Border is no longer a filter.
 
 ABI 2.9 gives `CORE.ASPECT` the value 8, 3:4, and lets a settings row have up to 64 values (`GRKU_SETTING_ROW_VALUES`); a row with more than 8 lists them on a long value page. A page of `CORE.ASPECT` can have fewer rows than its values: the rows are the values from 0, and a later value has no row. `LABEL_RATIO` names the label of a later capture area, such as 3:4, through the core (`LABEL_RATIO_AREA`). The labels keep their numbers. GRKU has these in its ABI 2.7. The installer of an earlier core rejects an ABI 2.9 module.
+
+ABI 2.8 adds Spanish, the sixth menu language (`GRKU_LANGUAGES` 6), and appends `languages` to `GrkuModule`, increasing its descriptor to 48 bytes: the number of languages of each text list of the module. The build writes `GRKU_LANGUAGES`. A descriptor of an earlier ABI has 5 languages, and the core shows the English text of such a module on a camera set to Spanish, also in its UI boxes. The installer rejects another number than 5 to `GRKU_LANGUAGES`.
 
 **File format.** A module file is GRM version 1 (`grku_core::grm`): a header, the code, the data, the relocations, the imports, and the tiles. The build compiles each source as Thumb code for ARMv7-A with `-Os`. The installer only moves absolute 32-bit words and fills the imports by name hash. The build rejects other relocation types and each undefined symbol that is not a service or `grku_self`.
 
