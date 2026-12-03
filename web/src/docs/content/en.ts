@@ -163,6 +163,8 @@ export const en: DocsContent = {
         { kind: 'h2', id: 'menu', text: 'GRKU in MENU' },
         { kind: 'path', items: ['MENU', 'Customize (C)', 'GRKU'] },
         { kind: 'p', text: 'Every setting is also in the camera menu. Open {{MENU}}, go to the Customize tab (C), and scroll to the end: the GRKU section has these rows.' },
+        { kind: 'h2', id: 'language', text: 'Menu language' },
+        { kind: 'p', text: 'GRKU follows the language of the camera: Thai, English, Simplified and Traditional Chinese, Japanese, Korean, and Spanish. To read GRKU in Thai, set the camera to ไทย in its own menu (**Language/言語**). In other languages GRKU shows English.' },
         { kind: 'screen', screen: 'menu-grku', source: 'drawn', alt: 'The GRKU section of MENU, on page 4 of Customize: Enable GRKU On, GRKU Settings, Recipes, Film Look, Framing, Crop, and Guides.' },
         { kind: 'screen', screen: 'menu-grku-end', source: 'drawn', alt: 'The end of the GRKU section: Guides, Date Imprint, Glow, Light Leak, Diffusion, Grain, and About GRKU with the version.' },
         { kind: 'p', text: 'The rows from top to bottom, on a card with the usual modules. On a new card, every module row shows Off until you choose something.' },
@@ -591,6 +593,8 @@ export const en: DocsContent = {
       lead: 'Short answers to what people ask most.',
       keywords: 'faq question why first photos no look box recall format phone import gr world safe warranty',
       blocks: [
+        { kind: 'h2', id: 'thai-menu', text: 'Can GRKU show its menu in Thai?' },
+        { kind: 'p', text: 'Yes. Set the camera to Thai (ไทย) in its own language menu, and GRKU, its modules, and its settings show in Thai with the words of RICOH\'s Thai menu. See [Menu language](doc:controls#language).' },
         { kind: 'h2', id: 'first-photos', text: 'Why do my first photos have no film look?' },
         { kind: 'p', text: 'Until GRKU loads, about 8 to 10 seconds after power-on (up to about a minute the first time after an install), the camera uses its own settings. Wait until **GRKU** shows at the top of the screen.' },
         { kind: 'h2', id: 'dng', text: 'Why is my DNG 3:2, or without a film look?' },

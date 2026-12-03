@@ -584,6 +584,15 @@ export const ko: DocsContent = {
           "text": "모든 설정은 카메라 메뉴에도 있습니다. {{MENU}}를 열고 커스텀 탭(C)으로 이동해 끝까지 스크롤하면 GRKU 섹션에 이 행들이 있습니다."
         },
         {
+          "kind": "h2",
+          "id": "language",
+          "text": "메뉴 언어"
+        },
+        {
+          "kind": "p",
+          "text": "GRKU는 카메라의 언어 설정(태국어, 영어, 중국어 간체 및 번체, 일본어, 한국어, 스페인어)을 따릅니다. GRKU를 태국어로 보려면 카메라 자체 메뉴(**Language/言語**)에서 ไทย로 설정하십시오. 그 외 언어에서는 GRKU가 영어로 표시됩니다."
+        },
+        {
           "kind": "screen",
           "screen": "menu-grku",
           "source": "drawn",
@@ -2524,6 +2533,15 @@ export const ko: DocsContent = {
       "lead": "가장 많이 묻는 질문에 대한 짧은 답변입니다.",
       "keywords": "faq 질문 왜 첫 사진 필름 룩 없음 박스 리콜 포맷 휴대폰 가져오기 gr 월드 안전 보증 question why first photos no look box recall format phone import gr world safe warranty",
       "blocks": [
+        {
+          "kind": "h2",
+          "id": "thai-menu",
+          "text": "GRKU 메뉴를 태국어로 표시할 수 있습니까?"
+        },
+        {
+          "kind": "p",
+          "text": "예. 카메라 자체 언어 메뉴에서 태국어(ไทย)로 설정하면 GRKU와 모듈 및 설정이 RICOH 태국어 메뉴 표기에 맞춰 태국어로 표시됩니다. [메뉴 언어](doc:controls#language)를 참조하십시오."
+        },
         {
           "kind": "h2",
           "id": "first-photos",

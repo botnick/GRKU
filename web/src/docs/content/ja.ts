@@ -584,6 +584,15 @@ export const ja: DocsContent = {
           "text": "すべての設定はカメラのメニューからも行えます。{{MENU}} を開き、カスタムタブ（C）から一番下までスクロールすると、GRKU のセクションに次の行が表示されます。"
         },
         {
+          "kind": "h2",
+          "id": "language",
+          "text": "メニューの表示言語"
+        },
+        {
+          "kind": "p",
+          "text": "GRKUの表示言語は、カメラの言語設定に連動します。対応言語は、タイ語、英語、中国語（簡体字・繁体字）、日本語、韓国語、スペイン語です。GRKUをタイ語で表示するには、カメラの**Language/言語**で「ไทย」を選択します。対応言語以外に設定した場合は、英語で表示されます。"
+        },
+        {
           "kind": "screen",
           "screen": "menu-grku",
           "source": "drawn",
@@ -2524,6 +2533,15 @@ export const ja: DocsContent = {
       "lead": "よく寄せられる質問への短い回答です。",
       "keywords": "faq 質問 なぜ 最初の写真 フィルムルックなし ボックス 初期化 フォーマット スマホ 取り込み gr 世界 安全 保証 faq question why first photos no look box recall format phone import gr world safe warranty",
       "blocks": [
+        {
+          "kind": "h2",
+          "id": "thai-menu",
+          "text": "GRKUのメニューをタイ語で表示できますか？"
+        },
+        {
+          "kind": "p",
+          "text": "はい。カメラの言語設定でタイ語（ไทย）を選択すると、GRKUのメニューや各モジュール、設定項目が、RICOHのタイ語メニューに準じた用語で表示されます。[メニューの表示言語](doc:controls#language)をご覧ください。"
+        },
         {
           "kind": "h2",
           "id": "first-photos",

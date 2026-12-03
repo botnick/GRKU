@@ -584,6 +584,15 @@ export const zhHant: DocsContent = {
           "text": "每項設定也都在相機選單中。按下 {{MENU}}，前往自訂分頁 (C) 並捲動到最下方：GRKU 區段即包含這些項目。"
         },
         {
+          "kind": "h2",
+          "id": "language",
+          "text": "選單語言"
+        },
+        {
+          "kind": "p",
+          "text": "GRKU 會沿用相機的語言設定，支援泰文、英文、簡體中文、繁體中文、日文、韓文和西班牙文。若要以泰文顯示 GRKU，請在相機的 **Language/言語** 選單中選擇 ไทย。若相機設為其他未支援的語言，GRKU 會以英文顯示。"
+        },
+        {
           "kind": "screen",
           "screen": "menu-grku",
           "source": "drawn",
@@ -2524,6 +2533,15 @@ export const zhHant: DocsContent = {
       "lead": "解答最常被問到的問題。",
       "keywords": "常見問題 問題 為什麼 第一張 照片 沒有 底片 風格 盒子 召回 格式化 手機 匯入 gr 全球 安全 保固 faq question why first photos no look box recall format phone import gr world safe warranty",
       "blocks": [
+        {
+          "kind": "h2",
+          "id": "thai-menu",
+          "text": "GRKU 的選單可以顯示泰文嗎？"
+        },
+        {
+          "kind": "p",
+          "text": "可以。在相機的語言選單中選擇泰文（ไทย），GRKU、各模組及其設定就會以泰文顯示，並沿用 RICOH 泰文選單的用語。請參閱[選單語言](doc:controls#language)。"
+        },
         {
           "kind": "h2",
           "id": "first-photos",

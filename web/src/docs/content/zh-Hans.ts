@@ -584,6 +584,15 @@ export const zhHans: DocsContent = {
           "text": "每项设置也都位于相机菜单中。打开 {{MENU}}，前往自定义选项卡 (C)，滚动到最底部：GRKU 区域包含以下行。"
         },
         {
+          "kind": "h2",
+          "id": "language",
+          "text": "菜单语言"
+        },
+        {
+          "kind": "p",
+          "text": "GRKU 跟随相机的语言设置，支持泰语、英语、简体中文、繁体中文、日语、韩语和西班牙语。要以泰语显示 GRKU，请在相机的 **Language/言語** 菜单中选择 ไทย。如果相机设为其他语言，GRKU 将以英语显示。"
+        },
+        {
           "kind": "screen",
           "screen": "menu-grku",
           "source": "drawn",
@@ -2524,6 +2533,15 @@ export const zhHans: DocsContent = {
       "lead": "常见问题的简短解答。",
       "keywords": "faq 常见问题 问题 为什么 第一张 照片 没有 胶片 色彩 盒装 召回 格式化 手机 导入 gr 全球 安全 保修 why first photos no look box recall format phone import gr world safe warranty",
       "blocks": [
+        {
+          "kind": "h2",
+          "id": "thai-menu",
+          "text": "GRKU 的菜单可以用泰语显示吗？"
+        },
+        {
+          "kind": "p",
+          "text": "可以。在相机的语言菜单中选择泰语（ไทย），GRKU 及其模块和设置就会以泰语显示，并沿用理光相机泰语菜单的用语。请参阅[菜单语言](doc:controls#language)。"
+        },
         {
           "kind": "h2",
           "id": "first-photos",
