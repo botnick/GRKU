@@ -175,7 +175,9 @@ pub fn png_icon_pixels(png: &str) -> Result<Vec<u8>> {
     let (width, height, rgba) = crate::png::decode_rgba8(&bytes)?;
     ensure!(width == 40 && height == 40, "Expected a 40 x 40 icon png");
     ensure!(
-        rgba.chunks_exact(4)
+        rgba.as_chunks::<4>()
+            .0
+            .iter()
             .all(|pixel| pixel[3] == 0 || pixel[3] == 255),
         "Expected an icon png whose alpha is 0 or 255 at each pixel"
     );
@@ -191,7 +193,7 @@ fn base64_decode(text: &str) -> Result<Vec<u8>> {
         "Expected base64 in groups of four characters"
     );
     let mut out = Vec::with_capacity(text.len() / 4 * 3);
-    for group in text.chunks_exact(4) {
+    for group in text.as_chunks::<4>().0 {
         let mut value = 0u32;
         let mut padding = 0;
         for (i, &c) in group.iter().enumerate() {

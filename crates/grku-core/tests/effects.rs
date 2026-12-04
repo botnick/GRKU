@@ -594,9 +594,17 @@ fn own_image_icons_are_40_by_40_png_with_binary_alpha() {
     let png = definition["icon"]["png"].as_str().unwrap();
     let pixels = effects::icon_pixels(&definition["icon"]).unwrap();
     assert_eq!(pixels.len(), effects::ICON_SIZE);
-    assert!(pixels.chunks_exact(4).all(|p| p[3] == 0 || p[3] == 255));
+    assert!(pixels
+        .as_chunks::<4>()
+        .0
+        .iter()
+        .all(|p| p[3] == 0 || p[3] == 255));
     assert!(
-        pixels.chunks_exact(4).any(|p| p[0] != p[1] || p[1] != p[2]),
+        pixels
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .any(|p| p[0] != p[1] || p[1] != p[2]),
         "the icon has color"
     );
     let bytes = effects::compile_definition(&definition).unwrap();
