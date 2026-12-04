@@ -1,7 +1,7 @@
 MIT License
 
 Copyright (c) 2026 ahonn
-(The parts of GRKU that come from GRKit. The rest of GRKU is under the GRKU License in LICENSE.)
+(The parts of GRKU that come from GRKit 1.7.1 and earlier. GRKU as a whole is under the AGPL-3.0-only in LICENSE.)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

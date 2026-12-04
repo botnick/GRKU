@@ -6,7 +6,7 @@ GRKU 由泰国的 BOTNICK 制作，以下简称“我们”。如需联系我们
 
 ## 实验性软件
 
-GRKU 在 [GRKU 许可证](../LICENSE)下免费使用：您可以在自己的相机上安装和使用它，但不得复制、修改或再分发。源自 GRKit 的部分仍受 [MIT 许可证](../LICENSE-MIT)约束。特效文件有其独立的[许可证](../effects/NOTICE.md)。GRKU 属于实验性软件。理光未制造、支持或认可 GRKU。
+GRKU 是遵循 [GNU Affero General Public License v3.0](../LICENSE) (AGPL-3.0-only) 的自由软件：您可以在该许可证下使用、研读、修改和分发。来自 GRKit 1.7.1 及更早版本的部分亦遵循 [MIT License](../LICENSE-MIT)。各效果具有独立的[许可证说明](../effects/NOTICE.md)。GRKU 属于实验性项目。Ricoh 不制造、支持或认可 GRKU。
 
 GRKU 从存储卡运行。它对相机的改动只持续到相机关机，它不写入固件。安装会打开相机的 SD 脚本功能。这个功能会一直保持打开，直到你关闭它。GRKU 绝不提供也绝不需要修改版固件。
 
@@ -88,7 +88,7 @@ GRKU 和 grku.app 按“现状”提供，不提供任何形式的担保。我�
 
 ## 网站内容
 
-grku.app 上的文本、照片和插图版权归 BOTNICK 所有。GRKU 许可证涵盖 GRKU 软件。未经我们书面许可，请勿复制网站、其文本或图片；您可以引用简短片段并附上指向 https://grku.app 的链接。
+grku.app 的文本、照片和插图版权归 BOTNICK 所有（© BOTNICK）。AGPL-3.0 仅涵盖 GRKU 软件；GRKU 的名称与徽标不在许可范围内。未经书面许可，请勿复制本网站及其文本或图片；您可以引用简短内容，但须附带指向 https://grku.app 的链接。
 
 ## 商标与关联声明
 

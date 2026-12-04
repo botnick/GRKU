@@ -6,7 +6,7 @@ GRKU is made by BOTNICK, Thailand, referred to as "we" below. To contact us, use
 
 ## Experimental software
 
-GRKU is free to use under the [GRKU License](../LICENSE): you may install and use it on your own cameras, but you may not copy, change, or redistribute it. The parts that come from GRKit stay under the [MIT License](../LICENSE-MIT). The effects have their own [licenses](../effects/NOTICE.md). GRKU is experimental. Ricoh does not make, support, or endorse GRKU.
+GRKU is free software under the [GNU Affero General Public License v3.0](../LICENSE) (AGPL-3.0-only): you may use, study, change, and share it under that license. The parts from GRKit 1.7.1 and earlier are also under the [MIT License](../LICENSE-MIT). The effects have their own [licenses](../effects/NOTICE.md). GRKU is experimental. Ricoh does not make, support, or endorse GRKU.
 
 GRKU runs from the SD card. It changes the camera only until the camera turns off, and it does not write the firmware. The installation turns on the SD script setting of the camera. This setting stays on until you turn it off. GRKU never ships or asks for a modified firmware.
 
@@ -88,7 +88,7 @@ You use GRKU at your own risk. To the maximum extent that the applicable law per
 
 ## Content of the site
 
-The text, photos, and drawings of grku.app are © BOTNICK. The GRKU License covers the GRKU software. Do not copy the site, its text, or its pictures without our written permission; you may quote a short part with a link to https://grku.app.
+The text, photos, and drawings of grku.app are © BOTNICK. The AGPL-3.0 covers the GRKU software; the GRKU name and logo are not licensed. Do not copy the site, its text, or its pictures without our written permission; you may quote a short part with a link to https://grku.app.
 
 ## Trademarks and affiliation
 

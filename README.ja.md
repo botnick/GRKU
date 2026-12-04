@@ -5,7 +5,7 @@
 [ไทย](README.th.md) | [English](README.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | 日本語 | [한국어](README.ko.md)
 
 [![Tests](https://github.com/botnick/GRKU/actions/workflows/tests.yml/badge.svg)](https://github.com/botnick/GRKU/actions/workflows/tests.yml)
-[![License: GRKU](https://img.shields.io/badge/license-GRKU-red.svg)](LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-red.svg)](LICENSE)
 [![grku.app](https://img.shields.io/badge/site-grku.app-d94135)](https://grku.app)
 
 GRKUは[BOTNICK](https://github.com/botnick)が手がける独立プロジェクトです。まずタイのGRユーザー向けに作られ、その後ほかの地域のユーザーにも広げられました。152種類のフィルムルックと実物のフィルム箱アイコンを備えたライブラリ、レシピ、追加モジュール、ワンショット起動、カード書き込みと追加ルック販売を行うサイト、タイ語音声、独自のリリース基盤を備えています。ユーザーマニュアルは[grku.app/docs](https://grku.app/docs/)にあります。
@@ -103,7 +103,7 @@ grku verify dist/GRKU-gr4.zip
 
 ## ライセンス
 
-コードは [GRKU License](LICENSE) の下にあります。閲覧、およびご自身のカメラへの GRKU のインストールと使用は可能ですが、許可なく複製、変更、再配布することはできません。GRKU は ahonn 氏による [GRKit](https://github.com/ahonn/GRKit) から始まりました。GRKit に由来する部分は [MIT License](LICENSE-MIT) の下にあります。2026年11月29日より前にリリースされたバージョンは MIT License の下でした。各パッケージには、ファイルのライセンスを記載した `LICENSES.md` が含まれています。
+本コードは、GRKitと同様に[GNU Affero General Public License v3.0](LICENSE)（AGPL-3.0-only）のもとで提供されています。利用、学習、改変、共有が可能ですが、改変したバージョンを共有またはサービスとして運用する場合は、同一ライセンスのもとでソースコードを公開する必要があります。GRKUはahonn氏による[GRKit](https://github.com/ahonn/GRKit)から派生しました。GRKit 1.7.1以前に由来する部分は[MIT License](LICENSE-MIT)の対象でもあり、2026年11月29日より前にリリースされたGRKUのバージョンもMIT Licenseのもとで提供されていました。GRKUの名称およびロゴはライセンスの対象外です。各パッケージには、収録ファイルのライセンスを記載した`LICENSES.md`が含まれています。
 
 - エフェクトのライセンスは CC BY-SA 4.0、MIT、または Apache-2.0 です。[effects/NOTICE.md](effects/NOTICE.md) をご覧ください。
 - メニューとライブビューの文字には [Roboto Condensed](https://github.com/googlefonts/roboto-classic) を [SIL Open Font License 1.1](crates/grku-core/assets/RobotoCondensed-LICENSE.txt) のもとで使用しています。

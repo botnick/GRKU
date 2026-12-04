@@ -6,7 +6,7 @@ GRKU 由泰國的 BOTNICK 開發，以下簡稱「我們」。聯絡方式：請
 
 ## 實驗性軟體
 
-GRKU 依 [GRKU 授權條款](../LICENSE) 免費提供使用：您可於自有相機上安裝與使用，但不得複製、修改或再散布。源自 GRKit 的部分仍受 [MIT 授權條款](../LICENSE-MIT) 規範。各項效果另有其[授權條款](../effects/NOTICE.md)。GRKU 屬實驗性質軟體。Ricoh 並未製造、支援或背書 GRKU。
+GRKU 是以 [GNU Affero General Public License v3.0](../LICENSE) (AGPL-3.0-only) 授權的自由軟體：您可以在該授權條款下自由使用、研究、修改與分享。來自 GRKit 1.7.1 及更早版本的部分亦遵循 [MIT License](../LICENSE-MIT)。各效果擁有各自的[授權條款](../effects/NOTICE.md)。GRKU 屬於實驗性質。Ricoh 並未製造、支援或背書 GRKU。
 
 GRKU 從記憶卡執行。它對相機的變更只持續到相機關機，它不寫入韌體。安裝會開啟相機的 SD 腳本功能。這個功能會一直保持開啟，直到你關閉它。GRKU 絕不提供也不需要修改版韌體。
 
@@ -88,7 +88,7 @@ GRKU 和 grku.app 按「現狀」提供，不提供任何形式的擔保。我�
 
 ## 網站內容
 
-grku.app 網站之文字、照片與插圖著作權歸 BOTNICK 所有。GRKU 授權條款適用於 GRKU 軟體。未經我們書面許可，請勿複製本站內容、文字或圖片；引用短節時請附上連結至 https://grku.app。
+grku.app 的文字、相片與繪圖版權為 © BOTNICK 所有。AGPL-3.0 涵蓋 GRKU 軟體；GRKU 名稱與標誌未包含在授權範圍內。未經我們的書面許可，請勿複製本網站及其文字或圖片；您可以引用簡短內容並附上前往 https://grku.app 的連結。
 
 ## 商標與關聯
 

@@ -22,7 +22,7 @@ allow = [
 ]
 confidence-threshold = 0.93
 
-# The crates of this workspace are not published; they are under the GRKU License (LICENSE).
+# The crates of this workspace are not published; they are under the AGPL-3.0-only (LICENSE).
 [licenses.private]
 ignore = true
 

@@ -5,7 +5,7 @@
 ไทย | [English](README.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 [![Tests](https://github.com/botnick/GRKU/actions/workflows/tests.yml/badge.svg)](https://github.com/botnick/GRKU/actions/workflows/tests.yml)
-[![License: GRKU](https://img.shields.io/badge/license-GRKU-red.svg)](LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-red.svg)](LICENSE)
 [![grku.app](https://img.shields.io/badge/site-grku.app-d94135)](https://grku.app)
 
 GRKU เป็นโปรเจกต์แยกต่างหากที่สร้างโดย [BOTNICK](https://github.com/botnick) สำหรับคนใช้ GR ในไทยก่อน แล้วค่อยขยายไปที่อื่น มีคลังฟิล์ม 152 ลุคพร้อมไอคอนกล่องฟิล์มจริง สูตรสี โมดูลเพิ่มเติม เปิดใช้งานครั้งเดียว เว็บที่เขียนลงการ์ดและขายลุคเพิ่ม เสียงภาษาไทย และระบบออกเวอร์ชันของตัวเอง คู่มืออยู่ที่ [grku.app/docs](https://grku.app/docs/)
@@ -103,7 +103,7 @@ grku verify dist/GRKU-gr4.zip
 
 ## สัญญาอนุญาต
 
-โค้ดอยู่ภายใต้ [GRKU License](LICENSE): คุณสามารถอ่าน ติดตั้ง และใช้ GRKU กับกล้องของคุณเองได้ แต่ห้ามคัดลอก แก้ไข หรือแจกจ่ายต่อโดยไม่ได้รับอนุญาต GRKU เริ่มต้นจาก [GRKit](https://github.com/ahonn/GRKit) โดย ahonn ส่วนที่มาจาก GRKit ยังคงอยู่ภายใต้ [MIT License](LICENSE-MIT) เวอร์ชันที่ปล่อยก่อนวันที่ 29 พฤศจิกายน 2026 อยู่ภายใต้ MIT License แต่ละแพ็กเกจมีไฟล์ `LICENSES.md` ที่ระบุสัญญาอนุญาตของไฟล์ต่าง ๆ
+โค้ดนี้อยู่ภายใต้ [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only) เช่นเดียวกับ GRKit คุณสามารถนำไปใช้ ศึกษา แก้ไข และส่งต่อได้ โดยเวอร์ชันแก้ไขที่คุณนำไปแจกจ่ายหรือเปิดให้บริการ จะต้องเปิดเผยซอร์สโค้ดภายใต้สัญญาอนุญาตเดียวกัน GRKU พัฒนาต่อยอดมาจาก [GRKit](https://github.com/ahonn/GRKit) ของ ahonn โดยส่วนที่มาจาก GRKit 1.7.1 และเก่ากว่าจะอยู่ภายใต้ [MIT License](LICENSE-MIT) ด้วย และ GRKU เวอร์ชันที่ปล่อยก่อนวันที่ 29 พฤศจิกายน 2026 ก็อยู่ภายใต้ MIT License ส่วนชื่อและโลโก้ GRKU ไม่ได้อยู่ภายใต้สัญญาอนุญาตนี้ ในแต่ละแพ็กเกจจะมี `LICENSES.md` ระบุสัญญาอนุญาตของแต่ละไฟล์ไว้
 
 - เอฟเฟกต์ต่างๆ อยู่ภายใต้ CC BY-SA 4.0, MIT หรือ Apache-2.0 ดูรายละเอียดที่ [effects/NOTICE.md](effects/NOTICE.md)
 - ข้อความในเมนูและไลฟ์วิวใช้ฟอนต์ [Roboto Condensed](https://github.com/googlefonts/roboto-classic) ภายใต้ [SIL Open Font License 1.1](crates/grku-core/assets/RobotoCondensed-LICENSE.txt)

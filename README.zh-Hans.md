@@ -5,7 +5,7 @@
 [ไทย](README.th.md) | [English](README.md) | 简体中文 | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 [![Tests](https://github.com/botnick/GRKU/actions/workflows/tests.yml/badge.svg)](https://github.com/botnick/GRKU/actions/workflows/tests.yml)
-[![License: GRKU](https://img.shields.io/badge/license-GRKU-red.svg)](LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-red.svg)](LICENSE)
 [![grku.app](https://img.shields.io/badge/site-grku.app-d94135)](https://grku.app)
 
 GRKU 是由 [BOTNICK](https://github.com/botnick) 开发的独立项目，最初面向泰国 GR 用户，随后扩展至所有用户：包含 152 款胶片色彩预设及真实胶片盒图标、配方、更多功能模块、一键启动、支持写入存储卡及售卖额外预设的网站、泰语语音，以及独立的发布流程。用户手册位于 [grku.app/docs](https://grku.app/docs/)。
@@ -103,7 +103,7 @@ grku verify dist/GRKU-gr4.zip
 
 ## 许可
 
-代码遵循 [GRKU 许可证](LICENSE)：您可以阅读、安装并在自己的相机上使用 GRKU，但未经许可以复制、修改或再分发。GRKU 源自 ahonn 开发的 [GRKit](https://github.com/ahonn/GRKit)；源自 GRKit 的部分仍受 [MIT 许可证](LICENSE-MIT)约束。2026 年 11 月 29 日之前发布的版本均受 MIT 许可证约束。每个软件包均包含 `LICENSES.md`，列出了其文件的许可证信息。
+本代码与 GRKit 一样遵循 [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only)：您可以自由使用、研读、修改和分发本代码；若您分发修改后的版本或将其作为服务运行，必须在相同许可证下提供其源代码。GRKU 源自 ahonn 开发的 [GRKit](https://github.com/ahonn/GRKit)；来自 GRKit 1.7.1 及更早版本的部分亦遵循 [MIT License](LICENSE-MIT)，且在 2026 年 11 月 29 日之前发布的 GRKU 版本均遵循 MIT License。GRKU 的名称与徽标不在许可范围内。每个软件包均包含 `LICENSES.md` 说明其各文件的许可证。
 
 - 效果采用 CC BY-SA 4.0、MIT 或 Apache-2.0 许可。详见 [effects/NOTICE.md](effects/NOTICE.md)。
 - 菜单和取景画面的文字使用 [Roboto Condensed](https://github.com/googlefonts/roboto-classic) 字体，采用 [SIL Open Font License 1.1](crates/grku-core/assets/RobotoCondensed-LICENSE.txt)。

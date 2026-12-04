@@ -53,9 +53,9 @@ CineStill 800T, CineStill 400D, Phoenix 200, Purple 400, Turquoise 400, Metropol
 
 ## GRKU looks
 
-GR II Positive (GRKU), named GRII Pos. (GRKU) on the camera, is a look of this repository, in the spirit of the Positive Film image setting of the RICOH GR II: deep blacks, a hard curve, a warm cast that fades toward white, more saturation, blues toward teal, greens toward yellow-olive. `sources/make_positive_grii.py` writes its LUT (a HaldCLUT on the Standard JPEG) from parameters set by eye against GR II photographs, not from camera data; `grkit effects import --input standard` fits it. It is licensed under the GRKU License (LICENSE at the repository root). RICOH and GR are trademarks of RICOH IMAGING COMPANY, LTD.; the name says which camera setting the look follows.
+GR II Positive (GRKU), named GRII Pos. (GRKU) on the camera, is a look of this repository, in the spirit of the Positive Film image setting of the RICOH GR II: deep blacks, a hard curve, a warm cast that fades toward white, more saturation, blues toward teal, greens toward yellow-olive. `sources/make_positive_grii.py` writes its LUT (a HaldCLUT on the Standard JPEG) from parameters set by eye against GR II photographs, not from camera data; `grkit effects import --input standard` fits it. It is licensed under the AGPL-3.0-only (LICENSE at the repository root), as GRKU is. RICOH and GR are trademarks of RICOH IMAGING COMPANY, LTD.; the name says which camera setting the look follows.
 
-FinePix CCD and FinePix Bright are looks of this repository after the bright, airy daylight color that people call the FUJIFILM FinePix CCD look today: a high-key curve with deep blacks, a pale cyan sky, steel-blue water, warm skin and browns, cool clean whites, and quiet color; Bright lifts the mid-tones and highlights further. `sources/make_finepix_ccd.mjs` writes their LUTs (a .cube on the Standard JPEG) from parameters set by eye and by measurement against daylight reference photographs, and checked against JPEGs of the FinePix F10, F11, F30, F31fd, J10, and Z5fd; they are not camera data. `grku effects import --input standard` fits them. They are licensed under the GRKU License. FUJIFILM and FinePix are trademarks of FUJIFILM Corporation; the names say which cameras the looks recall, and GRKU is not affiliated with or endorsed by FUJIFILM Corporation.
+FinePix CCD and FinePix Bright are looks of this repository after the bright, airy daylight color that people call the FUJIFILM FinePix CCD look today: a high-key curve with deep blacks, a pale cyan sky, steel-blue water, warm skin and browns, cool clean whites, and quiet color; Bright lifts the mid-tones and highlights further. `sources/make_finepix_ccd.mjs` writes their LUTs (a .cube on the Standard JPEG) from parameters set by eye and by measurement against daylight reference photographs, and checked against JPEGs of the FinePix F10, F11, F30, F31fd, J10, and Z5fd; they are not camera data. `grku effects import --input standard` fits them. They are licensed under the AGPL-3.0-only, as GRKU is. FUJIFILM and FinePix are trademarks of FUJIFILM Corporation; the names say which cameras the looks recall, and GRKU is not affiliated with or endorsed by FUJIFILM Corporation.
 
 ## Imprint
 
@@ -81,7 +81,7 @@ at base-gamma index 7.8.
 Icon text uses the Inter typeface (SIL Open Font License 1.1, see
 `crates/grku-core/assets/Inter-LICENSE.txt`). Icons show manufacturer and film names as
 text in Inter or in a pixel font. They use no manufacturer logo.
-The project code is licensed under the GRKU License (`LICENSE` at the repository root); the parts that come from GRKit stay under the MIT License (`LICENSE-MIT`).
+The project code is licensed under the AGPL-3.0-only (`LICENSE` at the repository root); the parts from GRKit 1.7.1 and earlier are also under the MIT License (`LICENSE-MIT`).
 
 ## Packages
 
