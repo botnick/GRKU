@@ -1,3 +1,30 @@
+## 1.14.0 (2026-12-04)
+
+### Features
+
+- GRKU is free software under the GNU Affero General Public License v3.0 (AGPL-3.0-only), as GRKit is. The parts from GRKit 1.7.1 and earlier stay under the MIT License as well.
+- Follow Film, a new row of the Film Look page, sets the grain and halation of a film look's film when you choose the look.
+- Film-like grain has a Tone: Print, the grain of a negative printed on paper, or Slide, the grain of a slide film scanned directly. Halation has a Scarlet color, between Red and Orange. Follow Film on the Film Look page sets Grain and Halation for the film of a look.
+- Halation has a fifth color, Scarlet: the redder rim of a film with a weak anti-halation layer, between Red and Orange. Recipes hold it, and GRKU from before Scarlet applies Orange for such a recipe.
+- Three more film looks from spektrafilm: Portra 800 +1, Vision3 200T on 2393 print (V3 2393 200T), and Verita 200D on 2383 print.
+- The GRKU menu and the modules show in Spanish when the camera is set to Español, and the installation guide comes in Spanish too.
+- The GRKU menu, every module, and GRKU Settings show in Thai when the camera is set to ไทย, with the words of RICOH's own Thai menu.
+
+### Fixes
+
+- The digits of Battery Percentage are larger and keep a ring in the color of the charge, so the edge of the charge no longer cuts through them.
+- The Battery Percentage icon fills by the charge, with black digits.
+- Crop has a Crop + Frame mode, which crops the photo and shows the frame of the crop in the uncropped live view.
+- Color negative Film Looks keep highlight detail up to the camera's white without changing their colors at normal exposure.
+- Fn Highlight below 0 now keeps more highlight detail in Film Looks, as it does in Standard, and keeps the color of each look.
+- Bloom and Halation have an Extra Weak level.
+- Black-and-white film looks can keep one color, red to purple, in Standard, Vivid, or Positive Film colors, on the Fn page and in RAW development.
+- Mode Dial lists Save Current Settings after On and Off.
+- After an update over Wi-Fi, the official Film Looks of an earlier GRKU become the ones of the new version at the next start, with their names and covers, and no longer show an unknown source.
+- The Recipes lists in ADJ and MENU start with Off, which turns off Film Look, Grain, Glow, and the border and sets Standard with Auto white balance.
+- The Fn page of the Solarized looks shows only High/Low Key, Sharpness, Partial Color, and Clarity, as on GR IV Monochrome.
+- GRKU on the camera keeps answering the app while the card answers slowly, and two folder listings at the same time no longer mix their files.
+
 ## 1.13.0 (2026-11-29)
 
 ### Features
