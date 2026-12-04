@@ -102,7 +102,7 @@ __attribute__((export_name("dev_grain"))) void dev_grain(u32 level, u32 size, u3
     }
 }
 /* The grain size of Auto (CORE.GRAIN_SIZE 0) for the shot of dev_shot. */
-__attribute__((export_name("dev_grain_auto"))) u32 dev_grain_auto(void) { return size_of_iso(&develop_set); }
+__attribute__((export_name("dev_grain_auto"))) u32 dev_grain_auto(void) { return grain_auto_size(&develop_set); }
 #else
 #error "Define the module of the build"
 #endif

@@ -66,6 +66,13 @@ void picture_white(const PictureSet *set, u8 out[3])
     out[1] = white[1];
     out[2] = white[2];
 }
+/* The film of the look of the picture (runtime/sdk/grku.h, Follow Film): the
+   Develop page has no Follow Film, so 0, and Auto grain follows the ISO. */
+u32 picture_film(const PictureSet *set)
+{
+    (void)set;
+    return 0;
+}
 void picture_shot(const PictureSet *set, GrkuShot *out)
 {
     u32 size = out->size < sizeof(GrkuShot) ? out->size : sizeof(GrkuShot);

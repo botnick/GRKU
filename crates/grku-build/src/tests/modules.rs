@@ -761,6 +761,7 @@ fn synthetic_grain_film_neon_parity() -> Result<()> {
                 "grain_tone_of",
                 "grain_tone_table",
                 "grain_slide_table",
+                "grain_auto_size",
                 "grain_kernel_table",
                 "grain_seam_luma",
                 "grain_seam_chroma",
