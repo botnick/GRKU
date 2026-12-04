@@ -789,11 +789,7 @@ const THAI: Words = Words {
     recipe_actions: ["เปลี่ยนชื่อ", "ลบ"],
     recipe_apply: "ใช้สูตร",
     recipe_view: "ดู",
-    recipe_no_module: [
-        "ต้องใช้โมดูล Glow",
-        "ต้องใช้โมดูล Border",
-        "ต้องใช้โมดูล Grain",
-    ],
+    recipe_no_module: ["ต้องใช้โมดูล Glow", "ต้องใช้โมดูล Border", "ต้องใช้โมดูล Grain"],
     recipe_missing_mark: "ไม่มีเอฟเฟกต์",
     native_types: [
         "มาตรฐาน",

@@ -311,10 +311,7 @@ impl Service {
                 .as_ref()
                 .and_then(|c| c.serial_number.as_ref())
                 .map(|serial| {
-                    format!(
-                        "camera-{}",
-                        grku_core::packaging::sha256(serial.as_bytes())
-                    )
+                    format!("camera-{}", grku_core::packaging::sha256(serial.as_bytes()))
                 }),
             boot_id: self.boot_id.clone(),
             card_id,

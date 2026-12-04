@@ -1934,11 +1934,7 @@ pub fn header() -> String {
         "RECORD_CURVES",
         format!("{RECORD_CURVES:#x}"),
     );
-    writeln!(
-        out,
-        "#define GRKU_RECORD_CURVE_SIZE {RECORD_CURVE_SIZE:#x}"
-    )
-    .unwrap();
+    writeln!(out, "#define GRKU_RECORD_CURVE_SIZE {RECORD_CURVE_SIZE:#x}").unwrap();
     comment(
         &mut out,
         "The Solarized looks of GR IV Monochrome (grku_core::gr4_looks): the \
@@ -2227,12 +2223,6 @@ pub fn header() -> String {
     writeln!(out, "#define GRKU_SOFT_TAG {SOFT_TAG}").unwrap();
     writeln!(out, "#define GRKU_SOFT_ENTRY_SIZE {SOFT_ENTRY_SIZE}").unwrap();
     writeln!(out, "#define GRKU_SOFT_ENTRIES {SOFT_ENTRIES}").unwrap();
-    writeln!(
-        out,
-        "#define GRKU_TEXT_SUMMARY {}",
-        menu_text::TEXT_SUMMARY
-    )
-    .unwrap();
     writeln!(out, "#define GRKU_TEXT_SUMMARY {}", menu_text::TEXT_SUMMARY).unwrap();
     define(
         &mut out,

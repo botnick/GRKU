@@ -1304,7 +1304,6 @@
 #define GRKU_SOFT_ENTRY_SIZE 1552
 #define GRKU_SOFT_ENTRIES 2
 #define GRKU_TEXT_SUMMARY 14336
-#define GRKU_TEXT_SUMMARY 14336
 /* The parameter page title of a GRKU session, after the summaries: the page,
    its vtable, the descriptor of the effect name, and the descriptor of the
    Partial Color row of a monochrome effect. */
