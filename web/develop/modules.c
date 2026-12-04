@@ -78,10 +78,12 @@ __attribute__((export_name("dev_softness"))) void dev_softness(u32 level)
    with the strength of each plane scaled to `full`, the width of the full
    picture: a preview of a smaller size then shows the grain as the camera
    shows it on its screennail. `full` 0 is the width of the main plane. */
-__attribute__((export_name("dev_grain"))) void dev_grain(u32 level, u32 size, u32 full)
+__attribute__((export_name("dev_grain"))) void dev_grain(u32 level, u32 size, u32 full, u32 tone)
 {
     PictureSet *set = &develop_set;
     setting_set(SETTING_STYLE, 1);
+    setting_set(SETTING_TONE, tone ? 1U : 0U);
+    tone_table = tone ? grain_slide_table : grain_tone_table;
     if (!level || level > 4U || !size || size > 3U || !set->count) return;
     const Plane *main = &set->planes[0];
     for (u32 i = 1; i < set->count; ++i)

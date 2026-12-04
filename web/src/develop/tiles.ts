@@ -18,6 +18,8 @@ import halationOff from '../../../modules/glow/tiles/off-halation.png';
 import halationWeak from '../../../modules/glow/tiles/4-halation-weak.png';
 import halationMedium from '../../../modules/glow/tiles/2-halation.png';
 import halationStrong from '../../../modules/glow/tiles/6-halation-strong.png';
+import bloomExtraWeak from '../../../modules/glow/tiles/bloom-extra-weak.png';
+import halationExtraWeak from '../../../modules/glow/tiles/halation-extra-weak.png';
 import diffusionModule from '../../../modules/diffusion/tiles/0-module.png';
 import filterOff from '../../../modules/diffusion/tiles/off-filter.png';
 import filterEighth from '../../../modules/diffusion/tiles/1-eighth.png';
@@ -60,8 +62,8 @@ const OFF = grainOff;
 /** The tile of each value of the settings that ADJ shows with tiles, value 0 first. */
 export const VALUE_TILES = {
   grainLevel: [grainOff, grain1, grain2, grain3, grain4],
-  bloom: [bloomOff, bloomWeak, bloomMedium, bloomStrong],
-  halation: [halationOff, halationWeak, halationMedium, halationStrong],
+  bloom: [bloomOff, bloomWeak, bloomMedium, bloomStrong, bloomExtraWeak],
+  halation: [halationOff, halationWeak, halationMedium, halationStrong, halationExtraWeak],
   leakLook: [OFF, leak1, leak2, leak3, leak4, leak5],
   diffusionStrength: [filterOff, filterEighth, filterQuarter, filterHalf],
   softness: [softOff, softLow, softMedium, softHigh],

@@ -101,11 +101,20 @@ export const recipeText = (lines: readonly RecipeLine[]) => lines.map((line) => 
 // ---- Addresses ---------------------------------------------------------------------------------------
 
 /** The order of the values in the `m` parameter: each module, each setting, one digit each. */
-const ORDER = MODULE_NAMES.flatMap((module) => Object.keys(VALUES[module]).map((key) => [module, key] as const));
+/** Grain Tone came after the first addresses, so it is the last digit: an address of one digit
+ * less is one from before, with the Print tone. */
+const ORDER = [
+  ...MODULE_NAMES.flatMap((module) =>
+    Object.keys(VALUES[module])
+      .filter((key) => !(module === 'grain' && key === 'tone'))
+      .map((key) => [module, key] as const),
+  ),
+  ['grain', 'tone'] as const,
+];
 
 /** The module settings as a string of digits, for the address of the page. */
 export function settingsParam(settings: DevelopSettings): string {
-  return ORDER.map(([module, key]) => (settings[module] as unknown as Record<string, number>)[key]).join('');
+  return ORDER.map(([module, key]) => (settings[module] as unknown as Record<string, number>)[key] ?? 0).join('');
 }
 
 /** Settings from the `look` and `m` parameters of an address, or null without them. */
@@ -114,8 +123,8 @@ export function settingsFromParams(params: URLSearchParams, fallback: DevelopSet
   const look = params.get('look');
   if (!digits && !look) return null;
   const input: Record<string, Record<string, number>> = {};
-  if (digits && /^\d+$/.test(digits) && digits.length === ORDER.length) {
-    ORDER.forEach(([module, key], i) => ((input[module] ??= {})[key] = Number(digits[i])));
+  if (digits && /^\d+$/.test(digits) && (digits.length === ORDER.length || digits.length === ORDER.length - 1)) {
+    ORDER.forEach(([module, key], i) => ((input[module] ??= {})[key] = i < digits.length ? Number(digits[i]) : 0));
   }
   return readSettings({ ...(digits ? input : fallback), look: look ?? fallback.look }, digits ? OFF : fallback);
 }

@@ -9,13 +9,15 @@ export interface GrainSettings {
   level: number;
   /** CORE.GRAIN_SIZE: 0 Auto (by ISO), 1 Small, 2 Medium, 3 Large. */
   size: number;
+  /** GRAIN.TONE of the Film-like grain: 0 Print, 1 Slide. */
+  tone?: number;
 }
 
 export interface GlowSettings {
-  /** 0 Off, 1 Weak, 2 Medium, 3 Strong. */
+  /** 0 Off, 1 Weak, 2 Medium, 3 Strong, 4 Extra Weak. */
   bloom: number;
   halation: number;
-  /** 0 Red, 1 Orange, 2 Gold, 3 White. */
+  /** 0 Red, 1 Orange, 2 Gold, 3 White, 4 Scarlet. */
   color: number;
 }
 
@@ -79,8 +81,8 @@ export interface DevelopSettings {
 
 /** The number of values of each setting, as module.toml gives them. */
 export const VALUES = {
-  grain: { level: 5, size: 4 },
-  glow: { bloom: 4, halation: 4, color: 4 },
+  grain: { level: 5, size: 4, tone: 2 },
+  glow: { bloom: 5, halation: 5, color: 5 },
   leak: { look: 6, vignette: 4, dust: 4, leak: 4, scratches: 4 },
   diffusion: { strength: 4, mist: 3, streak: 3, softness: 4 },
   date: { style: 6, look: 3, position: 2, color: 5, size: 4, corner: 4, glow: 2, caption: 9 },
@@ -200,7 +202,7 @@ export type Step =
   | { module: 'leak'; look: number; vignette: number; dust: number; leak: number; scratches: number }
   | { module: 'diffusion'; strength: number; mist: number; streak: number }
   | { module: 'softness'; level: number }
-  | { module: 'grain'; level: number; size: number }
+  | { module: 'grain'; level: number; size: number; tone: number }
   | { module: 'date'; style: number; look: number; position: number; color: number; size: number; corner: number; glow: number; caption: number };
 
 /** The grain size of Auto for an ISO, as grain.c: Small to ISO 400, Medium to 800, Large above. */
@@ -217,7 +219,7 @@ export function steps(settings: DevelopSettings, iso: number | null): Step[] {
   if (leak.look) out.push({ module: 'leak', ...leak });
   if (diffusion.strength) out.push({ module: 'diffusion', strength: diffusion.strength, mist: diffusion.mist, streak: diffusion.streak });
   if (diffusion.softness) out.push({ module: 'softness', level: diffusion.softness });
-  if (grain.level) out.push({ module: 'grain', level: grain.level, size: grain.size || autoGrainSize(iso) });
+  if (grain.level) out.push({ module: 'grain', level: grain.level, size: grain.size || autoGrainSize(iso), tone: grain.tone ?? 0 });
   if (date.style) out.push({ module: 'date', ...date });
   return out;
 }

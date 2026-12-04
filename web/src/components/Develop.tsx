@@ -947,6 +947,9 @@ export function Develop({ strings: t, language, owned, onPlus }: { strings: Stri
                           note={settings.grain.size === 0 ? format(d.autoSize, { size: values('CORE.GRAIN_SIZE')[autoGrainSize(opened?.iso ?? null)] ?? '' }) : `${labelOf(language, 'grain', 'STYLE')}: ${values('STYLE')[1]}`}
                         />
                       )}
+                      {on && (
+                        <Field label={labelOf(language, 'grain', 'TONE')} value={settings.grain.tone ?? 0} options={values('TONE')} onChange={(tone) => update('grain', { tone })} />
+                      )}
                     </>
                   )}
                   {module === 'glow' && (

@@ -36,8 +36,8 @@ describe('settings and the module calls', () => {
   it('gives Grain Auto the size of the ISO, as grain.c', () => {
     expect([null, 100, 400, 401, 800, 801, 6400].map(autoGrainSize)).toEqual([1, 1, 1, 2, 2, 3, 3]);
     const grain = (iso: number | null) => steps(settings({ grain: { level: 1, size: 0 } }), iso)[0];
-    expect(grain(3200)).toEqual({ module: 'grain', level: 1, size: 3 });
-    expect(steps(settings({ grain: { level: 1, size: 2 } }), 3200)[0]).toEqual({ module: 'grain', level: 1, size: 2 });
+    expect(grain(3200)).toEqual({ module: 'grain', level: 1, size: 3, tone: 0 });
+    expect(steps(settings({ grain: { level: 1, size: 2 } }), 3200)[0]).toEqual({ module: 'grain', level: 1, size: 2, tone: 0 });
   });
 
   it('runs Film Softness without a Diffusion filter, and nothing that is off', () => {
@@ -72,7 +72,7 @@ describe('settings and the module calls', () => {
   it('reads settings from untrusted input with values in range', () => {
     const s = readSettings({ look: 'kodachrome-64-v1', grain: { level: 9, size: 2 }, date: { style: 3, caption: 'x' }, border: null }, settings());
     expect(s.look).toBe('kodachrome-64-v1');
-    expect(s.grain).toEqual({ level: 0, size: 2 });
+    expect(s.grain).toEqual({ level: 0, size: 2, tone: 0 });
     expect(s.date.style).toBe(3);
     expect(s.date.caption).toBe(0);
     expect(readSettings({ look: '../../etc' }, settings()).look).toBe('portra-400-endura-v1');
@@ -111,12 +111,14 @@ describe('the recipe', () => {
 
   it('keeps the settings in the address', () => {
     const param = settingsParam(s);
-    expect(param).toMatch(/^\d{24}$/);
+    expect(param).toMatch(/^\d{25}$/);
+    // An address of before Grain Tone still reads, with Print.
+    expect(settingsFromParams(new URLSearchParams(`m=${param.slice(0, 24)}`), settings())!.grain.tone).toBe(0);
     const back = settingsFromParams(new URLSearchParams(`look=portra-400-endura-v1&m=${param}`), settings());
-    expect(back).toEqual(s);
+    expect(back).toEqual({ ...s, grain: { ...s.grain, tone: s.grain.tone ?? 0 } });
     expect(settingsFromParams(new URLSearchParams(''), s)).toBeNull();
     // A look alone keeps the other settings.
-    expect(settingsFromParams(new URLSearchParams('look=trix-400-mono-v1'), s)).toEqual({ ...s, look: 'trix-400-mono-v1' });
+    expect(settingsFromParams(new URLSearchParams('look=trix-400-mono-v1'), s)).toEqual({ ...s, grain: { ...s.grain, tone: s.grain.tone ?? 0 }, look: 'trix-400-mono-v1' });
   });
 
   it('links to the install page with the look and the modules', () => {

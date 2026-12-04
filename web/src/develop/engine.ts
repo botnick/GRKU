@@ -24,7 +24,7 @@ interface Exports {
   dev_leak(look: number, vignette: number, dust: number, leak: number, scratches: number, seed: number): void;
   dev_diffusion(strength: number, mist: number, streak: number): void;
   dev_softness(level: number): void;
-  dev_grain(level: number, size: number, full: number): void;
+  dev_grain(level: number, size: number, full: number, tone: number): void;
   dev_date(style: number, look: number, position: number, color: number, size: number, corner: number, glow: number, caption: number): void;
 }
 
@@ -215,7 +215,7 @@ export function runModules(engine: Engine, picture: Picture, settings: DevelopSe
         x.dev_softness(step.level);
         break;
       case 'grain':
-        x.dev_grain(step.level, step.size, options.fullWidth ?? 0);
+        x.dev_grain(step.level, step.size, options.fullWidth ?? 0, step.tone);
         break;
       case 'date':
         x.dev_date(step.style, step.look, step.position, step.color, step.size, step.corner, step.glow, step.caption);
