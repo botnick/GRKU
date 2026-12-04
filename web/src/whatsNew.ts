@@ -22,6 +22,32 @@ export const RELEASES: Release[] = [
     ]
   },
   {
+    "version": "1.13.0",
+    "date": "2026-11-29",
+    "items": [
+      "1130.1",
+      "1130.2",
+      "1130.3"
+    ]
+  },
+  {
+    "version": "1.12.0",
+    "date": "2026-11-28",
+    "items": [
+      "1120.1",
+      "1120.2",
+      "1120.3"
+    ]
+  },
+  {
+    "version": "1.11.1",
+    "date": "2026-11-27",
+    "items": [
+      "1111.1",
+      "1111.2"
+    ]
+  },
+  {
     "version": "1.11.0",
     "date": "2026-11-27",
     "items": [
@@ -149,6 +175,14 @@ export const RELEASES: Release[] = [
 
 const STRINGS: Record<Language, Record<string, string>> = {
   "en": {
+    "1130.1": "GRKU Plus Everything now puts up to 50 film looks on a card, up from 40.",
+    "1130.2": "The install page and Develop show the looks of your card first, with a Chosen filter and their count.",
+    "1130.3": "On GR IV, a photo taken right before a crop change keeps the crop it was taken with.",
+    "1120.1": "Battery Percentage in Display Settings shows the charge as a number.",
+    "1120.2": "Get the GR IV Monochrome looks, Solarized included, and GR II Positive from your own RICOH firmware file, for GR III, GR IIIx, and GR IV.",
+    "1120.3": "Cinema Yellow and Cinema Green have Toning on GR III and GR IIIx too, and photos with Framing or Crop go to GR WORLD as smaller copies.",
+    "1111.1": "GRKU Studio has eight Christmas and New Year shutdown pictures with GRKU Plus.",
+    "1111.2": "The assistant answers card troubles more clearly and faster, and Thai pages load faster.",
     "1140.1": "GRKU speaks Thai on the camera: set your GR to ไทย and the GRKU menu, every module, and GRKU Settings show in Thai, with the words of RICOH's own Thai menu. Spanish is there too.",
     "1140.2": "Partial Color: a black-and-white look such as Tri-X 400 can keep one color, from red to purple. Set it on the Fn page of the look.",
     "1140.3": "Follow Film: choose a look that comes from a film, and Grain and Halation follow that film. Film-like grain has a Print or Slide tone, and Halation a new Scarlet color.",
@@ -208,6 +242,14 @@ const STRINGS: Record<Language, Record<string, string>> = {
     "1101.3": "The film kinds on the install page wrap onto more lines, so they are easier to choose."
   },
   "zh-Hans": {
+    "1130.1": "GRKU Plus Everything 现支持在存储卡中写入最多 50 种胶片色彩（原为 40 种）。",
+    "1130.2": "安装页面与 Develop 现优先显示卡内色彩，并提供 Chosen 筛选及数量显示。",
+    "1130.3": "在 GR IV 上，更改 Crop 前拍摄的照片将保留拍摄时的 Crop 状态。",
+    "1120.1": "Display Settings 中的 Battery Percentage 可将电量显示为具体数字。",
+    "1120.2": "适用于 GR III、GR IIIx 和 GR IV：可直接从您自有的 RICOH 固件文件中获取 GR IV Monochrome（含 Solarized）及 GR II Positive 色彩。",
+    "1120.3": "Cinema Yellow 和 Cinema Green 在 GR III 及 GR IIIx 上同样支持 Toning；带有 Framing 或 Crop 的照片将以较小副本上传至 GR WORLD。",
+    "1111.1": "GRKU Studio 现为 GRKU Plus 提供 8 款圣诞及新年关机画面。",
+    "1111.2": "助手解答存储卡故障更加清晰快速，泰语页面加载速度亦得到提升。",
     "1140.1": "GRKU 支持机内泰语显示：将 GR 设为 ไทย，GRKU 菜单、各模块及 GRKU Settings 即可显示为泰语，用词贴合 RICOH 官方泰语菜单。西班牙语也已上线。",
     "1140.2": "Partial Color：在 Tri-X 400 等黑白外观中保留红至紫的单一颜色。可在该外观的 Fn 页面中设定。",
     "1140.3": "Follow Film：选择胶片衍生外观时，Grain 和 Halation 将自动匹配对应胶片特性。胶片颗粒新增 Print 和 Slide 色调，Halation 新增 Scarlet 颜色。",
@@ -267,6 +309,14 @@ const STRINGS: Record<Language, Record<string, string>> = {
     "1101.3": "安装页面上的胶片类型现在会自动换行显示，方便选择。"
   },
   "zh-Hant": {
+    "1130.1": "GRKU Plus Everything 現可將多達 50 種底片風格存入記憶卡（原為 40 種）。",
+    "1130.2": "安裝頁面與 Develop 會優先顯示記憶卡中的風格，並提供 Chosen 篩選器與數量顯示。",
+    "1130.3": "在 GR IV 上，切換 Crop 前拍攝的照片會保留拍攝當下的 Crop 設定。",
+    "1120.1": "Display Settings 中的 Battery Percentage 能以數字顯示剩餘電量。",
+    "1120.2": "可從您自備的 RICOH 韌體檔案中，為 GR III、GR IIIx 及 GR IV 取得包含 Solarized 在內的 GR IV Monochrome 風格與 GR II Positive。",
+    "1120.3": "Cinema Yellow 與 Cinema Green 在 GR III 及 GR IIIx 上亦支援 Toning；套用 Framing 或 Crop 的相片會以較小副本傳送至 GR WORLD。",
+    "1111.1": "GRKU Plus 於 GRKU Studio 新增八款聖誕與新年關機畫面。",
+    "1111.2": "小幫手能更清楚快速地解答記憶卡問題，泰文頁面的載入速度亦有所提升。",
     "1140.1": "GRKU 現已支援機上泰文顯示：將 GR 設定為 ไทย，GRKU 選單、各模組與 GRKU Settings 即會以泰文顯示，用詞比照 RICOH 原廠泰文選單。同時亦支援西班牙文。",
     "1140.2": "Partial Color：黑白外觀（如 Tri-X 400）可保留一種單色（紅至紫色）。可在該外觀的 Fn 頁面中設定。",
     "1140.3": "Follow Film：選擇源自底片的外觀，Grain 與 Halation 即會依該底片自動搭配。底片顆粒提供 Print 或 Slide 色調，Halation 則新增 Scarlet 色彩。",
@@ -326,6 +376,14 @@ const STRINGS: Record<Language, Record<string, string>> = {
     "1101.3": "安裝頁面的底片種類會分成更多行顯示，選擇時更加方便。"
   },
   "ja": {
+    "1130.1": "GRKU Plus Everythingでカードに保存できるフィルムルックが、40種類から最大50種類に増えました。",
+    "1130.2": "インストールページとDevelopでカード内のルックが優先表示され、Chosenフィルターと登録数の確認に対応しました。",
+    "1130.3": "GR IVで、Crop切り替え直前に撮影された写真も撮影時のクロップ設定が保持されるようになりました。",
+    "1120.1": "Display SettingsのBattery Percentageで、バッテリー残量を数値で表示できるようになりました。",
+    "1120.2": "お手元のRICOHファームウェアファイルから、Solarizedを含むGR IV MonochromeルックやGR II PositiveをGR III、GR IIIx、GR IV向けに抽出・適用できるようになりました。",
+    "1120.3": "GR IIIおよびGR IIIxでもCinema YellowとCinema GreenでToningが利用可能になり、FramingやCropを適用した写真は縮小コピーとしてGR WORLDに送信されます。",
+    "1111.1": "GRKU Plus向けに、GRKU Studioにクリスマスおよび新年の終了画面画像が8点追加されました。",
+    "1111.2": "アシスタントによるカードトラブルへの案内がより迅速かつ的確になり、タイ語ページの読み込み速度が向上しました。",
     "1140.1": "GRKUがカメラ上でのタイ語表示に対応：GRを「ไทย」に設定すると、GRKUメニュー、各モジュール、GRKU SettingsがRICOH公式メニューに準拠したタイ語で表示されます。スペイン語にも対応しました。",
     "1140.2": "Partial Color：Tri-X 400などのモノクロルックで、赤から紫までの1色を残すことができます。各ルックのFnページで設定します。",
     "1140.3": "Follow Film：フィルム由来のルックを選択すると、GrainとHalationがそのフィルムに連動します。フィルム調の粒状感にはPrintまたはSlideのトーンが加わり、Halationには新色のScarletが追加されました。",
@@ -385,6 +443,14 @@ const STRINGS: Record<Language, Record<string, string>> = {
     "1101.3": "インストールページのフィルムの種類を複数行で表示するように変更し、選びやすくしました。"
   },
   "ko": {
+    "1130.1": "GRKU Plus Everything에서 카드에 저장할 수 있는 필름 룩이 기존 40개에서 최대 50개로 늘어났습니다.",
+    "1130.2": "설치 페이지와 Develop에서 카드의 룩을 먼저 표시하며, Chosen 필터 및 개수를 함께 확인할 수 있습니다.",
+    "1130.3": "GR IV에서 Crop 변경 직전에 촬영한 사진에 촬영 당시의 크롭 설정이 그대로 유지됩니다.",
+    "1120.1": "Display Settings의 Battery Percentage를 통해 배터리 잔량이 숫자로 표시됩니다.",
+    "1120.2": "보유한 RICOH 펌웨어 파일에서 Solarized를 포함한 GR IV Monochrome 룩과 GR II Positive를 GR III, GR IIIx, GR IV용으로 가져올 수 있습니다.",
+    "1120.3": "GR III 및 GR IIIx의 Cinema Yellow와 Cinema Green에서도 Toning을 지원하며, Framing 또는 Crop이 적용된 사진은 축소 복사본으로 GR WORLD에 전송됩니다.",
+    "1111.1": "GRKU Plus 사용 시 GRKU Studio에서 크리스마스 및 새해 종료 화면 이미지 8종을 이용할 수 있습니다.",
+    "1111.2": "어시스턴트의 카드 관련 문제 안내가 더 명확하고 빨라졌으며, 태국어 페이지의 로딩 속도가 개선되었습니다.",
     "1140.1": "GRKU에서 태국어를 지원합니다. GR 언어를 ไทย로 설정하면 GRKU 메뉴와 모든 모듈, GRKU Settings가 RICOH 정식 태국어 메뉴 용어로 표시됩니다. 스페인어도 지원됩니다.",
     "1140.2": "Partial Color: Tri-X 400과 같은 흑백 룩에서 빨간색부터 보라색까지 한 가지 색상만 남길 수 있습니다. 해당 룩의 Fn 페이지에서 설정할 수 있습니다.",
     "1140.3": "Follow Film: 필름 기반 룩을 선택하면 Grain과 Halation이 해당 필름에 맞게 적용됩니다. 필름 입자감에는 Print 또는 Slide 톤이 적용되며, Halation에는 새로운 Scarlet 색상이 추가되었습니다.",
@@ -444,6 +510,14 @@ const STRINGS: Record<Language, Record<string, string>> = {
     "1101.3": "설치 페이지의 필름 종류가 여러 줄로 표시되어 원하는 항목을 더 쉽게 선택할 수 있습니다."
   },
   "th": {
+    "1130.1": "GRKU Plus Everything ใส่ลุคลงการ์ดได้สูงสุด 50 ลุคแล้ว จากเดิม 40 ลุค",
+    "1130.2": "หน้าติดตั้งและ Develop จะแสดงลุคในการ์ดของคุณก่อน พร้อมฟิลเตอร์ Chosen และจำนวนลุค",
+    "1130.3": "บน GR IV รูปที่ถ่ายก่อนเปลี่ยน Crop จะยังคง Crop เดิมตอนที่ถ่ายไว้",
+    "1120.1": "Battery Percentage ใน Display Settings แสดงระดับแบตเตอรี่เป็นตัวเลข",
+    "1120.2": "ดึงลุค GR IV Monochrome รวมถึง Solarized และ GR II Positive จากไฟล์เฟิร์มแวร์ RICOH ของคุณเอง สำหรับ GR III, GR IIIx และ GR IV",
+    "1120.3": "Cinema Yellow และ Cinema Green มี Toning บน GR III และ GR IIIx ด้วย และรูปที่ใช้ Framing หรือ Crop จะส่งไปยัง GR WORLD เป็นไฟล์ย่อขนาด",
+    "1111.1": "GRKU Studio มีรูปปิดเครื่องธีมคริสต์มาสและปีใหม่ 8 รูปให้ใช้กับ GRKU Plus",
+    "1111.2": "ผู้ช่วยตอบปัญหาเรื่องการ์ดได้ชัดเจนและเร็วขึ้น และหน้าภาษาไทยโหลดเร็วขึ้น",
     "1140.1": "GRKU รองรับภาษาไทยบนตัวกล้องแล้ว: เมื่อตั้งค่า GR เป็น ไทย ทั้งเมนู GRKU, ทุกโมดูล และ GRKU Settings จะแสดงเป็นภาษาไทยตามเมนูของ RICOH รวมถึงมีภาษาสเปนให้ใช้งานด้วย",
     "1140.2": "Partial Color: ลุคขาวดำอย่าง Tri-X 400 สามารถคงไว้หนึ่งสีได้ตั้งแต่สีแดงไปจนถึงสีม่วง โดยตั้งค่าได้ที่หน้า Fn ของลุคนั้น",
     "1140.3": "Follow Film: เมื่อเลือกลุคที่มาจากฟิล์ม Grain และ Halation จะปรับตามฟิล์มนั้น โดย Grain สไตล์ฟิล์มจะมีโทน Print หรือ Slide และ Halation มีสี Scarlet ใหม่",
