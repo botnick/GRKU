@@ -21,7 +21,7 @@ typedef signed int s32;
    equals that of the core and whose minor version is not larger. A minor
    version adds functions, registration types, or trailing descriptor fields. */
 #define GRKU_ABI_MAJOR 2U
-#define GRKU_ABI_MINOR 11U
+#define GRKU_ABI_MINOR 12U
 #define GRKU_ABI (GRKU_ABI_MAJOR << 16 | GRKU_ABI_MINOR)
 
 /* ---- overlay.layer -------------------------------------------------------- */
@@ -448,6 +448,17 @@ typedef struct {
     GrkuDateTime taken; /* the capture time, as EXIF DateTimeOriginal */
 } GrkuShot;
 void picture_shot(const PictureSet *set, GrkuShot *shot);
+/* The film of the effect of a recorded picture, for a filter that draws what
+   the film would, such as grain: GRKU_FILM_KNOWN, the GRKU_FILM_* bits,
+   and the exposure index of the film (GRKU_FILM_ISO). It is 0 while Follow
+   Film is Off, without an effect, and for an effect without a film. Since
+   ABI 2.12 (GRKit 2.10). */
+#define GRKU_FILM_POSITIVE 1U          /* a slide film, scanned directly; else a negative printed on paper */
+#define GRKU_FILM_CINE 2U              /* a motion picture film; else a still film */
+#define GRKU_FILM_WEAK_ANTIHALATION 4U /* a weak anti-halation layer */
+#define GRKU_FILM_KNOWN 0x80U
+#define GRKU_FILM_ISO(film) ((film) >> 16)
+u32 picture_film(const PictureSet *set);
 
 /* ---- events --------------------------------------------------------------
 

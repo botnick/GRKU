@@ -41,21 +41,31 @@ static int valid_selective(const u8 *p)
     }
     return p[12]<p[13] && p[13]<=181;
 }
+/* The bounds of grku_core::film: known flags, a zero byte, and an exposure
+   index of 1 to GRKU_FILM_ISO_MAX. */
+static int valid_film(const u8 *p)
+{
+    u32 iso=grf_get16(p+2);
+    return !(p[0]&~(GRKU_FILM_POSITIVE|GRKU_FILM_CINE|GRKU_FILM_WEAK_ANTIHALATION)) && !p[1] &&
+        iso>=1 && iso<=GRKU_FILM_ISO_MAX;
+}
 /* Each feature bit owns its field, and an unused field stays zero. An effect
    without features has zeros in the whole extension. A monochrome effect has
    no features but its Fn defaults (feature 64). */
 static int valid_extension(const u8 *p)
 {
     u32 features=grf_get32(p+GRKU_GRF_FEATURES);
-    if ((features & ~(GRKU_FEATURE_POST|GRKU_FEATURE_SELECTIVE|GRKU_FEATURE_HUE|GRKU_FEATURE_HUE_LEVELS|GRKU_FEATURE_NATIVE_LOOK|GRKU_FEATURE_FN_DEFAULTS)) ||
+    if ((features & ~(GRKU_FEATURE_POST|GRKU_FEATURE_SELECTIVE|GRKU_FEATURE_HUE|GRKU_FEATURE_HUE_LEVELS|GRKU_FEATURE_NATIVE_LOOK|GRKU_FEATURE_FN_DEFAULTS|GRKU_FEATURE_FILM)) ||
         !zeros(p+GRKU_GRF_RESERVED,GRKU_GRF_RESERVED_SIZE)) return 0;
     if ((features&GRKU_FEATURE_HUE_LEVELS) && !(features&GRKU_FEATURE_HUE)) return 0;
     /* A native look excludes hue sectors. */
     if ((features&GRKU_FEATURE_NATIVE_LOOK) && (features&(GRKU_FEATURE_HUE|GRKU_FEATURE_HUE_LEVELS))) return 0;
     if (!(features&GRKU_FEATURE_POST) && !zeros(p+GRKU_GRF_POST,GRKU_GRF_POST_SIZE)) return 0;
     if (!(features&GRKU_FEATURE_SELECTIVE) && !zeros(p+GRKU_GRF_SELECTIVE,GRKU_GRF_SELECTIVE_SIZE)) return 0;
+    if (!(features&GRKU_FEATURE_FILM) && !zeros(p+GRKU_GRF_FILM,GRKU_GRF_FILM_SIZE)) return 0;
     if ((features&~GRKU_FEATURE_FN_DEFAULTS) && grf_get32(p+GRKU_GRF_FLAGS)==1) return 0;
     if ((features&GRKU_FEATURE_SELECTIVE) && !valid_selective(p+GRKU_GRF_SELECTIVE)) return 0;
+    if ((features&GRKU_FEATURE_FILM) && !valid_film(p+GRKU_GRF_FILM)) return 0;
     return 1;
 }
 /* Each row's diagonal, 128 minus its two coefficients, fits the 12-bit register

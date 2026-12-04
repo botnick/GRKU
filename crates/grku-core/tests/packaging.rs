@@ -1742,6 +1742,7 @@ fn a_package_holds_the_recipe_library_of_its_camera() {
         grain: None,
         glow: None,
         grain_style: None,
+        grain_tone: None,
         border: None,
         white_balance: None,
         corrections: [None; 4],
@@ -1750,6 +1751,7 @@ fn a_package_holds_the_recipe_library_of_its_camera() {
         hidden: false,
         number: 0,
         id: 0,
+        later_settings: None,
     };
     let library = encode(&[recipe(Family::Gr3), recipe(Family::Gr3)]).unwrap();
     let with_library = assemble_with(

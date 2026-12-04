@@ -54,6 +54,8 @@ The service sends each setting change through a mailbox in camera RAM ([`runtime
 
 `POST /recipes` adds a recipe. The body is `{"preset": <id>}`, a preset of the site, or `{"recipe": <recipe>}`, a whole recipe in the JSON of `grku_core::recipes::Recipe`, as one that another person shared. The service checks each value of a recipe against the tables of the camera line. A recipe of another camera line returns 409 `recipe_family`, and an invalid recipe 422 `invalid_recipe`. An added recipe is on and shows in ADJ.
 
+A Look file can carry the film of the Look (feature 128). `capabilities.filmLooks` in `GET /props` is true when the camera takes such a file. A GRKU from before it refuses the file, so the app sends it without the film (`grku_core::effects::without_film`).
+
 The camera reads its Look files only when it starts, so a new or changed Look file applies at the next start. After the service writes or removes the shutdown picture, the camera checks it at once, and the next power-off shows the change.
 
 A GRKU page keeps its rows while it shows, so the camera does not change a value under an open page ([`runtime/control.h`](../runtime/control.h)):
@@ -90,7 +92,9 @@ The app can cancel an update with `POST /update/cancel` until the person confirm
 
 The service sends a `software` event on `/v1/changes` only when a request of the app stages or cancels an update. A cancel of a request that is already cancelled also sends the event. It sends no event when the person confirms the update or when the camera installs it. The app reads `GET /update` to see the outcome. After the confirmation, `phase` is `awaitingRestart`. After the install, `status` is `succeeded`.
 
-An update carries no Looks. It does not change a Look file of the card. The service keeps a record of each request on the card. With it, the service reports the outcome after a restart or a power loss ([`crates/grku-serve/src/update/`](../crates/grku-serve/src/update/)).
+An update carries no Looks. It does not change a Look file of the card. After the install, the first read of the Looks gives each official Look of an earlier release the colors of the new release: the new service has the official files of its release, and `effects/history.json` lists the bodies of the earlier releases. The Look keeps its name and its cover, and the import library keeps its details. The change applies at the next start, so the Look shows `pending: update` until then. The service does not change a file whose body no release had, or any file while an update waits.
+
+The service keeps a record of each request on the card. With it, the service reports the outcome after a restart or a power loss ([`crates/grku-serve/src/update/`](../crates/grku-serve/src/update/)).
 
 The update folder is `SCRIPT/GRKUNEW`. The install moves each new file from it to its place, so the folder is empty after the install. Before it moves a new file, the install moves the file that it replaces to `SCRIPT/GRKUOLD`. A file that the new package does not have also goes there. A file in `SCRIPT/GRKUOLD` tells a stopped install that this step is done, so the install continues after a power loss. It is not a copy for a rollback.
 

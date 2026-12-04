@@ -87,7 +87,10 @@
 
    CORE.GRAIN gives the strength and calls the filter (module.toml), and
    CORE.GRAIN_SIZE the size; Auto follows the ISO as the native grain does:
-   small to ISO 400, medium to ISO 800, large above. */
+   small to ISO 400, medium to ISO 800, large above. While Follow Film gives
+   the film of the effect (picture_film), the ISO is its exposure index, else
+   that of the shot. GRAIN.TONE gives the
+   tone: 0 Print, a negative printed on paper, or 1 Slide. */
 #include "grku_module.h"
 
 typedef signed char s8;
@@ -141,8 +144,16 @@ static int sat8(int v) { return v < -128 ? -128 : v > 127 ? 127 : v; }
 const u8 grain_tone_table[TONES] = {0,   0,   0,   16,  50,  82,  113, 140, 165, 187, 206,
                                     221, 234, 243, 250, 254, 255, 253, 249, 242, 233, 221,
                                     207, 191, 173, 152, 130, 107, 81,  55,  28,  0};
+/* The visible grain of a slide film scanned directly (GRAIN.TONE 1, Slide),
+   from its model at 8 i + 3.5 (test.c checks it): a display gamma of 2.2 over
+   a film of density 3.5, with half of its particles developed at density
+   1.75. It is strongest in the light middle tones, stays in the shadows, and
+   falls off only toward the clear film at white (from GRKit e512e81e). */
+const u8 grain_slide_table[TONES] = {0,20,43,64,85,104,122,139,155,170,184,196,208,218,227,235,242,247,251,254,255,255,252,248,242,234,222,208,189,164,130,74};
+/* The tone table of the picture that grain_draw draws: Print or Slide. */
+static const u8 *tone_table = grain_tone_table;
 /* For test.c. */
-u32 grain_tone_of(u32 v) { return grain_tone_table[(v & 255U) >> 3]; }
+u32 grain_tone_of(u32 v, u32 kind) { return (kind ? grain_slide_table : grain_tone_table)[(v & 255U) >> 3]; }
 
 /* Gaussian kernels of radius 3 for sigma 0.40 to 1.30 pixels in steps of
    0.05, in 1/4096: the center, then each side. test.c checks them. */
@@ -456,7 +467,7 @@ static void grain_tiles(Scratch *s, u32 mono, u32 area, u32 size_blur, u32 state
 static void grain_lut(Scratch *s, u32 level, u32 width, u32 main)
 {
     u32 q = divide(divide(127U * strength[level - 1U] * 1024U, 255U * 288U) * width, main);
-    for (u32 i = 0; i < TONES; ++i) s->lut[i] = (u8)((grain_tone_table[i] * q + 512U) >> 10);
+    for (u32 i = 0; i < TONES; ++i) s->lut[i] = (u8)((tone_table[i] * q + 512U) >> 10);
     for (u32 i = 0; i < 16U; ++i) {
         for (u32 r = 0; r < FADE; ++r) {
             s->fade_rows[r][0][i] = grain_fade_weight[0][r];
@@ -1234,15 +1245,23 @@ static void grain_plane(const Plane *p, Scratch *s, u32 seed, u32 mono)
     }
 }
 
-/* The grain size of a shot for CORE.GRAIN_SIZE Auto: by its ISO. */
-static u32 size_of_iso(const PictureSet *set)
+/* The grain size of a shot for CORE.GRAIN_SIZE Auto: by the exposure index
+   of the film of the effect (picture_film), else by the ISO of the shot.
+   test.c calls it too. */
+u32 grain_auto_size(const PictureSet *set)
 {
     GrkuShot shot;
-    shot.size = sizeof(GrkuShot);
-    shot.known = 0;
-    picture_shot(set, &shot);
-    if (!(shot.known & GRKU_SHOT_EXPOSURE)) return 1;
-    return shot.iso <= 400U ? 1U : shot.iso <= 800U ? 2U : 3U;
+    u32 film = picture_film(set), iso;
+    if (film & GRKU_FILM_KNOWN) {
+        iso = GRKU_FILM_ISO(film);
+    } else {
+        shot.size = sizeof(GrkuShot);
+        shot.known = 0;
+        picture_shot(set, &shot);
+        if (!(shot.known & GRKU_SHOT_EXPOSURE)) return 1;
+        iso = shot.iso;
+    }
+    return iso <= 400U ? 1U : iso <= 800U ? 2U : 3U;
 }
 
 /* The seed of a picture: some samples of the main picture and the shot, so
@@ -1272,6 +1291,8 @@ static u32 seed_of(const PictureSet *set, const Plane *main)
    noise. */
 void grain_draw(PictureSet *set, u32 level, u32 size)
 {
+    /* The tone of the picture: a print, or a slide film (GRAIN.TONE). */
+    tone_table = setting_get(SETTING_TONE) == 1U ? grain_slide_table : grain_tone_table;
     if (!level || level > 4U || !size || size > 3U || !set->count) return;
     const Plane *main = &set->planes[0];
     for (u32 i = 1; i < set->count; ++i)
@@ -1297,5 +1318,5 @@ void grain_apply(PictureSet *set, u32 level)
 {
     if (setting_get(SETTING_STYLE) != 1U) return;
     u32 size = setting_get(USED_CORE_GRAIN_SIZE);
-    grain_draw(set, level, size ? size : size_of_iso(set));
+    grain_draw(set, level, size ? size : grain_auto_size(set));
 }

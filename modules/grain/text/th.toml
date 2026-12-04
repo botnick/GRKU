@@ -15,3 +15,7 @@ values = ["ตามระบบ", "แบบฟิล์ม"]
 [settings.ICON]
 label = "แสดงไอคอน"
 values = ["เปิด", "ปิด"]
+
+[settings.TONE]
+label = "โทน"
+values = ["พรินต์", "สไลด์"]

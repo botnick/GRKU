@@ -107,7 +107,12 @@ export function RecipeSheet({ recipe, r: strings, language, effectNames, compact
   }
   const balance = whiteBalanceText(recipe);
   if (balance) rows.push(['White Balance', balance]);
-  if (recipe.grain) rows.push([r.grain, recipe.grain.level ? `${r.grainLevels[recipe.grain.level] ?? ''}${recipe.grain.size ? ` · ${r.grainSizes[recipe.grain.size] ?? ''}` : ''}` : r.grainLevels[0] ?? 'Off']);
+  if (recipe.grain) {
+    // The tone shows only where the Film-like grain draws it.
+    const filmLike = recipe.grain.level > 0 && recipe.grainStyle === 1 && recipe.grainTone != null;
+    const tone = filmLike ? ` · ${r.grainTones[recipe.grainTone ?? 0] ?? ''}` : '';
+    rows.push([r.grain, recipe.grain.level ? `${r.grainLevels[recipe.grain.level] ?? ''}${recipe.grain.size ? ` · ${r.grainSizes[recipe.grain.size] ?? ''}` : ''}${tone}` : r.grainLevels[0] ?? 'Off']);
+  }
   if (recipe.glow) {
     rows.push([r.bloom, r.glowLevels[recipe.glow.bloom] ?? '']);
     rows.push([r.halation, `${r.glowLevels[recipe.glow.halation] ?? ''}${recipe.glow.halation && recipe.glow.halationColor !== null ? ` · ${r.halationColors[recipe.glow.halationColor] ?? ''}` : ''}`]);

@@ -6,6 +6,8 @@ Effects run in the camera's processing, not on the JPEG: the matrix acts before 
 
 The compiler writes self-contained GRFX0001 files with a 40 x 40 icon. `golden.json` pins the compiled files and icons. Change it only for an intentional change of a definition or of the artwork.
 
+`history.json` lists, for each effect ID, the body hash (`grku_core::effects::body_hash`: the file without its name and icon) of each version that a release shipped, the current one last. Only add to it. The service on the camera replaces an official Look of an earlier release with the current one only when the list has its body. A test fails and prints the missing entry when a definition changes the body.
+
 ## Definition fields
 
 | Field | Required | Value |
@@ -23,8 +25,9 @@ The compiler writes self-contained GRFX0001 files with a 40 x 40 icon. `golden.j
 | `hue_sectors` | No | The camera's hue-sector stage. `crates/grku-core/src/hue.rs` defines the fields. |
 | `highlights` | No | `knee` (curve point, 2 to 254) and `white` (code, up to 16383): the compiler keeps the curves up to `knee` and lets their mean rise on to `white` at the last point, each curve by the same amount. `crates/grku-core/src/shoulder.rs` describes the steps. |
 | `native_look` | No | The hue-sector set and tone offsets of a look from camera firmware. It excludes `hue_sectors`. `crates/grku-core/src/native_look.rs` defines the fields. |
+| `film` | No | The film stock that the look simulates: `type` (`negative` or `positive`), `use` (`still` or `cine`), `antihalation` (`strong` or `weak`), and `iso`, its exposure index (1 to 12800). `crates/grku-core/src/film.rs` defines the fields. |
 
-A monochrome effect cannot have `post_matrix`, `selective_color`, `hue_sectors`, or `native_look`.
+A monochrome effect cannot have `post_matrix`, `selective_color`, `hue_sectors`, `native_look`, or `film`.
 
 ## Icons
 
@@ -50,7 +53,8 @@ To refit an effect:
 1. Bake its LUT with the script and the generator revision in `sources/manifest.json`. For a HaldCLUT, download the file at its `upstream` path.
 2. Compare the SHA-256 with the manifest. Floating-point results can differ on another platform.
 3. Run `grku effects import` with the `input` and `exposure` of the old `attribution`.
-4. Restore `icon` and the `license`, `target`, and `generator` of `attribution`. Then update `golden.json`.
+4. Restore `icon`, `film`, and the `license`, `target`, and `generator` of `attribution`. Then update `golden.json`.
+5. Add the new body hash to the list of the effect in `history.json`. The test `history_lists_the_body_of_each_effect` prints it.
 
 ## Import a LUT
 

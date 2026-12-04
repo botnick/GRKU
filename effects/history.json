@@ -1,0 +1,561 @@
+{
+  "aerocolor-iv-v1": [
+    "2c02481b461d01f7e09dbfd3b9a489b4e600320c82b130b1092bc49df26c47ef",
+    "87629542856eb78d4a4c7caa1ed328521b77318e777b63b3eabc11fbeb3f5d63",
+    "0f6b3341cf40c5efd9bff6e84e8dd59d4bf623bef22dcba38b4f072af1c17956",
+    "75dc94812b88794b964885ae0ff319b062b387cf2abbefcbced6b6bd06ded4b1"
+  ],
+  "astia-100f-v1": [
+    "2cf4b9101c5a7bfed92ed1ae4d9b7df1822d4986f5e8e182f0d5cae367f66ff4"
+  ],
+  "c200-premier-v1": [
+    "3491bb4b7cff121264c00bd05c27a9010fd16bbab50322e1a9c493dc81033bf3",
+    "b09e142786c1b58b738ac2931cfcd934e6501654c53a637380231478bb7bb5cc",
+    "fa53950f60563ebc473afa4a2e878202bb03f37bcc96ba53f5ecaf0dd4d10778",
+    "f7dbed05ad3b65c16afe3a4e6a982d287a36775b90adc0655f053c02d68847b6"
+  ],
+  "delta-100-v1": [
+    "293e83e2e8df81f80e3fdef5a5fd35910c4dc222f0ca5503e7d45bcfdf5afdd5"
+  ],
+  "double-x-5222-mono-v1": [
+    "f3568d78f55f9682c4e28e0a68cc5f3a889fbfe019365b48a918582f6b66658c"
+  ],
+  "ektachrome-e100-v1": [
+    "2a03b4322b55382817f537816410c5f9193a63259846c8e89064cf1c3c21a6c6",
+    "9482925cfbd1a89bf4ed31be5de540e772f8cd9965deda6ed0773e8ca594b626",
+    "e69586af7c9ca59378b8859d17047f68285beb56bed047cb22910f797cbe4156"
+  ],
+  "ektar-100-edge-v1": [
+    "390c7c9dcd6709bf24123ded1af4463c432456d5ebacc1b7bb9709152709b648",
+    "9414aacbc058b659e5a4c60bbd1a43048dfc4667f2c4d9115710267e10f7f213",
+    "4a181b5c71af35562be6ad841dd549f1a6ff527ebfd36cdfd38a1bd20bd93bb8",
+    "cf2c43323fa6ee4348320553ee8d4134f7533a39c48a3107a3c6cb5fdd5a5786",
+    "97fe60dc618b2c645373c13f53863ca9094ffb29e0dda21dcdd03167abb88255"
+  ],
+  "eterna-500t-3523xd-v1": [
+    "84f7ca47f7ba62409e919cbc04dd310a7111aa3e9ef29eb27fbb042445e8424b",
+    "d12de19383de025398a4e809251ea78b470bfa34c0da4acabcff00d78f3879e9",
+    "835f421e7ffc3fcb7fa71bc66a7f23f304347dd100df85eb8e5b4e8a8ef9e576"
+  ],
+  "ff-agfachrome100-v1": [
+    "1ef4768697d92988a7c834313739f7aede226b1fff9d1900fc0e423edf4e326e"
+  ],
+  "ff-agfachrome200-v1": [
+    "98d141bc9599e6438a45d1e9af32f23760bd2cf8ab2963be8a4bb7d3b406441b"
+  ],
+  "ff-agfachrome50-v1": [
+    "26800995908fa44f47b5bef96ba2036d4cfd87671d72eddaddba998c9af15bec"
+  ],
+  "ff-cinestill400d-v1": [
+    "cf6b19605f049196462e56061224e4d9c9eb99a9c0d0dd38f747b9b802ec9dc1"
+  ],
+  "ff-cinestill800t-v1": [
+    "1485caf72aed3241de9ca07f41d2b198462b75ebc07581df4f662af9fc349dfe"
+  ],
+  "ff-f64d-v1": [
+    "aee09f53e41f9a54487a407b1ecf4f34baefe34a1eedb7e21150175148701f5c"
+  ],
+  "ff-instaxmini-v1": [
+    "406edef6ca71700149832dd85d4b0d27805d57665020e726518f8109925635d8"
+  ],
+  "ff-instaxwide-v1": [
+    "56e351e24b3e2d77d33dd26eded375decf3ea2d430c5eada4176bfd150e417c6"
+  ],
+  "ff-kodacolor100-v1": [
+    "7880b009313b368238e9264d1f8d2f600d84d0dc3826f4f5c39652582bb3f131"
+  ],
+  "ff-lomochromemetropolis-v1": [
+    "71ac1d44b8a21cee85f9e123dbc6d8ca8303724030ce6fb8c0e7cb40d8758d89"
+  ],
+  "ff-lomochromepurple-v1": [
+    "058c18ae6dca1a4fbbd1ea0a1f3571912740cca800ab705498c98bb83684698c"
+  ],
+  "ff-lomochrometurquoise-v1": [
+    "821589767fcd13eff11ceb04bab3ff91a0aa86203e9503d423de2ba712e2ea75"
+  ],
+  "ff-lomocolor100-v1": [
+    "0c3646cbaf4632d9623e2c9122ff4d7201abb9ea872cab16c6ec3edbeea573da"
+  ],
+  "ff-phoenix200-v1": [
+    "f0e082cf84ceec84945cb754ab679998b473b002b96e4b04e2371b2af3c08747"
+  ],
+  "ff-pro160ns-v1": [
+    "fd807dcfa74cc5c1732091071422d4f14efd47dfb6d527bdcf94de0ee83f2cbe"
+  ],
+  "finepix-bright-v1": [
+    "6a2fcc429f7545102068cb849d16f931bec6c4d70f32c2250a5c8f3db35fb7c8"
+  ],
+  "finepix-ccd-v1": [
+    "6b9ba77cb579662d5e2efdefff27bc3702c168a00238c3f60b6003cd42ab505a"
+  ],
+  "fj-acros-v1": [
+    "c254544734df30f4539ea8d125af60222b55d7d62e1d661dd3cdea1d46447696"
+  ],
+  "fj-astia-v1": [
+    "0ccf878abf11ea7bc250241d7e1df11069208e729ab5d8339676a8f156eb6fdc"
+  ],
+  "fj-classic-chrome-v1": [
+    "cbca7da02711879c57336d07f58aad80fe160d81d605edc72bc0c75ceaf89ad5"
+  ],
+  "fj-classic-neg-v1": [
+    "71c82879f5429d2df967652aa0305c4faa285ad1e98198528926858feb4f0d9b"
+  ],
+  "fj-eterna-bb-v1": [
+    "bec78430da69d2eefe42559b232ba9329386c95be4adf806f8726119037e6d48"
+  ],
+  "fj-eterna-v1": [
+    "fd684678c2c8affa153afcd3b5737d0578a804da3462a66ea316f00e49a06f5f"
+  ],
+  "fj-gold-200-v1": [
+    "2d6275019aed2bf0723cfc21097852a5c5fda994d072b74646848250ea4ffa43"
+  ],
+  "fj-kodachrome-64-v1": [
+    "8d6d78ae36295884ca79c51b67e9aa3de796f662551cc5dd501569dea14cd666"
+  ],
+  "fj-pro-neg-std-v1": [
+    "eb621c8114f3207940362c0fc6a1e4ea163c49886c7704aeb5e3afe877a887bf"
+  ],
+  "fj-provia-v1": [
+    "2a2aa7c29db4b74ab526a33dfa09559dedfd275a871e26dab09ccc2c9bdacf56"
+  ],
+  "fj-reala-ace-v1": [
+    "55f2bbe9ee75188dda851498ccc89c60a937fbdc3f4b6986206965586a1efc3b"
+  ],
+  "fj-reggies-portra-v1": [
+    "53995a3eb359fb60cfb129dc6d8268189960aa727125712804ff54873db33439"
+  ],
+  "fj-reggies-superia-v1": [
+    "f02d534990b5de56af9f9347eb6644056a497c4f90f0069fe9def9acb3b8316c"
+  ],
+  "fj-tri-x-400-v1": [
+    "399b38526d683b923a6c07fa724a281f6c8f94fc06d4b10a24d2de7a1aa439e7"
+  ],
+  "fj-velvia-v1": [
+    "ecddad95bd390197dcc62b41595065225cf40e9656dcf7f88231e562efcb4491"
+  ],
+  "fuji-160c-v1": [
+    "4e7fd63d297245d7fc6d0d003c70a72092c2995c45f4ae78e6b26b9ec413744e",
+    "315bb0cf4a0bf18321262e596d34065c30f2eb661a677f39659ccb839a9c6d6c"
+  ],
+  "gold-200-premier-v1": [
+    "4d205d76e3d7c06e6455995157e2298cfa33c70126c09903242c471b8b2fd644",
+    "b7e3a395724cc1a236c8ac44d6403f64d771ca6bb0e2dad8114f6d02609237c6",
+    "9e21ef04226927bc5878ec75b6aeb68c8b9fc329dbe6f6820edc02de4e119e2f",
+    "8ce603f5f719a6b682cfc730f731769139c813d3a48198c8b5f315667d64025d",
+    "9598a1b120b64ad88e80f82487b263d638388404c6492e99f86874969baea6a3"
+  ],
+  "hp5-plus-400-mono-v1": [
+    "b8fcc96a20a1d6c5579790a10245afb91b0ab6de841a7f48a17b20bc545842ac"
+  ],
+  "im-gr2-positive-v1": [
+    "e9100500eef6bd8b9b3699ec0d1863efcc1a8708e73f57d1dfe4e69afbdf2838"
+  ],
+  "instax-v1": [
+    "908263b14b5a6e04b97aa18579eda2acf3c6d9f0809a8438c6212b4571d32d1d",
+    "06026b54ffb66679d6e2e2ee2af2bd79e1cad3a3463d7d91229d7f112bd6befb"
+  ],
+  "kodachrome-64-v1": [
+    "3f1d318240153f94f0fa340bd267f7756c9065ec01356d9ba0d1c22a2e37f0cc",
+    "4b55654f5816e045aeacdd1ac48ab6968ca1cf2e51da6c331aa27e150743b968",
+    "c85c653bdaf4905e26cd5cbe606208c80c30e044b42cb0172a0a0ccda2d674fc",
+    "d92676a17425233883dac9eab63d239c03d6c8a84612ef8c1227953d402a6e13"
+  ],
+  "neopan-acros-100-v1": [
+    "182dc71e5d493ece880a48185563c7227883a9b148cacc9304bbffb71b5516de"
+  ],
+  "pd-acros-100-mono-v1": [
+    "3ebf857f7946e70c71e73406cfd75f3be7c100595c3bf9382a07bd2b8dbd366f"
+  ],
+  "pd-apx-100-mono-v1": [
+    "f822f909b6aa63fc504e0e1dfa49eb225680d44976edf02f0c0a1a33b41a0d2b"
+  ],
+  "pd-apx-25-mono-v1": [
+    "537033999cc357b3d394eeba44f1f4dac807aff9560e87134630179716ec9ec9"
+  ],
+  "pd-astia-100f-v1": [
+    "9714cb0d61ca042df4fc3a49ddae4e67b3cd0d4b42b1736ecc241e876472a54a"
+  ],
+  "pd-bw400cn-mono-v1": [
+    "e8232c7675485cba0caae6d938bbf88557a6a4ff7c0570f739bdd1ec83b741ae"
+  ],
+  "pd-delta-100-mono-v1": [
+    "10f3cd29f137f9459505bdb65f22e5905ef4a44f9146ca4d851583c99332235b"
+  ],
+  "pd-delta-3200-mono-v1": [
+    "a0fa5caf208276464d1f731831db9c0f7c4414aafb0dba7cfd5977ca6da16d38"
+  ],
+  "pd-delta-400-mono-v1": [
+    "2b2c0bb3365678048dfc2c0b79dcaaacc41eb26774d2f1c7132392ff9b308cd4"
+  ],
+  "pd-ektachrome-100vs-v1": [
+    "c574d17e4107c42534149a9988024f2e586e0a72e5cea0cf0ba499030eb48675"
+  ],
+  "pd-ektachrome-e100gx-v1": [
+    "27925cc6f5220c21b174e2bf465ce8cd347f83d66d9e35d102601e18b6d4d2dd"
+  ],
+  "pd-elite-100-xpro-v1": [
+    "9e9244790e962a4fa92e5c374cdff4fb4c04b8e39cef71f9f0e7cc131a05fef7"
+  ],
+  "pd-elite-chrome-200-v1": [
+    "fadbe8c3af60813fe0de6cdaba644a19db0eab2740c4e88544eb7096c006c443"
+  ],
+  "pd-elite-chrome-400-v1": [
+    "ee18d6002f8394c34a7aa7e7f989cd5731c8f5d18984fa904338d398c56bfe3a"
+  ],
+  "pd-elite-color-200-v1": [
+    "2af2917bc1ad577f767fd26ee3aee56eb8c827cdd57a90bd6579ace494752666"
+  ],
+  "pd-elite-color-400-v1": [
+    "29d9100a373950c60919bc321a652d82923416f00177b76223f9c0040835fedf"
+  ],
+  "pd-elite-extracolor-100-v1": [
+    "37b7761c9398c31a0161bf69611a6ed767e2ce38b5efe7bd192b5121d60d4aa7"
+  ],
+  "pd-fp-100c-cool-v1": [
+    "c962ccd725e2c01934c73afbbaf45f161138cbeef4bbe0114ca316ed676cb423"
+  ],
+  "pd-fp-100c-negative-v1": [
+    "a05f1d8d132a770a34ac25e64d8d84615e33f501f4dba0dc022db3df820b7705"
+  ],
+  "pd-fp-100c-v1": [
+    "784af8579b54e8db6324527d4f87a3365e50c78568254a6ab4ee4bdd07995c65"
+  ],
+  "pd-fp-3000b-hc-mono-v1": [
+    "d10fc4b29c6275728f9867cdaff2604233e518c9975e48092200516f806b8207"
+  ],
+  "pd-fp-3000b-mono-v1": [
+    "7f79d8c7a4eeb11d9103a7366f23875cf4e87fe60609e5b5b37b5708a0ed0d5b"
+  ],
+  "pd-fp-3000b-neg-mono-v1": [
+    "3bb98c1d66af5347e456a246ec922483fbb47b57bf5f290389234325b498d43f"
+  ],
+  "pd-fp4-plus-125-mono-v1": [
+    "92bb9a762f9d9650a0929e1d006cc37e28b0af3d01c4b690bd94d45fe80efc49"
+  ],
+  "pd-hie-infrared-mono-v1": [
+    "aa37b96c22e8c0424c1f868f1f87b94bdebe95468e9ac5472c303cd170218835"
+  ],
+  "pd-hps-800-mono-v1": [
+    "f964ba475ecc5fbb96806b54b036e2f7aee05626a2503a2b61e93e797ce67b1a"
+  ],
+  "pd-kodachrome-200-v1": [
+    "464f665181a9930585ae11b0901585d8104163dc7c2900d1efa4e82f6200aed8"
+  ],
+  "pd-kodachrome-25-v1": [
+    "7e120c39b26cef69a11e4c85eba54e13c224c91951f57e715619d26b68f13c59"
+  ],
+  "pd-lomo-xpro-slide-200-v1": [
+    "a8cecd21a26898d1b75ba0a5d05372cd0a30558fc9adff3e80606fe48e06e5fc"
+  ],
+  "pd-neopan-1600-mono-v1": [
+    "8eac410913590b9aa12f8b3d24656787ace1786856f8ebd722ca115a72837878"
+  ],
+  "pd-ortho-25-mono-v1": [
+    "864a515c7b4e5fed85c1253dd152dd634bbe4a00341108778fb72edf865a8efa"
+  ],
+  "pd-pan-f-plus-50-mono-v1": [
+    "f3aebc645b58043dae28b03b136b7e47bd4239470bbcd17de099637bf6756df6"
+  ],
+  "pd-polachrome-v1": [
+    "b5c9de21c631a33b3e6ee6e0037bb9681645ee40958a187d771a9afbbfbd0763"
+  ],
+  "pd-polaroid-664-mono-v1": [
+    "1202980463cc8e48d12621bcee518b66bc17d92555b00bce5f1c5551ac4132d4"
+  ],
+  "pd-polaroid-665-neg-v1": [
+    "d30014780515cd8f3d3510e41f478509132b58be21a587acfb9d551487f7678e"
+  ],
+  "pd-polaroid-665-v1": [
+    "6f205da3f1d6202d7d118a61926a9c2186b0619e18b2a315b056c5ad5203ee06"
+  ],
+  "pd-polaroid-667-mono-v1": [
+    "5b8f72d7c350611b2e0afba9e0d3edc1560a79531db119b5874247850e9528c7"
+  ],
+  "pd-polaroid-669-cold-v1": [
+    "1fa86869627803b1700f6c4e7c11eb2cfb89263fea4a2c9d2d32fda752146947"
+  ],
+  "pd-polaroid-669-v1": [
+    "97916418cd4ea7373588979ae1515ea9bd63f2337a773250b9b97eabda6076e4"
+  ],
+  "pd-polaroid-672-mono-v1": [
+    "d111676d0ed17257094a162e360e1761ace9399f02875dcb2ff8b48d857d49d0"
+  ],
+  "pd-polaroid-690-cold-v1": [
+    "97f9f39f7a85f3b9bae7c4028571fca0025642e71cdede17783e85e7c91d72ed"
+  ],
+  "pd-polaroid-690-v1": [
+    "fc734de1c93ea4475eb2caf010d10de0f5e7c362b7972d1e0be8e7d88cff016c"
+  ],
+  "pd-polaroid-690-warm-v1": [
+    "332bdd9df7c87cda64995207ce3e0696c03ea9cd17844f3316dcf66280da9766"
+  ],
+  "pd-portra-160-nc-v1": [
+    "6ca9bb138bb0977f53946a6870bc75b0d4719bc0e6c69442b2aa6026258e382d"
+  ],
+  "pd-portra-160-vc-v1": [
+    "5333e664f5b0dc342577e3ce983ebdd6c526c8b4d42d1e28de82e1d8514106e3"
+  ],
+  "pd-portra-400-nc-v1": [
+    "f83c259869fe5ed3105e2ab6550d7fb2034f572d2541142c37001dfba11a97b3"
+  ],
+  "pd-portra-400-uc-v1": [
+    "43c10d271259b063901adbbe2514798a449b0fed2f5ea0ea173b7dfcedd778bb"
+  ],
+  "pd-portra-400-vc-v1": [
+    "8432643b8b06f3b75e08b4cf24b8b33b51283af7baa736c323a71eb11d89eaee"
+  ],
+  "pd-precisa-100-v1": [
+    "d960d605af36528e11966b19a74ac6e46f94ec87b9ed62626dc61360a441708d"
+  ],
+  "pd-pro-160c-v1": [
+    "3b5bdb361f0ce6d79227e43f87657844959e8b4ca0ced316df93048f5434f80e"
+  ],
+  "pd-pro-800z-v1": [
+    "f0fb02d91ef08fd5be4f571d7bcc7e695600a20850534a619e935b337763a06d"
+  ],
+  "pd-provia-400f-v1": [
+    "3525ef03b8b8a86a7e66d52f42a26c0b2fda3b3f72542a6453397e95713f100c"
+  ],
+  "pd-provia-400x-v1": [
+    "1ce61f99d8985e754635fad1b131803f7882416c051ab545831d384dc29866dd"
+  ],
+  "pd-px-100uv-cold-v1": [
+    "91587278e3c9bbf4bbea12c3f203d6e0c9067d03369953323d08334afcf79fe0"
+  ],
+  "pd-px-100uv-warm-v1": [
+    "7493d3a350c9189c8bce44ca4f715e0d8054ce7c12e2e1328ec879cf81bf4553"
+  ],
+  "pd-px-680-cold-v1": [
+    "ec093f0af933ee255e783542f733b86595c67e4e155ca9c6fd03f886a60b748e"
+  ],
+  "pd-px-680-v1": [
+    "e687af801063529de467c57be6552f18227f864f7a0e53596768e3be4d3e31f0"
+  ],
+  "pd-px-680-warm-v1": [
+    "a6a4c09af5a6d973f6af917d71596ec1ed5dc3c831d437dfafc53f40f57cd2ce"
+  ],
+  "pd-px-70-cold-v1": [
+    "7d102a530474c0bb23719aadaca1d5cd398fed34465c0ce595e3dac095a659e6"
+  ],
+  "pd-px-70-v1": [
+    "ba2131a5742fb7ed990a4847a0a2213fb0ec4bc4c68ff503090685c2c3e0af17"
+  ],
+  "pd-px-70-warm-v1": [
+    "ca571c3bcc31ff4b9ff99e990d2e291de7a394462a70190829417be2a34b62d2"
+  ],
+  "pd-redscale-100-v1": [
+    "afaefb68ea19d39baaff74a60ac0732ceabca87566d8c6103acede63a41a40c6"
+  ],
+  "pd-retro-100-tonal-mono-v1": [
+    "da59bd1f90d806c248af85a8b429d87e44696ac2fde83e7b377cc645ba336dfd"
+  ],
+  "pd-retro-80s-mono-v1": [
+    "18e4e30c7eea6d318ae6b4d47f35d704a1b6c005f662fc2aa3517b89f720036d"
+  ],
+  "pd-sensia-100-v1": [
+    "48d91be17d15e8b5e411fc8b4e89bdcce10dc6a9b263bfe7ee9945deb0841491"
+  ],
+  "pd-superia-100-v1": [
+    "0bac41056c7a9824f7e8c939ec8778c2368df894c8e7b699009d78b736bf8a1f"
+  ],
+  "pd-superia-1600-v1": [
+    "5c904951cce706706985ad996c0365b322799a5ce186bd9c91707b29dab24e6b"
+  ],
+  "pd-superia-200-v1": [
+    "741c458a30309a634c215748bee5280dd6d96ce236e295d027d9b7535020e653"
+  ],
+  "pd-superia-200-xpro-v1": [
+    "e8bf60910b845d24a326b39e5a440e9123926927f727bb2870cf5349f0d84b59"
+  ],
+  "pd-superia-800-v1": [
+    "06c959501d3d5572ef538a1fe1d87458c48c31f8e828f3002432e0c2b2d785d1"
+  ],
+  "pd-superia-hg-1600-v1": [
+    "7dcb4d34c1e7b209f3361d323b1ac7f85d0ae8e31ca95ec34e14cc4735e97a0e"
+  ],
+  "pd-superia-xtra-800-v1": [
+    "2b6dbcd2aa5f8f9ce5389dc4cbcb3abf151a7304abda964d9e588ec02d847c03"
+  ],
+  "pd-time-zero-v1": [
+    "97c75b3784ddd44a5e6c262fce21a3d41a7b5644782bb3712f9c70f153595df8"
+  ],
+  "pd-tmax-100-mono-v1": [
+    "9fea61d5aca55d63f713fb4748894e9490acb7347aea2dc447964976a8be2867"
+  ],
+  "pd-tmax-3200-mono-v1": [
+    "8f0766f0a6327020f81609ae8aede13709c20b68352f529225653daded77497a"
+  ],
+  "pd-tmax-400-mono-v1": [
+    "2d0df457ce93032ad65be190611b2b220e0378937652cfc8373f0f3e7c8a0f85"
+  ],
+  "pd-ultra-color-100-v1": [
+    "d61c3cee463f1d4322499852951708bead1111aaf1f65e04dcc4ce22fbc39ada"
+  ],
+  "pd-vista-200-v1": [
+    "54215a72a178ac0b45f9fd1578fa9d4890dc65c77490fa1d6e3fc1be272c3054"
+  ],
+  "pd-xp2-super-mono-v1": [
+    "3b9a8babb4984b4558fb4e27e5b8648994392beff7bb297fc2e16b464f7968e1"
+  ],
+  "portra-160-endura-v1": [
+    "32c255fd816ce806c8678654cd9242ddc9d9b45076a4678dd33c822947b3bfd5"
+  ],
+  "portra-160-vc-v1": [
+    "5260f489002cd8329ece7717c7cb7450bfdef5abd3f26d4e83d600ab1a95b674",
+    "12466cd193c98cb229bd3b021b3c0a68dfe4f631b4392a5f701220bd519e19a3"
+  ],
+  "portra-400-endura-v1": [
+    "2148b90d2facaf65189bbfdba867718a01cadd8ae77f6b83b27d980dc6e2b016",
+    "0f56215f2ef76bd14edb36b8c594367b0371432319edb0ef36a51d4031a51455",
+    "9d53b584e85b908b99f3badc41657e71174ed0e1cb5b6fff2c876fd38bb67d68",
+    "36bb3d589445c9ad39f3146e81fb24efd2ba6dfbeb8f5c98e2950fa3d6692c90",
+    "58563f96644a9e8d9b292849342fc432b43239f0ef19940927837c9bc59c3768"
+  ],
+  "portra-800-endura-v1": [
+    "46ed682cce5f7758a5d13e106f363331c5f706f6a5fd51d97faa5238183e2bc1"
+  ],
+  "portra-800-push1-v1": [
+    "a3b956fa1a5871f6c5912eefbd6ceff73ac477bc22fe1d33eaca68b713800890"
+  ],
+  "portra-800-push2-v1": [
+    "d704b35c776cf0d1319e531e10f6b32d4875e36b09e1e0c4c40321c35f622d84",
+    "522458661b45f06bf31a8c31b75c06897f7aa2b373c23120ba85e7e40473b21b",
+    "745695406e94e68cde4bdabfd6dac38894ca8214a8801aecf86588eff2c7c683",
+    "a931e408c813815cf5e81e38b28aeb09e01a25d12e14b30e6500a231a8bda995",
+    "22f80933b619a19aab0da89686fa46efb14a8524a5eb404690383846d446b716"
+  ],
+  "positive-film-grii-v1": [
+    "3f20c921e18cffb0ce82f6aa7245bb3a8aeecae3d7169faa8d73c1ebb8c7ad3b"
+  ],
+  "precisa-100-v1": [
+    "9dbae3cd916c6a4eef58053b4c2cadf814fcfe2b510bfff61beb4bc3ff2da9a3"
+  ],
+  "pro-400h-crystal-v1": [
+    "fb80b8a1b0f5de3cfd8d15b3305260e5cf912b528bd556d841eb758ed64eb5b3",
+    "9613c48b50e5b645c574feb373efeb0e912537b011338e5c1bae4aad3291cae9",
+    "f8055e575a066c358f58b45c55f060b1b3bbb41e84ff45189d1209f52861613a",
+    "d03b393464b3586d61a5d08220d59b640c7e959c00f84964a42c69d850df177a",
+    "11a03e6ec83c231d2254fca3f554e1c500f99e9c4f850623beae9d9e3d3f96c6"
+  ],
+  "provia-100f-v1": [
+    "a060b14ed86d57e59f1c9f83e7a070e0d7c83a5b84a359144383e8fed3fbf1d8",
+    "d62f4fbc56c1303db9c4d7ef679ed121d39d65f6d25d45e18c3a597add3c88bb",
+    "5b6a7c4023bc6eb16db9ff2469175054d9daca702c282909460c8b075d55712a"
+  ],
+  "red-filter-mono-v1": [
+    "df6feee009100cec40974236f7c23317ec8b810c503de7b3d28007c8422b85a3",
+    "085bb5717aa67fc87812a46cf85de164dd2125ba3363bc86c1fed30a72fb1316"
+  ],
+  "sfl-5247-5383-v1": [
+    "9173f719963f001793d96a68025946587e6825c812c68085f32eee1803b0cbb2"
+  ],
+  "sfl-aerochrome-iii-v1": [
+    "d61a6e1234390b10fab9f6c53165651cfdffb4360d2fce1c9207829b7b0fd49f"
+  ],
+  "sfl-ektachrome-100d-v1": [
+    "69fce7a30014d73fdfe41f09be1099c3f69b7abc1055b82e524e423401445457"
+  ],
+  "sfl-eterna-500-vivid-v1": [
+    "0fac9fadb190a89c532333e5a8f25ee2d40266b171d61cc4e155871412142ba5"
+  ],
+  "sfl-exr-100t-5248-v1": [
+    "b2bae511d4baa712f24165b28a94915a356aaa9c252345455a677066d8f46abe"
+  ],
+  "sfl-exr-200t-5293-v1": [
+    "bee7fab06ece31a85bab25d9fb5ed300bc9118a62216e08747b3afc2e0ff19ce"
+  ],
+  "sfl-natura-1600-v1": [
+    "182c5a04ec74a3226abb0eed5aa18cd957e358edbbf70dddff22e9766498adc4"
+  ],
+  "sfl-pro-160s-v1": [
+    "1a7b55a88d6e21048719c8c105a6e55fe985ee9bf1f7743f2b12d661742e1dd0"
+  ],
+  "sfl-superia-reala-v1": [
+    "b630f48e01f39b591fd89d2908917ec0b5d41fb08855a58a92bf610f7bf2917f"
+  ],
+  "sfl-velvia-50-v1": [
+    "f22304f3b709e31dee858dd41d6e9a4bba4bc2c1822a7c31a64c115182ebaba3"
+  ],
+  "sfl-vericolor-iii-v1": [
+    "adaa07aacac29a6d1334d285ec0dc91ab29d31813d2ad6c59316ce90abf81f21"
+  ],
+  "sfl-vision-320t-5277-v1": [
+    "c4d47e44cc84c3ae3769c33c0918b938067b3751c20b9878d941cb7d0fbf4289"
+  ],
+  "sfl-vista-100-v1": [
+    "5d597361b61ffebeba439c7985ff985dd509f29a84b80cedeb20f6558b5446d9"
+  ],
+  "spk-portra-160-endura-v1": [
+    "5a8430dadc15ebd1944cec4c6db9cc9c82a7cdc18c2e983cf4692c3995ea46ae"
+  ],
+  "spk-portra-800-endura-v1": [
+    "63d06909f37b9abda7fb6174b1af797eb0a67dccd4d9dd10b70f540e629baa87"
+  ],
+  "spk-verita-200d-v1": [
+    "12e5c8dc5d41858addf661e038a976cf27ec9b942d8c0110bdbc2d1e3a617aad"
+  ],
+  "spk-vision3-200t-2383-v1": [
+    "8a430a426ff0a2411f5b2b5315512a018e0464797fcc7d0af7c86682392b7c53"
+  ],
+  "spk-vision3-50d-2383-v1": [
+    "4498e2b7c249707dc60ad244ec7242534c5c3cd5d88e8aabb493a37bfe1b948a"
+  ],
+  "t-max-400-v1": [
+    "a443cafb263ac4da91a84e0f45fef44fdb94ae028e1d45734895250ac3caed34"
+  ],
+  "t3-vista-400-v1": [
+    "e3d6ee2a93b09670a60a6153ee628f6187b48116a507a0c03512763e7eb5e16e"
+  ],
+  "trix-400-mono-v1": [
+    "f87a215eee5601de51bc9a0e80fb28e060905b6184e21706f4aaab94c3ad914a",
+    "81df21973ce4058daf4010de16b2ed7923e648a9ffede9c3571e9d5c53a441ac"
+  ],
+  "ultramax-400-ultra-v1": [
+    "996da79c9128dab96315bff7bfbca85e6ad4d089a5c0cc79a8b6b82e3eda10a5",
+    "8bc220adaa4fb43d52d2c234384eb69c847c8b3ec2987fd316316ab0bf9d57f7",
+    "9772218db9efeb9894e0e13cdad90e6b43b774e8fc8b769226c1c4871aedc2d7",
+    "0dc7add59429db8d9752fb032dfc57ea4063b42ae7a2886743dd112b64ec2382"
+  ],
+  "velvia-100-v1": [
+    "c442ec3df7dcfbea4694603f4be410f1261efdc174c4c819df43aff1ed86ddce",
+    "1d5718bb604a60578ed5e578081d00e9e7b98a59adbfe4152e8e1f29e11bf2bb",
+    "540da4d671003158862e6d8e2384391cdc2d274915125883c86a1b8d768e7ec2",
+    "1878d6611c92d3e9553298d920335f2126f08184a9552c35248f64ab60c8075c"
+  ],
+  "verita-200d-2383-v1": [
+    "457c7bb332dd9b47f2c8a823e8ff06d47f110d161084236f6bf1ed688532141d"
+  ],
+  "vision3-200t-2393-v1": [
+    "9c597c0e505687584fe051a44a842c7fd1919d9a55be61e2abc6f485b18a1f77"
+  ],
+  "vision3-250d-2383-v1": [
+    "0f81cd5f8817126d33c079660fbd15f17ca92d6b033169ce83dc5dc4e5570c8b",
+    "a9d61868255e070ca089a68f72bb9b4551f1085a7cd3d14217eb5e3e043f3d6f",
+    "1ba611564cf88ec9d9205c2ce79fa7f560f3eae1a3ec4acb048664259f105d85",
+    "6f2e852ef62051144eba826b19c241b7f70b3b75d6e38316f6567578ff0451d8",
+    "47dacd365a9ff2f0fd49a3d609c0108b93751ebeed7a21da145dfdefb6de08c8"
+  ],
+  "vision3-500t-supra-v1": [
+    "c131531ae82cf72ff4c980a0c98dbaa119de708767697239195263703ac74c40",
+    "02cd35913e746bf4ea6e82fdf9e226b8a2569147eb5635d37f2f89492979018a",
+    "2e6b4bd96615c373f32f64374d69b76026d1208d13cacc25fe35a70f34751fb5",
+    "90d3a733c31b2e319d58420ac9a2eb838749e7971657981d8a1caf0e5b290092"
+  ],
+  "vision3-50d-2383-v1": [
+    "5827eace4b944098c781249be00cdf436cd6a56403296327c071b07d28548eaa"
+  ],
+  "vista-200-v1": [
+    "a88acae4f005d981b5be81dd2a3bacfd6dd86ecd79eadcebe5d55f403cf91070",
+    "81625823fa7aa644a0ee883e30291478c3175f7319599e16baf35247ce6a61e2"
+  ],
+  "xp2-super-v1": [
+    "6553dd442ba4113c23f058794c91227119696c818ec0fc17fa7afb8141ba0b10"
+  ],
+  "xtra-400-crystal-v1": [
+    "ea35a6c7f13f8e0df8f1bd2bd0a687ef0a3c959060b42b86135b0971d1d68c07",
+    "28db7cc4c427cf3fbd711b73b382cbbb1070d7a1eaa48f2b25fa6f185ff98a87",
+    "6672981594c443fe3e91d6e0c471ae68e4b31d66d2c5a3fc23b005257af63e7b",
+    "6b90e1544c998dd62814e042e59971c5321b8ad3435b7ef6a193733f5ca9d001",
+    "a76d894345c38f85facea256d2d6d8fe683b55ecc064eb6fb6e9036bc740d9d6"
+  ]
+}

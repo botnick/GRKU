@@ -8,6 +8,7 @@
 
 void grain_apply(PictureSet *set, u32 level);
 void grain_draw(PictureSet *set, u32 level, u32 size);
+u32 grain_auto_size(const PictureSet *set);
 
 #define WIDTH 1024U
 #define HEIGHT 768U
@@ -76,8 +77,9 @@ static Stats stats(const Plane *p, u32 channel)
 static PictureSet set_of(u8 y, u32 planes, u32 mono) { return set_of_color(y, 128, 128, planes, mono); }
 
 /* The model of the tone of grain.c (see the comment there). */
-u32 grain_tone_of(u32 v);
+u32 grain_tone_of(u32 v, u32 kind);
 extern const u8 grain_tone_table[32];
+extern const u8 grain_slide_table[32];
 extern const u16 grain_kernel_table[19][4];
 extern const signed char grain_seam_luma[2][16], grain_seam_chroma[2][24], grain_fade_weight[2][8], grain_half_weight[2][4];
 /* The weight of sample k of a fade of n samples, in 1/127 (grain.c). */
@@ -97,10 +99,20 @@ static double tone_formula(double v)
     p = p < 1e-6 ? 1e-6 : p > 1 - 1e-6 ? 1 - 1e-6 : p;
     return v * slope * sqrt(p * (1 - p));
 }
+/* A slide film scanned directly: a display gamma of 2.2 over a film of
+   density 3.5, with half of its particles developed at density 1.75. */
+static double slide_formula(double v)
+{
+    if (v < 0.5) v = 0.5;
+    double d = -2.2 * log10(v / 255), p = d / 3.5;
+    p = p < 0 ? 0 : p > 1 ? 1 : p;
+    return v * sqrt(p * (1 - p));
+}
 
 int main(void)
 {
-    assert(SETTING_STYLE == GRKU_SETTING(0) && SETTING_ICON == GRKU_SETTING(1));
+    assert(SETTING_STYLE == GRKU_SETTING(0) && SETTING_ICON == GRKU_SETTING(1) &&
+           SETTING_TONE == GRKU_SETTING(2));
 
     /* The tables follow their formulas. */
     double peak = 0;
@@ -109,8 +121,16 @@ int main(void)
     /* The tone of grain.c is the model at the middle of each eighth of the
        values, none in black and at paper white. */
     for (u32 i = 0; i < 32U; ++i) assert(fabs(grain_tone_table[i] - 255 * tone_formula(8 * i + 3.5) / peak) <= 0.5 + 1e-9);
-    for (u32 v = 0; v < 256U; ++v) assert(grain_tone_of(v) == grain_tone_table[v >> 3]);
-    assert(grain_tone_of(0) == 0 && grain_tone_of(23) == 0 && grain_tone_of(255) == 0 && grain_tone_of(248) == 0 && grain_tone_of(128) == 255);
+    for (u32 v = 0; v < 256U; ++v) assert(grain_tone_of(v, 0) == grain_tone_table[v >> 3]);
+    assert(grain_tone_of(0, 0) == 0 && grain_tone_of(23, 0) == 0 && grain_tone_of(255, 0) == 0 && grain_tone_of(248, 0) == 0 && grain_tone_of(128, 0) == 255);
+    /* The tone of a slide film (Tone Slide) follows its model at the middle of
+       each eighth: more grain in the light tones, and some at white. */
+    double slide_peak = 0;
+    for (u32 v = 0; v < 256U; ++v)
+        if (slide_formula(v) > slide_peak) slide_peak = slide_formula(v);
+    for (u32 i = 0; i < 32U; ++i) assert(fabs(grain_slide_table[i] - 255 * slide_formula(8 * i + 3.5) / slide_peak) <= 0.5 + 1e-9);
+    for (u32 v = 0; v < 256U; ++v) assert(grain_tone_of(v, 1) == grain_slide_table[v >> 3]);
+    assert(grain_tone_of(40, 1) > grain_tone_of(40, 0) && grain_tone_of(250, 1) > 0);
     for (u32 i = 0; i < 19U; ++i) {
         const u16 *k = grain_kernel_table[i];
         double sigma = 0.40 + 0.05 * i, w[4], total = 0;
@@ -207,6 +227,21 @@ int main(void)
         else assert(t.sd > 0.5 && t.sd < st.sd * 0.85);
     }
 
+    /* Tone Slide: more grain in the light tones than Print, and some at
+       white, where a print has none. */
+    s = set_of(200, 1, 0);
+    grain_draw(&s, 2, 2);
+    Stats print = stats(&s.planes[0], 0);
+    grku_test_settings[SETTING_TONE] = 1;
+    s = set_of(200, 1, 0);
+    grain_draw(&s, 2, 2);
+    Stats slide = stats(&s.planes[0], 0);
+    assert(slide.sd > print.sd * 1.2);
+    s = set_of(255, 1, 0);
+    grain_draw(&s, 2, 2);
+    assert(stats(&s.planes[0], 0).sd > 0);
+    grku_test_settings[SETTING_TONE] = 0;
+
     /* Each strength is stronger than the one before. */
     double last = 0;
     for (u32 level = 1; level <= 4U; ++level) {
@@ -276,6 +311,16 @@ int main(void)
                     assert(GRKU_BYTES(s.planes[0].c + y * WIDTH + 2U * x + 1U)[0] == 128);
                 }
     }
+
+    /* Auto size follows the exposure index of the film over the ISO of the
+       shot: EI 3200 is large at ISO 100. */
+    grku_test_shot.known = GRKU_SHOT_EXPOSURE;
+    grku_test_shot.iso = 100;
+    assert(grain_auto_size(&s) == 1);
+    grku_test_film = GRKU_FILM_KNOWN | 3200U << 16;
+    assert(grain_auto_size(&s) == 3);
+    grku_test_film = 0;
+    grku_test_shot.known = 0;
 
     /* No strength, no size, or no plane: nothing changes. */
     s = set_of(128, 1, 0);

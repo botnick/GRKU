@@ -150,10 +150,10 @@ static const u8 update_pixels[] __attribute__((aligned(4))) = { /* 6400 values, 
 static const u8 scale_feet_pixels[] __attribute__((aligned(4))) = { /* 2400 values, SHA-256 3035b84a34c34a48cf875d679bf732869c4b70c8e01f9a1a6c904e721f5bc1ef */ };
 static const u8 scale_sixteen_pixels[] __attribute__((aligned(4))) = { /* 2400 values, SHA-256 39ce4c2f7f5579af5c39910e572b3987d7875b3aa451cf90726fb42d0a56148b */ };
 static const u8 recipe_card_pixels[] __attribute__((aligned(4))) = { /* 6400 values, SHA-256 08f40ffcc7f1ac6a7839fba8956becc7493be6a5f2f7cb4a23f4752dda76fff8 */ };
-#define MENU_TEXT_BYTES 13586U
-static const u8 menu_text[] __attribute__((aligned(4))) = { /* 13586 values, SHA-256 b19b4c50130321270dcd52c8dd4dfa758b1a0569021c81ab121a13a07297e3d2 */ };
-#define LABELS_BYTES 87896U
-static const u8 overlay_labels[] __attribute__((aligned(4))) = { /* 87896 values, SHA-256 60224912a1857ae756891566a8105c7695099a8bf85faaee28f032e317927ab0 */ };
+#define MENU_TEXT_BYTES 13730U
+static const u8 menu_text[] __attribute__((aligned(4))) = { /* 13730 values, SHA-256 6dc62ab57d09794d575126b321c9426badb09aeb2cc157659c54fd1091596001 */ };
+#define LABELS_BYTES 88392U
+static const u8 overlay_labels[] __attribute__((aligned(4))) = { /* 88392 values, SHA-256 73ca05ee5e5f54f8a44fc84f968b9eee6c1dbb8c1fd4c28980c38b06f9f0beb5 */ };
 static const u8 stock_tables[] __attribute__((aligned(4))) = { /* 312 values, SHA-256 43c6a333770e97d39d0749933c4cc8fd3d39ab51233e06eaefe7dda15bae5cb6 */ };
 static const u32 code_relocations[] = {0x0,0x0};
 static const u8 before_0[] __attribute__((aligned(4))) = {0,0,0,0,0,0,0,0};

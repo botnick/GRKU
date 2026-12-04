@@ -1385,31 +1385,36 @@ export const MODULE_SETTINGS: readonly ModuleInfo[] = [
             "Red",
             "Orange",
             "Gold",
-            "White"
+            "White",
+            "Scarlet"
           ],
           "zh-Hans": [
             "红色",
             "橙色",
             "金色",
-            "白色"
+            "白色",
+            "猩红色"
           ],
           "zh-Hant": [
             "紅色",
             "橙色",
             "金色",
-            "白色"
+            "白色",
+            "猩紅色"
           ],
           "ja": [
             "レッド",
             "オレンジ",
             "ゴールド",
-            "ホワイト"
+            "ホワイト",
+            "スカーレット"
           ],
           "ko": [
             "빨강",
             "주황",
             "금색",
-            "흰색"
+            "흰색",
+            "주홍"
           ]
         },
         "default": 1,
@@ -1604,6 +1609,43 @@ export const MODULE_SETTINGS: readonly ModuleInfo[] = [
           "ko": [
             "시스템",
             "필름 느낌"
+          ]
+        },
+        "default": 0,
+        "core": false,
+        "colorOnly": false
+      },
+      {
+        "key": "TONE",
+        "group": null,
+        "groupTitle": null,
+        "label": {
+          "en": "Tone",
+          "zh-Hans": "色调",
+          "zh-Hant": "色調",
+          "ja": "トーン",
+          "ko": "톤"
+        },
+        "values": {
+          "en": [
+            "Print",
+            "Slide"
+          ],
+          "zh-Hans": [
+            "相纸",
+            "反转片"
+          ],
+          "zh-Hant": [
+            "相紙",
+            "反轉片"
+          ],
+          "ja": [
+            "プリント",
+            "スライド"
+          ],
+          "ko": [
+            "프린트",
+            "슬라이드"
           ]
         },
         "default": 0,

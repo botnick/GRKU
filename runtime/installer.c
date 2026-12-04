@@ -829,8 +829,8 @@ static void write_records(const struct arrays *a, u32 pixels)
         /* The matrix and the curves, which the coefficients hold as the GRF
            does (grku_core::abi). */
         copy(at(record + GRKU_RECORD_COEFFICIENTS), profile + GRKU_GRF_MATRIX, GRKU_GRF_ICON - GRKU_GRF_MATRIX);
-        /* Extension: features, then the post matrix, selective color, and the
-           reserved zero bytes. */
+        /* Extension: features, then the post matrix, selective color, the
+           film, and the reserved zero bytes. */
         copy(at(record + GRKU_RECORD_FEATURES), profile + GRKU_GRF_FEATURES, GRKU_GRF_FEATURES_SIZE);
         copy(at(record + GRKU_RECORD_POST), profile + GRKU_GRF_POST, GRKU_GRF_MATRIX - GRKU_GRF_POST);
         if (get32(profile + GRKU_GRF_FEATURES) & (GRKU_FEATURE_HUE | GRKU_FEATURE_NATIVE_LOOK)) multiaxial(record, profile);

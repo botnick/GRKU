@@ -1199,5 +1199,11 @@
       46,
       233
     ]
+  },
+  "film": {
+    "type": "negative",
+    "use": "still",
+    "antihalation": "strong",
+    "iso": 160
   }
 }

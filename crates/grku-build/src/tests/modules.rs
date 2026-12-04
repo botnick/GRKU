@@ -717,8 +717,10 @@ fn synthetic_grain_film_neon_parity() -> Result<()> {
     // The setting handles of modules/grain, as `grku module build` declares them.
     fs::write(
         directory.path().join("grku_module.h"),
-        "#include \"grku.h\"\n#define SETTING_STYLE GRKU_SETTING(0)\n#define SETTING_ICON GRKU_SETTING(1)\n\
-         #define USED_CORE_GRAIN GRKU_USED(0)\n#define USED_CORE_GRAIN_SIZE GRKU_USED(1)\n",
+        "#include \"grku.h\"\n#define SETTING_STYLE GRKU_SETTING(0)\n\
+         #define SETTING_ICON GRKU_SETTING(1)\n#define SETTING_TONE GRKU_SETTING(2)\n\
+         #define USED_CORE_GRAIN GRKU_USED(0)\n\
+         #define USED_CORE_GRAIN_SIZE GRKU_USED(1)\n",
     )?;
     let compile = |source: &str, object: &str, mode: &str, extra: &[String]| -> Result<()> {
         toolchain::run(
@@ -758,6 +760,7 @@ fn synthetic_grain_film_neon_parity() -> Result<()> {
                 "grain_apply",
                 "grain_tone_of",
                 "grain_tone_table",
+                "grain_slide_table",
                 "grain_kernel_table",
                 "grain_seam_luma",
                 "grain_seam_chroma",

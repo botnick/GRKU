@@ -101,6 +101,8 @@ impl Native {
             .position(|m| m.labels.contains(&Some(mode)))
             .unwrap_or_else(|| panic!("no white balance mode {mode}"));
         Recipe {
+            grain_tone: None,
+            later_settings: None,
             name: self.name.into(),
             family,
             look: Look::Native(NativeLook {
@@ -158,6 +160,8 @@ pub fn off_recipe(family: Family) -> Recipe {
         "Standard"
     };
     Recipe {
+        grain_tone: None,
+        later_settings: None,
         name: String::new(),
         family,
         look: Look::Native(NativeLook {
@@ -217,6 +221,7 @@ pub fn presets() -> Vec<Preset> {
         }),
         grain_style: None,
         // A preset keeps the border of the camera.
+        grain_tone: None,
         border: None,
         white_balance: Some(WhiteBalance {
             shift_ba: CINESTILL_SHIFT_BA,
@@ -229,6 +234,7 @@ pub fn presets() -> Vec<Preset> {
         hidden: false,
         number: 0,
         id: 0,
+        later_settings: None,
     };
     // A community recipe of Negative Film with its nine levels as the camera
     // shows them, -4 to +4, the Auto white balance with its shifts (stored
@@ -239,6 +245,8 @@ pub fn presets() -> Vec<Preset> {
         |name: &str, levels: [i8; 9], shift_gm: i8, shift_ba: i8, corrections: [u8; 2]| {
             COLOR_LINES
                 .map(|family| Recipe {
+                    grain_tone: None,
+                    later_settings: None,
                     name: name.into(),
                     family,
                     look: Look::Native(NativeLook {
@@ -322,6 +330,8 @@ pub fn presets() -> Vec<Preset> {
             author: Some("Ritchie Roesch"),
             source: Some("https://ricohrecipes.com/the-street-collection/"),
             recipes: vec![Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Royal Supra".into(),
                 family: Family::Gr3,
                 look: Look::Native(NativeLook {
@@ -346,6 +356,8 @@ pub fn presets() -> Vec<Preset> {
                 number: 0,
                 id: 0,
             }, Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Royal Supra".into(),
                 family: Family::Gr4,
                 look: Look::Native(NativeLook {
@@ -422,6 +434,8 @@ pub fn presets() -> Vec<Preset> {
             author: Some("I Am a Camera"),
             source: Some("https://ricohcookbook.com/recipe/iac-tri-x"),
             recipes: vec![Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "IAC Tri-X".into(),
                 family: Family::Gr3,
                 look: Look::Native(NativeLook {
@@ -446,6 +460,8 @@ pub fn presets() -> Vec<Preset> {
                 number: 0,
                 id: 0,
             }, Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "IAC Tri-X".into(),
                 family: Family::Gr4,
                 look: Look::Native(NativeLook {
@@ -478,6 +494,8 @@ pub fn presets() -> Vec<Preset> {
             author: Some("Robert Luxun"),
             source: Some("https://www.reddit.com/r/ricohGR/comments/1u1a9s6/new_to_the_ricoh_gr_iv_heres_some_portrait_shots/"),
             recipes: vec![Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Lux Pastel".into(),
                 family: Family::Gr3,
                 look: Look::Native(NativeLook {
@@ -502,6 +520,8 @@ pub fn presets() -> Vec<Preset> {
                 number: 0,
                 id: 0,
             }, Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Lux Pastel".into(),
                 family: Family::Gr4,
                 look: Look::Native(NativeLook {
@@ -543,6 +563,8 @@ pub fn presets() -> Vec<Preset> {
             author: Some("Ritchie Roesch"),
             source: Some("https://ricohrecipes.com/the-street-collection/"),
             recipes: vec![Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Kodak Chrome".into(),
                 family: Family::Gr3,
                 look: Look::Native(NativeLook {
@@ -567,6 +589,8 @@ pub fn presets() -> Vec<Preset> {
                 number: 0,
                 id: 0,
             }, Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Kodak Chrome".into(),
                 family: Family::Gr4,
                 look: Look::Native(NativeLook {
@@ -599,6 +623,8 @@ pub fn presets() -> Vec<Preset> {
             author: Some("Luke Taylor"),
             source: Some("https://www.lukeptaylor.com/blog/classic-chrome-ricoh-griii-film-recipe"),
             recipes: vec![Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Classic Chrome+".into(),
                 family: Family::Gr3,
                 look: Look::Native(NativeLook {
@@ -623,6 +649,8 @@ pub fn presets() -> Vec<Preset> {
                 number: 0,
                 id: 0,
             }, Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Classic Chrome+".into(),
                 family: Family::Gr4,
                 look: Look::Native(NativeLook {
@@ -655,6 +683,8 @@ pub fn presets() -> Vec<Preset> {
             author: Some("Ricoh (GR official)"),
             source: Some("https://www.grblog.jp/en/article/2274/"),
             recipes: vec![Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "KYO Night B&W".into(),
                 family: Family::Gr3,
                 look: Look::Native(NativeLook {
@@ -679,6 +709,8 @@ pub fn presets() -> Vec<Preset> {
                 number: 0,
                 id: 0,
             }, Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "KYO Night B&W".into(),
                 family: Family::Gr4,
                 look: Look::Native(NativeLook {
@@ -711,6 +743,8 @@ pub fn presets() -> Vec<Preset> {
             author: Some("Ricoh (GR official)"),
             source: Some("https://www.grblog.jp/en/article/7151/"),
             recipes: vec![Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Asakura Negative".into(),
                 family: Family::Gr3,
                 look: Look::Native(NativeLook {
@@ -735,6 +769,8 @@ pub fn presets() -> Vec<Preset> {
                 number: 0,
                 id: 0,
             }, Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Asakura Negative".into(),
                 family: Family::Gr4,
                 look: Look::Native(NativeLook {
@@ -767,6 +803,8 @@ pub fn presets() -> Vec<Preset> {
             author: Some("Photo Stuff"),
             source: Some("https://ricohcookbook.com/recipe/photo-stuff-leica-look"),
             recipes: vec![Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Leica Look".into(),
                 family: Family::Gr3,
                 look: Look::Native(NativeLook {
@@ -791,6 +829,8 @@ pub fn presets() -> Vec<Preset> {
                 number: 0,
                 id: 0,
             }, Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Leica Look".into(),
                 family: Family::Gr4,
                 look: Look::Native(NativeLook {
@@ -823,6 +863,8 @@ pub fn presets() -> Vec<Preset> {
             author: Some("Ricoh (GR official)"),
             source: Some("https://www.grblog.jp/article/13501/"),
             recipes: vec![Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Ninzaburo Mono".into(),
                 family: Family::Gr3,
                 look: Look::Native(NativeLook {
@@ -847,6 +889,8 @@ pub fn presets() -> Vec<Preset> {
                 number: 0,
                 id: 0,
             }, Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Ninzaburo Mono".into(),
                 family: Family::Gr4,
                 look: Look::Native(NativeLook {
@@ -879,6 +923,8 @@ pub fn presets() -> Vec<Preset> {
             author: Some("I Am a Camera"),
             source: Some("https://ricohcookbook.com/recipe/barbican-cinema-green"),
             recipes: vec![Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Barbican".into(),
                 family: Family::Gr4,
                 look: Look::Native(NativeLook {
@@ -911,6 +957,8 @@ pub fn presets() -> Vec<Preset> {
             author: Some("Luke Taylor"),
             source: Some("https://www.lukeptaylor.com/blog/indigo-film-ricoh-gr-iii-film-recipe-griiix"),
             recipes: vec![Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Indigo Film 800".into(),
                 family: Family::Gr3,
                 look: Look::Native(NativeLook {
@@ -935,6 +983,8 @@ pub fn presets() -> Vec<Preset> {
                 number: 0,
                 id: 0,
             }, Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Indigo Film 800".into(),
                 family: Family::Gr4,
                 look: Look::Native(NativeLook {
@@ -967,6 +1017,8 @@ pub fn presets() -> Vec<Preset> {
             author: Some("Ritchie Roesch"),
             source: Some("https://ricohrecipes.com/the-bw-collection/"),
             recipes: vec![Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Dramatic Mono".into(),
                 family: Family::Gr3,
                 look: Look::Native(NativeLook {
@@ -991,6 +1043,8 @@ pub fn presets() -> Vec<Preset> {
                 number: 0,
                 id: 0,
             }, Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Dramatic Mono".into(),
                 family: Family::Gr4,
                 look: Look::Native(NativeLook {
@@ -1023,6 +1077,8 @@ pub fn presets() -> Vec<Preset> {
             author: Some("Ritchie Roesch"),
             source: Some("https://ricohrecipes.com/the-starter-collection/"),
             recipes: vec![Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Pro Color".into(),
                 family: Family::Gr3,
                 look: Look::Native(NativeLook {
@@ -1047,6 +1103,8 @@ pub fn presets() -> Vec<Preset> {
                 number: 0,
                 id: 0,
             }, Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Pro Color".into(),
                 family: Family::Gr4,
                 look: Look::Native(NativeLook {
@@ -1079,6 +1137,8 @@ pub fn presets() -> Vec<Preset> {
             author: Some("Ritchie Roesch"),
             source: Some("https://ricohrecipes.com/the-adventure-collection/"),
             recipes: vec![Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "1986 Negative".into(),
                 family: Family::Gr3,
                 look: Look::Native(NativeLook {
@@ -1103,6 +1163,8 @@ pub fn presets() -> Vec<Preset> {
                 number: 0,
                 id: 0,
             }, Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "1986 Negative".into(),
                 family: Family::Gr4,
                 look: Look::Native(NativeLook {
@@ -1135,6 +1197,8 @@ pub fn presets() -> Vec<Preset> {
             author: Some("Ritchie Roesch"),
             source: Some("https://ricohrecipes.com/the-adventure-collection/"),
             recipes: vec![Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Kodamax".into(),
                 family: Family::Gr3,
                 look: Look::Native(NativeLook {
@@ -1159,6 +1223,8 @@ pub fn presets() -> Vec<Preset> {
                 number: 0,
                 id: 0,
             }, Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Kodamax".into(),
                 family: Family::Gr4,
                 look: Look::Native(NativeLook {
@@ -1191,6 +1257,8 @@ pub fn presets() -> Vec<Preset> {
             author: Some("Brendan Bullivant"),
             source: Some("https://ricohcookbook.com/recipe/grotto-200"),
             recipes: vec![Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Grotto 200".into(),
                 family: Family::Gr3,
                 look: Look::Native(NativeLook {
@@ -1215,6 +1283,8 @@ pub fn presets() -> Vec<Preset> {
                 number: 0,
                 id: 0,
             }, Recipe {
+                grain_tone: None,
+                later_settings: None,
                 name: "Grotto 200".into(),
                 family: Family::Gr4,
                 look: Look::Native(NativeLook {

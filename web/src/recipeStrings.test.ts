@@ -9,8 +9,9 @@ describe('recipe strings', () => {
       expect(Object.keys(strings).sort()).toEqual(Object.keys(english).sort());
       expect(Object.keys(strings.presetText).sort()).toEqual(PRESETS.map((preset) => preset.id).sort());
       expect(strings.grainLevels).toHaveLength(5);
-      expect(strings.glowLevels).toHaveLength(4);
-      expect(strings.halationColors).toHaveLength(4);
+      expect(strings.glowLevels).toHaveLength(5);
+      expect(strings.halationColors).toHaveLength(5);
+      expect(strings.grainTones).toHaveLength(2);
       expect(strings.borderStyles).toHaveLength(4);
       expect(strings.borderColors).toHaveLength(2);
     }

@@ -9,6 +9,7 @@ u8 grku_test_scratch[GRKU_PLANE_SCRATCH];
 GrkuDateTime grku_test_time = {2026, 10, 25, 9, 5, 0, 0};
 u8 grku_test_white[3] = {255, 255, 255};
 GrkuShot grku_test_shot;
+u32 grku_test_film;
 u32 grku_test_settings[GRKU_TEST_SETTINGS];
 u32 grku_test_labels;
 u32 grku_test_label[3];
@@ -49,6 +50,11 @@ void picture_shot(const PictureSet *set, GrkuShot *shot)
     if (size < 8) return;
     copy.size = size;
     memcpy(shot, &copy, size);
+}
+u32 picture_film(const PictureSet *set)
+{
+    (void)set;
+    return grku_test_film;
 }
 void grku_test_clear(void)
 {
