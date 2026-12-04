@@ -11,6 +11,17 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    "version": "1.14.0",
+    "date": "2026-12-05",
+    "items": [
+      "1140.1",
+      "1140.2",
+      "1140.3",
+      "1140.4",
+      "1140.5"
+    ]
+  },
+  {
     "version": "1.11.0",
     "date": "2026-11-27",
     "items": [
@@ -138,6 +149,11 @@ export const RELEASES: Release[] = [
 
 const STRINGS: Record<Language, Record<string, string>> = {
   "en": {
+    "1140.1": "GRKU speaks Thai on the camera: set your GR to ไทย and the GRKU menu, every module, and GRKU Settings show in Thai, with the words of RICOH's own Thai menu. Spanish is there too.",
+    "1140.2": "Partial Color: a black-and-white look such as Tri-X 400 can keep one color, from red to purple. Set it on the Fn page of the look.",
+    "1140.3": "Follow Film: choose a look that comes from a film, and Grain and Halation follow that film. Film-like grain has a Print or Slide tone, and Halation a new Scarlet color.",
+    "1140.4": "Crop + Frame crops the photo and shows its frame, Off at the top of the recipes puts the camera back to Standard, and Bloom and Halation have an Extra Weak level. Three new looks: Portra 800 +1, Vision3 200T on 2393 print, and Verita 200D on 2383 print.",
+    "1140.5": "GRKU is now free software under the GNU AGPL-3.0, as GRKit is.",
     "1102.4": "A full user manual at grku.app/docs: every setting explained in simple steps, with real camera screens, a firmware version check, and help when something goes wrong. You can also send the assistant a photo of your camera screen and it will tell you what to do.",
     "1102.1": "Meet the GRKU assistant: tap the little camera at the bottom right of any page and ask about installing GRKU, your GR, film looks, or photography. It answers in your language, suggests looks you can try on your own photos, and links you to the right step. GRKU Plus owners get deeper conversations and more detailed answers.",
     "1102.2": "Smarter film-look search: it understands Thai and other names (ฟูจิ, โกดัก, พอร์ตร้า, ขาวดำ, b&w…), forgives typos, and suggests close looks when nothing matches.",
@@ -192,6 +208,11 @@ const STRINGS: Record<Language, Record<string, string>> = {
     "1101.3": "The film kinds on the install page wrap onto more lines, so they are easier to choose."
   },
   "zh-Hans": {
+    "1140.1": "GRKU 支持机内泰语显示：将 GR 设为 ไทย，GRKU 菜单、各模块及 GRKU Settings 即可显示为泰语，用词贴合 RICOH 官方泰语菜单。西班牙语也已上线。",
+    "1140.2": "Partial Color：在 Tri-X 400 等黑白外观中保留红至紫的单一颜色。可在该外观的 Fn 页面中设定。",
+    "1140.3": "Follow Film：选择胶片衍生外观时，Grain 和 Halation 将自动匹配对应胶片特性。胶片颗粒新增 Print 和 Slide 色调，Halation 新增 Scarlet 颜色。",
+    "1140.4": "Crop + Frame 可裁切照片并显示画框，配方顶部的 Off 可将相机恢复为 Standard，Bloom 和 Halation 新增 Extra Weak 级别。新增三款外观：Portra 800 +1、Vision3 200T on 2393 print 与 Verita 200D on 2383 print。",
+    "1140.5": "GRKU 现与 GRKit 一样，成为遵循 GNU AGPL-3.0 协议的自由软件。",
     "1102.4": "grku.app/docs 提供完整用户手册：用简单步骤说明各项设置，附真实相机画面、固件版本核对，以及遇错排查说明。你还可以给助手发送相机屏幕照片，获取下一步操作提示。",
     "1102.1": "认识 GRKU 助手：轻点任意页面右下角的小相机图标，即可咨询安装 GRKU、你的 GR 相机、胶片色彩或摄影相关问题。它会以你的语言回复，为你推荐适合套用在照片上的胶片色彩，并提供对应步骤的链接。GRKU Plus 用户可享受更深入的对话与更详尽的解答。",
     "1102.2": "更智能的胶片色彩搜索：支持泰语及其他名称（ฟูจิ、โกดัก、พอร์ตร้า、ขาวดำ、b&w…），容忍拼写误差，并在无精确匹配时推荐相近的色彩。",
@@ -246,6 +267,11 @@ const STRINGS: Record<Language, Record<string, string>> = {
     "1101.3": "安装页面上的胶片类型现在会自动换行显示，方便选择。"
   },
   "zh-Hant": {
+    "1140.1": "GRKU 現已支援機上泰文顯示：將 GR 設定為 ไทย，GRKU 選單、各模組與 GRKU Settings 即會以泰文顯示，用詞比照 RICOH 原廠泰文選單。同時亦支援西班牙文。",
+    "1140.2": "Partial Color：黑白外觀（如 Tri-X 400）可保留一種單色（紅至紫色）。可在該外觀的 Fn 頁面中設定。",
+    "1140.3": "Follow Film：選擇源自底片的外觀，Grain 與 Halation 即會依該底片自動搭配。底片顆粒提供 Print 或 Slide 色調，Halation 則新增 Scarlet 色彩。",
+    "1140.4": "Crop + Frame 可裁切相片並顯示邊框；色調配方頂端的 Off 可將相機恢復為 Standard；Bloom 與 Halation 新增 Extra Weak 等級。另新增三款外觀：Portra 800 +1、Vision3 200T on 2393 print 與 Verita 200D on 2383 print。",
+    "1140.5": "GRKU 現已與 GRKit 相同，依 GNU AGPL-3.0 授權成為自由軟體。",
     "1102.4": "grku.app/docs 完整使用手冊上線：以簡單步驟說明每項設定，附上實際相機畫面、韌體版本檢查，以及遇到問題時的排解指引。你也可以傳送相機螢幕照片給小幫手，它會告訴你該怎麼做。",
     "1102.1": "認識 GRKU 助手：點選任一頁面右下角的小相機，即可詢問 GRKU 安裝、你的 GR 相機、底片風格或攝影問題。它會以你的語言回覆，建議適合套用在你照片上的風格，並連結到對應的操作步驟；GRKU Plus 使用者還可進行更深入的對話並獲得更詳細的解答。",
     "1102.2": "更聰明的底片風格搜尋：支援泰文與其他名稱（ฟูจิ、โกดัก、พอร์ตร้า、ขาวดำ、b&w 等），容許錯字，並在找不到完全相符的結果時建議相近的風格。",
@@ -300,6 +326,11 @@ const STRINGS: Record<Language, Record<string, string>> = {
     "1101.3": "安裝頁面的底片種類會分成更多行顯示，選擇時更加方便。"
   },
   "ja": {
+    "1140.1": "GRKUがカメラ上でのタイ語表示に対応：GRを「ไทย」に設定すると、GRKUメニュー、各モジュール、GRKU SettingsがRICOH公式メニューに準拠したタイ語で表示されます。スペイン語にも対応しました。",
+    "1140.2": "Partial Color：Tri-X 400などのモノクロルックで、赤から紫までの1色を残すことができます。各ルックのFnページで設定します。",
+    "1140.3": "Follow Film：フィルム由来のルックを選択すると、GrainとHalationがそのフィルムに連動します。フィルム調の粒状感にはPrintまたはSlideのトーンが加わり、Halationには新色のScarletが追加されました。",
+    "1140.4": "Crop + Frameで写真をクロップしてフレームを表示。レシピ先頭のOffでStandardに戻せるようになり、BloomとHalationにはExtra Weakが追加されました。3つの新ルック：Portra 800 +1、Vision3 200T on 2393 print、Verita 200D on 2383 print。",
+    "1140.5": "GRKUはGRKitと同様、GNU AGPL-3.0に基づくフリーソフトウェアになりました。",
     "1102.4": "grku.app/docs で完全版ユーザーマニュアルを公開しました。各設定をやさしい手順で解説し、実際のカメラ画面やファームウェアバージョンの確認、困ったときの対処法も掲載しています。アシスタントにカメラ画面の写真を送ると、次の操作も案内します。",
     "1102.1": "GRKUアシスタントが登場しました。各ページの右下にある小さなカメラアイコンをタップすると、GRKUの導入方法、お使いのGR、フィルムルック、写真撮影について質問できます。あなたの言語で回答し、お手持ちの写真で試せるルックを提案して、適切な手順へ案内します。GRKU Plusをお持ちの方は、より踏み込んだ会話や詳細な回答をご利用いただけます。",
     "1102.2": "フィルムルック検索が賢くなりました。タイ語などの名称（ฟูจิ、โกดัก、พอร์ตร้า、ขาวดำ、b&w…）にも対応し、入力ミスを許容するほか、一致するものがなかった場合でも近いルックを提案します。",
@@ -354,6 +385,11 @@ const STRINGS: Record<Language, Record<string, string>> = {
     "1101.3": "インストールページのフィルムの種類を複数行で表示するように変更し、選びやすくしました。"
   },
   "ko": {
+    "1140.1": "GRKU에서 태국어를 지원합니다. GR 언어를 ไทย로 설정하면 GRKU 메뉴와 모든 모듈, GRKU Settings가 RICOH 정식 태국어 메뉴 용어로 표시됩니다. 스페인어도 지원됩니다.",
+    "1140.2": "Partial Color: Tri-X 400과 같은 흑백 룩에서 빨간색부터 보라색까지 한 가지 색상만 남길 수 있습니다. 해당 룩의 Fn 페이지에서 설정할 수 있습니다.",
+    "1140.3": "Follow Film: 필름 기반 룩을 선택하면 Grain과 Halation이 해당 필름에 맞게 적용됩니다. 필름 입자감에는 Print 또는 Slide 톤이 적용되며, Halation에는 새로운 Scarlet 색상이 추가되었습니다.",
+    "1140.4": "Crop + Frame은 사진을 크롭하고 프레임을 표시하며, 레시피 최상단의 Off를 선택하면 카메라가 Standard로 초기화됩니다. Bloom 및 Halation에 Extra Weak 단계가 추가되었습니다. 3가지 신규 룩: Portra 800 +1, Vision3 200T on 2393 print, Verita 200D on 2383 print.",
+    "1140.5": "GRKU는 이제 GRKit과 동일하게 GNU AGPL-3.0 라이선스가 적용되는 자유 소프트웨어입니다.",
     "1102.4": "grku.app/docs에서 전체 사용자 설명서를 확인하세요. 실제 카메라 화면과 함께 모든 설정을 쉬운 단계로 안내하며, 펌웨어 버전 확인과 문제 해결 도움말을 제공합니다. 카메라 화면 사진을 어시스턴트에 보내면 어떻게 해야 할지도 알려줍니다.",
     "1102.1": "GRKU 어시스턴트를 만나보세요: 어느 페이지에서든 오른쪽 아래의 작은 카메라를 눌러 GRKU 설치, 보유한 GR 기기, 필름 룩, 사진 촬영에 대해 물어보세요. 사용하는 언어로 답하고, 내 사진에 적용해 볼 만한 룩을 추천하며, 알맞은 단계로 연결해 줍니다. GRKU Plus 사용자는 더 깊이 있는 대화와 상세한 답변을 이용할 수 있습니다.",
     "1102.2": "더 똑똑해진 필름 룩 검색: 태국어 표기 등 다양한 이름(ฟูจิ, โกดัก, พอร์ตร้า, ขาวดำ, b&w…)을 인식하고, 오타를 너그럽게 처리하며, 일치하는 결과가 없을 때 비슷한 룩을 추천합니다.",
@@ -408,6 +444,11 @@ const STRINGS: Record<Language, Record<string, string>> = {
     "1101.3": "설치 페이지의 필름 종류가 여러 줄로 표시되어 원하는 항목을 더 쉽게 선택할 수 있습니다."
   },
   "th": {
+    "1140.1": "GRKU รองรับภาษาไทยบนตัวกล้องแล้ว: เมื่อตั้งค่า GR เป็น ไทย ทั้งเมนู GRKU, ทุกโมดูล และ GRKU Settings จะแสดงเป็นภาษาไทยตามเมนูของ RICOH รวมถึงมีภาษาสเปนให้ใช้งานด้วย",
+    "1140.2": "Partial Color: ลุคขาวดำอย่าง Tri-X 400 สามารถคงไว้หนึ่งสีได้ตั้งแต่สีแดงไปจนถึงสีม่วง โดยตั้งค่าได้ที่หน้า Fn ของลุคนั้น",
+    "1140.3": "Follow Film: เมื่อเลือกลุคที่มาจากฟิล์ม Grain และ Halation จะปรับตามฟิล์มนั้น โดย Grain สไตล์ฟิล์มจะมีโทน Print หรือ Slide และ Halation มีสี Scarlet ใหม่",
+    "1140.4": "Crop + Frame ช่วยครอปภาพและแสดงกรอบ, ตัวเลือก Off ด้านบนสุดของสูตรสีจะปรับกล้องกลับเป็น Standard และ Bloom กับ Halation มีระดับ Extra Weak เพิ่มเข้ามา พร้อม 3 ลุคใหม่: Portra 800 +1, Vision3 200T on 2393 print และ Verita 200D on 2383 print",
+    "1140.5": "ตอนนี้ GRKU เป็นฟรีซอฟต์แวร์ภายใต้ GNU AGPL-3.0 เช่นเดียวกับ GRKit",
     "1102.4": "คู่มือฉบับเต็มที่ grku.app/docs อธิบายทุกการตั้งค่าเป็นขั้นตอนง่ายๆ พร้อมภาพหน้าจอกล้องจริง เช็กเวอร์ชันเฟิร์มแวร์ และวิธีแก้ปัญหาเวลาเกิดข้อผิดพลาด แถมส่งรูปหน้าจอกล้องให้ผู้ช่วยดูได้ด้วยว่าจะต้องทำยังไงต่อ",
     "1102.1": "พบกับผู้ช่วย GRKU แตะกล้องตัวเล็กที่มุมขวาล่างของหน้าไหนก็ได้ แล้วถามเรื่องการติดตั้ง GRKU รุ่น GR ของคุณ ฟิล์มลุค หรือการถ่ายภาพ ผู้ช่วยจะตอบตามภาษาของคุณ แนะนำฟิล์มลุคให้ลองกับรูปของคุณเอง และส่งลิงก์ไปยังขั้นตอนที่ใช่ ส่วนคนที่มี GRKU Plus จะคุยได้ลึกขึ้นและได้คำตอบละเอียดกว่าเดิม",
     "1102.2": "ค้นหาฟิล์มลุคได้ฉลาดขึ้น เข้าใจทั้งชื่อภาษาไทยและชื่ออื่น ๆ อย่าง ฟูจิ โกดัก พอร์ตร้า ขาวดำ b&w… พิมพ์ผิดนิดหน่อยก็ยังหาเจอ และช่วยแนะนำฟิล์มลุคที่ใกล้เคียงให้เวลาไม่เจอผลลัพธ์",

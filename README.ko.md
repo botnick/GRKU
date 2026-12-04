@@ -8,7 +8,7 @@
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-red.svg)](LICENSE)
 [![grku.app](https://img.shields.io/badge/site-grku.app-d94135)](https://grku.app)
 
-GRKU는 태국의 GR 사용자를 우선으로, 이어서 전 세계 사용자를 위해 [BOTNICK](https://github.com/botnick)이 제작한 독립 프로젝트입니다. 실제 필름 박스 아이콘이 포함된 152개 필름 룩 라이브러리, 레시피, 추가 모듈, 원샷 시작, 카드 쓰기와 추가 룩 판매를 지원하는 웹, 태국어 음성, 자체 릴리스 파이프라인을 갖추고 있습니다. 사용 설명서는 [grku.app/docs](https://grku.app/docs/)에서 확인할 수 있습니다.
+GRKU는 태국의 GR 사용자를 우선으로, 이어서 전 세계 사용자를 위해 [BOTNICK](https://github.com/botnick)이 제작한 독립 프로젝트입니다. 실제 필름 박스 아이콘이 포함된 155개 필름 룩 라이브러리, 레시피, 추가 모듈, 원샷 시작, 카드 쓰기와 추가 룩 판매를 지원하는 웹, 태국어 음성, 자체 릴리스 파이프라인을 갖추고 있습니다. 사용 설명서는 [grku.app/docs](https://grku.app/docs/)에서 확인할 수 있습니다.
 
 <p>
   <img src="resources/images/grku-root.jpg" alt="ADJ 메뉴의 GRKU 페이지" width="49%">
@@ -21,18 +21,19 @@ GRKU는 태국의 GR 사용자를 우선으로, 이어서 전 세계 사용자�
 
 촬영 중 ADJ 레버를 누르고 여섯 번째 항목인 GRKU를 선택합니다. GRKU의 모든 기능은 여기에 있으며, MENU의 GRKU 섹션에도 있습니다. 카메라를 껐다 켠 후에도 ADJ는 이전에 머물렀던 항목의 GRKU에서 다시 열립니다.
 
-- **Film Look**: 실제 필름의 152가지 룩으로, 한 번에 50가지가 카드에 들어갑니다. Kodak, Fujifilm, Ilford, CineStill, Lomography, Polaroid, Agfa, Harman, Rollei와 함께 GR II의 Positive Film을 본뜬 GRKU 고유의 룩인 GR II Positive (GRKU), 그리고 Provia와 Classic Chrome부터 Acros까지 무료로 제공되는 FUJIFILM 카메라의 10가지 필름 시뮬레이션이 있습니다. 각 룩에는 실제 상자의 색상으로 된 필름 상자 아이콘이 있습니다. Fn 버튼으로 룩을 조절할 수 있으며, 사이트에서 직접 만든 LUT를 가져올 수도 있습니다.
-- **Recipes**: 카메라의 전체 룩을 이름으로 저장하거나 사이트에서 인기 있는 레시피를 가져온 다음, Film Look 또는 Image Control, 그레인, 글로우, 화이트 밸런스, 보정 및 노출을 한 번에 전환할 수 있으며 실행 취소도 지원합니다.
-- **Framing**: XPan, 2.35:1, 16:9, 4:3, 5:4, 7:6, 1:1, 3:4로, JPEG 사진을 크롭하거나 프레임 라인으로만 표시합니다. **Crop**: 35, 40, 50 또는 70 mm를 라이브 뷰와 함께 제공합니다.
+- **Film Look**: 실제 필름의 155가지 룩으로, 한 번에 50가지가 카드에 들어갑니다. Kodak, Fujifilm, Ilford, CineStill, Lomography, Polaroid, Agfa, Harman, Rollei와 함께 GR II의 Positive Film을 본뜬 GRKU 고유의 룩인 GR II Positive (GRKU), 그리고 Provia와 Classic Chrome부터 Acros까지 무료로 제공되는 FUJIFILM 카메라의 10가지 필름 시뮬레이션이 있습니다. 각 룩에는 실제 상자의 색상으로 된 필름 상자 아이콘이 있습니다. Fn 버튼으로 룩을 조절할 수 있으며, 사이트에서 직접 만든 LUT를 가져올 수도 있습니다. **Partial Color**는 흑백 룩에서 한 가지 색상(빨간색부터 보라색까지)을 유지하며, **Follow Film**은 해당 룩의 필름에 맞춰 Grain과 Halation을 설정합니다.
+- **Recipes**: 카메라의 전체 룩을 이름으로 저장하거나 사이트에서 인기 있는 레시피를 가져온 다음, Film Look 또는 Image Control, 그레인, 글로우, 화이트 밸런스, 보정 및 노출을 한 번에 전환할 수 있으며 실행 취소도 지원합니다. 목록 맨 위의 **Off**는 카메라를 다시 Standard로 되돌립니다.
+- **Framing**: XPan, 2.35:1, 16:9, 4:3, 5:4, 7:6, 1:1, 또는 3:4로, JPEG 사진을 크롭하거나 프레임 라인으로만 표시합니다. **Crop**: 35, 40, 50 또는 70 mm(GR IIIx에서는 50~100 mm)로, 라이브 뷰에 크롭, 프레임 라인으로만 표시, 또는 Crop + Frame으로 표시됩니다.
 - **Guides**: 삼등분, 중앙, 황금비, 대각선, 황금 나선, 다이내믹 시머트리.
 - **Date Imprint**: 클래식, GR1s 도트 매트릭스, 또는 GR II 스타일로 사진에 날짜를 인쇄합니다.
-- **Glow**: 조명과 하이라이트 주변의 Bloom, 영화 필름 색상의 적주황색 후광인 Halation.
+- **Glow**: 조명과 하이라이트 주변의 Bloom, 영화 필름 색상(빨간색, 주황색, 금색, 흰색 또는 주홍색)의 후광인 Halation을 Extra Weak부터 Strong까지 제공합니다.
 - **Light Leak**: 비네트, 먼지와 머리카락, 라이트 리크, 스크래치, 또는 Faded, Dusty, Leaky, Expired 프리셋. 매 촬영마다 다르게 나타납니다.
-- **Diffusion**: 1/8, 1/4, 1/2 강도의 Black Pro-Mist 필터, 섀도 위의 Black Mist 베일, 점 광원의 아나모픽 스트릭. 또한 단독으로 사용할 수 있는 필름 부드러움(약, 중, 강)은 필름 스캔 특유의 은은한 부드러움을 표현합니다.
-- **그레인**: 4단계 강도와 4단계 크기. 카메라 기본 표현 또는 필름형(인화지 위 컬러 네거티브 그레인, Andrea Volpato의 [spektrafilm](https://github.com/andreavolpato/spektrafilm) 그레인 모델 기반, piratenpanda 제작).
-- **Border**: 사진 전체에 얇게, 넓게 또는 인스턴트 스타일의 흰색/검은색 테두리를 적용합니다. 원본 픽셀을 그대로 유지한 채 테두리만큼 JPEG 크기가 확장됩니다.
-- **Enable at Start**: 전원을 켤 때마다 GRKU를 켜짐, 꺼짐, 또는 마지막 상태 그대로 유지.
-- **Distance Unit**: MENU의 GRKU Settings에서 스냅 초점 거리 및 수동 초점 눈금을 미터(m) 또는 피트(ft)로 설정할 수 있습니다.
+- **Diffusion**: 1/8, 1/4 또는 1/2 강도의 Black Pro-Mist 필터, 섀도 위의 Black Mist 베일, 점 광원의 아나모픽 스트릭, 그리고 단독으로 사용할 수 있는 Film Softness(Low, Medium, High)는 필름 스캔 특유의 은은한 부드러움을 표현합니다.
+- **그레인**: 4단계 강도와 4단계 크기. 카메라 기본 표현 또는 필름형(인화지 위 컬러 네거티브 그레인, Andrea Volpato의 [spektrafilm](https://github.com/andreavolpato/spektrafilm) 그레인 모델 기반, piratenpanda 제작)으로, 인화물 또는 슬라이드 필름의 톤을 제공합니다.
+- **Border**: 사진 전체에 Thin, Wide 또는 Instant 스타일의 흰색 또는 검은색 테두리를 적용합니다. 테두리만큼 JPEG 크기가 확장되며 사진의 모든 픽셀이 그대로 유지됩니다.
+- **Enable at Start**: 전원을 켤 때마다 GRKU를 켜짐, 꺼짐, 또는 마지막 상태 그대로 유지합니다.
+- **Distance Unit**: MENU의 GRKU Settings에서 Snap 초점 거리 및 수동 초점 눈금을 미터(m) 또는 피트(ft)로 설정할 수 있습니다.
+- **사용자 언어로 표시되는 메뉴**: GRKU는 카메라의 언어를 따릅니다: 태국어, 영어, 중국어, 일본어, 한국어, 스페인어.
 
 GRKU는 전원을 켠 후 약 9초 후에 나타납니다(설치 후 첫 시작 시에는 더 오래 걸립니다). 그 전까지 카메라는 원래 상태로 작동합니다. 설정한 모든 내용은 카드의 `GRKU` 폴더에 유지됩니다.
 
@@ -85,7 +86,7 @@ grku package --build build/runtime --camera gr4 --effects build/effects-default 
 grku verify dist/GRKU-gr4.zip
 ```
 
-`build/effects`에는 152개의 룩이 모두 들어갑니다. 패키지에는 최대 50개까지만 담을 수 있으므로 `python3 -I scripts/defaults.py build/effects build/effects-default`로 `effects/defaults.txt`의 40개를 고릅니다. 패키지에는 모듈을 10개까지 담을 수 있으므로 하나를 제외해야 합니다(릴리스에서는 Border를 제외합니다). GR III의 경우 각 펌웨어의 `fwdc239b.bin`에서 `gr3-2.10`과 `gr3-2.21`을 빌드하고, `--camera gr3` 및 각각에 대한 `--build`로 패키징합니다. GR IV 패키지는 `gr4-1.11`, `gr4-1.20`, `gr4-1.21`을 받습니다. 그런 다음 `python3 -I scripts/card.py write dist/GRKU-gr4.zip`을 실행하면 카드 리더기에 있는 카드에 패키지가 기록됩니다.
+`build/effects`에는 155개의 룩이 모두 들어갑니다. 패키지에는 최대 50개까지만 담을 수 있으므로 `python3 -I scripts/defaults.py build/effects build/effects-default`로 `effects/defaults.txt`의 40개를 고릅니다. 패키지에는 모듈을 10개까지 담을 수 있으므로 하나를 제외해야 합니다(릴리스에서는 Border를 제외합니다). GR III의 경우 각 펌웨어의 `fwdc239b.bin`에서 `gr3-2.10`과 `gr3-2.21`을 빌드하고, `--camera gr3` 및 각각에 대한 `--build`로 패키징합니다. GR IV 패키지는 `gr4-1.11`, `gr4-1.20`, `gr4-1.21`을 받습니다. 그런 다음 `python3 -I scripts/card.py write dist/GRKU-gr4.zip`을 실행하면 카드 리더기에 있는 카드에 패키지가 기록됩니다.
 
 ## 기여하기
 

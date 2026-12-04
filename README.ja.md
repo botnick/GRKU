@@ -8,7 +8,7 @@
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-red.svg)](LICENSE)
 [![grku.app](https://img.shields.io/badge/site-grku.app-d94135)](https://grku.app)
 
-GRKUは[BOTNICK](https://github.com/botnick)が手がける独立プロジェクトです。まずタイのGRユーザー向けに作られ、その後ほかの地域のユーザーにも広げられました。152種類のフィルムルックと実物のフィルム箱アイコンを備えたライブラリ、レシピ、追加モジュール、ワンショット起動、カード書き込みと追加ルック販売を行うサイト、タイ語音声、独自のリリース基盤を備えています。ユーザーマニュアルは[grku.app/docs](https://grku.app/docs/)にあります。
+GRKU は [BOTNICK](https://github.com/botnick) が手がける独立プロジェクトです。まずタイの GR ユーザー向けに作られ、その後ほかの地域のユーザーにも広げられました。155 種類のフィルムルックと実物のフィルム箱アイコンを備えたライブラリ、レシピ、追加モジュール、ワンショット起動、カード書き込みと追加ルック販売を行うサイト、タイ語音声、独自のリリース基盤を備えています。ユーザーマニュアルは [grku.app/docs](https://grku.app/docs/) にあります。
 
 <p>
   <img src="resources/images/grku-root.jpg" alt="ADJ メニューの GRKU ページ" width="49%">
@@ -21,18 +21,19 @@ GRKUは[BOTNICK](https://github.com/botnick)が手がける独立プロジェク
 
 撮影中に ADJ レバーを押し、6 番目の項目「GRKU」を選びます。GRKU のすべての機能はそこにあり、MENU の GRKU セクションにもあります。カメラの電源を切った後でも、ADJ は前回離れた行の GRKU の位置で再び開きます。
 
-- **フィルムルック**：実在するフィルムの 152 種類のルックで、カードには一度に 50 種類を保存できます。Kodak、Fujifilm、Ilford、CineStill、Lomography、Polaroid、Agfa、Harman、Rollei に加え、GR II のポジフィルムを再現した GRKU 独自の GR II Positive (GRKU)、そして無料で利用できる Provia や Classic Chrome から Acros までの FUJIFILM カメラの 10 種類のフィルムシミュレーションも収録しています。各ルックには実物のパッケージの色を模したフィルム箱のアイコンが付いています。Fn でルックを微調整でき、サイトから手持ちの LUT を読み込むこともできます。
-- **レシピ**：カメラ全体のルックに名前を付けて保存したり、サイトから人気のレシピを取り込んだりして、フィルムルックまたは Image Control、粒状感、グロー、ホワイトバランス、補正、露出をアンドゥ付きで一度に切り替えます。
-- **フレーミング**：XPan、2.35:1、16:9、4:3、5:4、7:6、1:1、3:4。JPEG の切り抜きまたは構図枠線のみで表示します。**クロップ**：35、40、50、70 mm をライブビューで確認できます。
+- **フィルムルック**：実在するフィルムの 155 種類のルックで、カードには一度に 50 種類を保存できます。Kodak、Fujifilm、Ilford、CineStill、Lomography、Polaroid、Agfa、Harman、Rollei に加え、GR II のポジフィルムを再現した GRKU 独自の GR II Positive (GRKU)、そして無料で利用できる Provia や Classic Chrome から Acros までの FUJIFILM カメラの 10 種類のフィルムシミュレーションも収録しています。各ルックには実物のパッケージの色を模したフィルム箱のアイコンが付いています。Fn でルックを微調整でき、サイトから手持ちの LUT を読み込むこともできます。**Partial Color** はモノクロルックにおいて 1 つの色（赤から紫）を残し、**Follow Film** はそのルックのフィルムに合わせて Grain と Halation を設定します。
+- **レシピ**：カメラ全体のルックに名前を付けて保存したり、サイトから人気のレシピを取り込んだりして、フィルムルックまたは Image Control、粒状感、グロー、ホワイトバランス、補正、露出をアンドゥ付きで一度に切り替えます。リストの先頭にある **Off** で、カメラを Standard に戻します。
+- **フレーミング**：XPan、2.35:1、16:9、4:3、5:4、7:6、1:1、または 3:4。JPEG の切り抜きまたは構図枠線のみで表示します。**クロップ**：35、40、50、70 mm（GR IIIx では 50〜100 mm）を、切り抜き、構図枠線のみ、または Crop + Frame としてライブビューで確認できます。
 - **構図ガイド**：9 分割、画面中央、黄金比、対角線、黄金螺旋、ダイナミックシンメトリー。
 - **日付写し込み**：クラシック、GR1s のドットマトリクス、GR II の書体で写真に日付を入れます。
-- **グロー**：ライトやハイライトの周囲に広がるブルーム、映画用フィルムのような赤橙色のにじみを加えるハレーション。
+- **グロー**：ライトやハイライトの周囲に広がるブルーム、映画用フィルムの色（赤、オレンジ、ゴールド、白、スカーレット）によるハレーション（Extra Weak から Strong まで）。
 - **光漏れ**：ビネット、ホコリや毛、光漏れ、傷のほか、Faded、Dusty、Leaky、Expired のプリセット。1 枚ごとに現れ方が変わります。
-- **ディフュージョン**：Black Pro-Mist フィルターの 1/8、1/4、1/2、シャドウ部を覆う Black Mist のベール、点光源からのアナモルフィックレンズのような光条。また、単独で使えるフィルムソフトネス（弱・中・強）は、フィルムスキャンのような自然な柔らかさを加えます。
-- **粒状感**：強さ4段階、サイズ4段階。カメラ描画または印画紙上のカラーネガの粒状感を再現するFilm-like（Andrea Volpatoによる[spektrafilm](https://github.com/andreavolpato/spektrafilm)の粒状モデルに基づく。piratenpanda作）。
-- **Border**: 写真の周囲に白または黒の枠線（細め、太め、インスタント）を追加します。JPEG画像が枠線分拡大され、元の画素はすべて保持されます。
+- **ディフュージョン**：Black Pro-Mist フィルターの 1/8、1/4、1/2、シャドウ部を覆う Black Mist のベール、点光源からのアナモルフィックレンズのような光条。また、単独で使える Film Softness（Low、Medium、High）は、フィルムスキャンのような自然な柔らかさを加えます。
+- **粒状感**：強さ 4 段階、サイズ 4 段階。カメラ描画、またはプリントやポジフィルムの階調を持つ印画紙上のカラーネガの粒状感を再現する Film-like（Andrea Volpato による [spektrafilm](https://github.com/andreavolpato/spektrafilm) の粒状モデルに基づく。piratenpanda 作）。
+- **Border**：写真全体の周囲に白または黒の枠線（Thin、Wide、または Instant）を追加します。枠線分だけ JPEG 画像が拡大され、写真のすべての画素が保持されます。
 - **起動時の有効化**：電源を入れるたびに、GRKU をオン、オフ、または前回の状態のままにします。
-- **Distance Unit**: スナップ撮影距離およびマニュアルフォーカスの距離目盛の単位（メートル／フィート）をMENU内の「GRKU Settings」で切り替えます。
+- **Distance Unit**：スナップ撮影距離およびマニュアルフォーカスの距離目盛の単位（メートルまたはフィート）を、MENU の「GRKU Settings」で切り替えます。
+- **お使いの言語のメニュー**：GRKU はカメラの言語（タイ語、英語、中国語、日本語、韓国語、スペイン語）に追従します。
 
 GRKU の表示には、電源を入れてから約 9 秒かかります（インストール後の最初の起動ではもう少しかかります）。それまではカメラ本来の設定で動作します。設定した内容はすべてカードの `GRKU` フォルダーに保存されます。
 
@@ -85,7 +86,7 @@ grku package --build build/runtime --camera gr4 --effects build/effects-default 
 grku verify dist/GRKU-gr4.zip
 ```
 
-`build/effects` には 152 種類すべてのルックが入ります。パッケージには最大 50 種類しか入らないため、`python3 -I scripts/defaults.py build/effects build/effects-default` で `effects/defaults.txt` の 40 種類を選びます。パッケージには 10 個のモジュールを収録できるため、1 つを除外します（リリース版では Border を除外しています）。GR III の場合は、それぞれのファームウェアの `fwdc239b.bin` から `gr3-2.10` と `gr3-2.21` をビルドし、`--camera gr3` とそれぞれに対する `--build` を指定してパッケージします。GR IV のパッケージには `gr4-1.11`、`gr4-1.20`、`gr4-1.21` を含めます。その後、`python3 -I scripts/card.py write dist/GRKU-gr4.zip` でリーダーに入れたカードへパッケージを書き込みます。
+`build/effects` には 155 種類すべてのルックが入ります。パッケージには最大 50 種類しか入らないため、`python3 -I scripts/defaults.py build/effects build/effects-default` で `effects/defaults.txt` の 40 種類を選びます。パッケージには 10 個のモジュールを収録できるため、1 つを除外します（リリース版では Border を除外しています）。GR III の場合は、それぞれのファームウェアの `fwdc239b.bin` から `gr3-2.10` と `gr3-2.21` をビルドし、`--camera gr3` とそれぞれに対する `--build` を指定してパッケージします。GR IV のパッケージには `gr4-1.11`、`gr4-1.20`、`gr4-1.21` を含めます。その後、`python3 -I scripts/card.py write dist/GRKU-gr4.zip` でリーダーに入れたカードへパッケージを書き込みます。
 
 ## 貢献
 
@@ -99,7 +100,7 @@ grku verify dist/GRKU-gr4.zip
 - [エフェクト](effects/README.md)、[LUT の出典](docs/lut-sources.md)、[2026 年の人気フィルム](docs/popular-films-2026.md)
 - [ウェブサイト](web/README.md)、[ブランド](docs/brand.md)、[プロダクトノート](docs/PRODUCT.md)
 - [ロードマップ](docs/roadmap.md)、[コミュニティアンケート](docs/community-survey.md)、[引き継ぎノート](HANDOFF.md)
-- [リリース手順](docs/releasing.md)およびgrku.appの[ユーザーマニュアル](https://grku.app/docs/)
+- [リリース手順](docs/releasing.md)および grku.app の[ユーザーマニュアル](https://grku.app/docs/)
 
 ## ライセンス
 

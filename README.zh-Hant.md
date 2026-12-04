@@ -8,7 +8,7 @@
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-red.svg)](LICENSE)
 [![grku.app](https://img.shields.io/badge/site-grku.app-d94135)](https://grku.app)
 
-GRKU 是由 [BOTNICK](https://github.com/botnick) 開發的獨立專案，優先為泰國的 GR 使用者打造，接著推向其他地區：內建 152 款底片風格的風格庫（附真實片盒圖示）、配方、更多模組、一鍵啟動、可寫入記憶卡並販售額外風格的網站、泰語語音，以及專屬的發佈流程。使用手冊位於 [grku.app/docs](https://grku.app/docs/)。
+GRKU 是由 [BOTNICK](https://github.com/botnick) 開發的獨立專案，優先為泰國的 GR 使用者打造，接著推向其他地區：內建 155 款底片風格的風格庫（附真實片盒圖示）、配方、更多模組、一鍵啟動、可寫入記憶卡並販售額外風格的網站、泰語語音，以及專屬的發佈流程。使用手冊位於 [grku.app/docs](https://grku.app/docs/)。
 
 <p>
   <img src="resources/images/grku-root.jpg" alt="ADJ 選單中的 GRKU 頁面" width="49%">
@@ -21,18 +21,19 @@ GRKU 是由 [BOTNICK](https://github.com/botnick) 開發的獨立專案，優先
 
 拍攝時按下 ADJ 撥桿，選擇第 6 項 GRKU。GRKU 的所有功能都在這裡，以及 MENU 中的 GRKU 小節。ADJ 會再次開啟在 GRKU 上，並停留在你離開時的那一行，即使關機後也是如此。
 
-- **Film Look**：152 種真實底片風格，記憶卡中一次可存放 50 種。Kodak、Fujifilm、Ilford、CineStill、Lomography、Polaroid、Agfa、Harman 與 Rollei，再加上 GRKU 仿照 GR II 正片風格自製的 GR II Positive (GRKU) 風格，以及 FUJIFILM 相機的十種免費底片模擬，從 Provia、Classic Chrome 到 Acros。每種風格都有採用真實底片盒配色的底片盒圖示。按下 Fn 可微調風格；也可以在網站上匯入自己的 LUT。
-- **Recipes**：將整套相機風格命名儲存，或從網站載入熱門配方，即可一次切換 Film Look 或 Image Control、顆粒、光暈、白平衡、校正與曝光，並支援還原。
-- **Framing**：XPan、2.35:1、16:9、4:3、5:4、7:6、1:1 或 3:4，可裁切 JPEG，也可僅顯示框線。**Crop**：35、40、50 或 70 mm，具備即時預覽。
+- **Film Look**：155 款真實底片風格，記憶卡中一次可存放 50 種。Kodak、Fujifilm、Ilford、CineStill、Lomography、Polaroid、Agfa、Harman 與 Rollei，再加上 GRKU 仿照 GR II 正片風格自製的 GR II Positive (GRKU) 風格，以及 FUJIFILM 相機的十種免費底片模擬，從 Provia、Classic Chrome 到 Acros。每種風格都有採用真實底片盒配色的底片盒圖示。按下 Fn 可微調風格；也可以在網站上匯入自己的 LUT。**Partial Color** 可在黑白風格中保留單一色彩（紅色至紫色），**Follow Film** 則會根據該風格所屬的底片設定顆粒與光暈。
+- **Recipes**：將整套相機風格命名儲存，或從網站載入熱門配方，即可一次切換 Film Look 或 Image Control、顆粒、光暈、白平衡、校正與曝光，並支援還原。清單頂端的 **Off** 可將相機恢復為 Standard。
+- **Framing**：XPan、2.35:1、16:9、4:3、5:4、7:6、1:1 或 3:4，可裁切 JPEG，也可僅顯示框線。**Crop**：35、40、50 或 70 mm（GR IIIx 為 50 至 100 mm），在即時取景中顯示，可設為裁切、僅顯示框線，或裁切加框線（Crop + Frame）。
 - **Guides**：三分法、中心、黃金分割、對角線、黃金螺旋、動態對稱。
 - **Date Imprint**：在照片上印日期，有經典、GR1s 點陣或 GR II 三種樣式。
-- **Glow**：柔光讓燈光和高光向周圍擴散，底片光暈則呈現電影底片配色的橙紅色光暈。
+- **Glow**：Bloom 讓燈光與高光向周圍擴散，Halation 呈現電影底片配色的光暈（紅、橙、金、白或緋紅），強度從 Extra Weak 到 Strong。
 - **Light Leak**：暗角、灰塵與毛髮、漏光、刮痕，或褪色、蒙塵、漏光、過期等預設。每張照片的效果分布都不同。
 - **Diffusion**：1/8、1/4 或 1/2 強度的 Black Pro-Mist 濾鏡、陰影處覆上 Black Mist 薄紗感，以及點光源的變形鏡頭光條；也可單獨使用底片柔和度（弱、中、強），呈現底片掃描時的柔和質感。
-- **顆粒（Grain）**：四種強度、四種尺寸，可選擇相機原生繪製或「類底片（Film-like）」：呈現彩色負片印在相紙上的顆粒感，採用 Andrea Volpato 開發的 [spektrafilm](https://github.com/andreavolpato/spektrafilm) 顆粒模型（由 piratenpanda 貢獻）。
+- **Grain**：四種強度、四種尺寸，可選擇相機原生繪製或「類底片（Film-like）」：呈現彩色負片印在相紙上的顆粒感，採用 Andrea Volpato 開發的 [spektrafilm](https://github.com/andreavolpato/spektrafilm) 顆粒模型（由 piratenpanda 貢獻），並帶有相紙印相或正片底片的調性。
 - **Border**：為整張照片加上「細」、「粗」或「拍立得」風格的黑白邊框。JPEG 尺寸會隨邊框向外擴展，完整保留照片的所有像素。
 - **Enable at Start**：每次開機時將 GRKU 設為開啟、關閉或維持關機前的狀態。
-- **Distance Unit**：可在 MENU 的 GRKU Settings 中，將快拍對焦距離與手動對焦尺標切換為公尺或英呎。
+- **Distance Unit**：可在 MENU 的 GRKU Settings 中，將 Snap 對焦距離與手動對焦尺標切換為公尺或英呎。
+- **以您的語言顯示選單**：GRKU 會跟隨相機的語言設定：泰文、英文、中文、日文、韓文與西班牙文。
 
 開機後 GRKU 需要約 9 秒載入（安裝後的第一次開機會更久）。在這之前相機保持原本的狀態。所有設定都會保留在記憶卡的 `GRKU` 資料夾中。
 
@@ -85,7 +86,7 @@ grku package --build build/runtime --camera gr4 --effects build/effects-default 
 grku verify dist/GRKU-gr4.zip
 ```
 
-`build/effects` 包含全部 152 種風格；一個安裝包最多只能放入 50 種，因此用 `python3 -I scripts/defaults.py build/effects build/effects-default` 選出 `effects/defaults.txt` 的 40 種。一個安裝包可容納十個模組，因此請略過一個（正式發布版略過了 Border）。GR III 請分別從其韌體的 `fwdc239b.bin` 建置 `gr3-2.10` 與 `gr3-2.21`，並以 `--camera gr3` 以及為各版本加上 `--build` 來打包；GR IV 安裝包則納入 `gr4-1.11`、`gr4-1.20` 與 `gr4-1.21`。接著以 `python3 -I scripts/card.py write dist/GRKU-gr4.zip` 將安裝包寫入讀卡機中的記憶卡。
+`build/effects` 包含全部 155 種風格；一個安裝包最多只能放入 50 種，因此用 `python3 -I scripts/defaults.py build/effects build/effects-default` 選出 `effects/defaults.txt` 的 40 種。一個安裝包可容納十個模組，因此請略過一個（正式發布版略過了 Border）。GR III 請分別從其韌體的 `fwdc239b.bin` 建置 `gr3-2.10` 與 `gr3-2.21`，並以 `--camera gr3` 以及為各版本加上 `--build` 來打包；GR IV 安裝包則納入 `gr4-1.11`、`gr4-1.20` 與 `gr4-1.21`。接著以 `python3 -I scripts/card.py write dist/GRKU-gr4.zip` 將安裝包寫入讀卡機中的記憶卡。
 
 ## 參與貢獻
 
