@@ -10,7 +10,7 @@ In Chrome or Edge on a computer, [grku.app](https://grku.app/) can write GRKU to
 
 1. Turn the camera off.
 2. Copy the contents of `SD_ROOT`, not the folder itself, to the root of the SD card. The card root then has the `SCRIPT` folder.
-3. Insert the card. Hold MENU while you turn the camera on. Wait until the camera turns itself off.
+3. Insert the card. First time on this camera only: hold MENU while you turn the camera on, and wait until the camera turns itself off. If GRKU or GRKit ran on this camera before, SD scripts are already on: skip this step, and do not worry if holding MENU does nothing.
 4. Turn the camera on normally.
 
 ![SD_ROOT → SD CARD: SCRIPT, DEVELOP.MOD, 00078350.588](images/card.png)
@@ -25,7 +25,7 @@ After the installation, you can remove `00078350.588` and `DEVELOP.MOD` from the
 
 ## Use
 
-A few seconds after power-on, the shooting screen shows **GRKU** at the top: GRKU has loaded. The first start after an install or update takes longer. Photos taken before GRKU has loaded have no GRKU effects. In shooting mode, press the ADJ lever and select the sixth entry, GRKU.
+A few seconds after power-on, the shooting screen shows **GRKU** at the top: GRKU has loaded. The first start after an install or update takes longer, often 15 to 20 seconds and up to about a minute: do not turn the camera off until **GRKU** shows. Photos taken before GRKU has loaded have no GRKU effects. In shooting mode, press the ADJ lever and select the sixth entry, GRKU.
 
 ![The GRKU page lists the modules and shows the current effect.](images/grku-root.jpg)
 

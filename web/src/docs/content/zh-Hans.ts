@@ -343,6 +343,23 @@ export const zhHans: DocsContent = {
       "keywords": "设置 安装 SD卡 SD 卡 chrome edge zip sd_root modeset mode set command menu 首次启动",
       "blocks": [
         {
+          "kind": "flow",
+          "steps": [
+            {
+              "see": "首次在此相机上使用 GRKU 或 GRKit。",
+              "then": "向存储卡写入文件，然后执行一次[首次启动](doc:install#first-start)：按住 {{MENU}} 键并开启相机电源。"
+            },
+            {
+              "see": "此相机已运行过 GRKU 或 GRKit，当前正在更新，或使用的是全新/已格式化的存储卡。",
+              "then": "向存储卡写入文件并照常开启相机。请勿按住 {{MENU}} 键：SD 脚本已启用。请参阅[更新](doc:update)。"
+            },
+            {
+              "see": "从 GRKit 升级，且存储卡上存有 `GRKIT` 文件夹。",
+              "then": "通过本网站向存储卡写入文件：系统会将您的设置和色彩风格迁移至 `GRKU`。请参阅[从 GRKit 升级](doc:update#from-grkit)。"
+            }
+          ]
+        },
+        {
           "kind": "h2",
           "id": "write",
           "text": "从网站写入存储卡"
@@ -435,6 +452,12 @@ export const zhHans: DocsContent = {
           "text": "只需设置一次。相机会记住此设置，换卡也无需重设，日后更新也不用再做。"
         },
         {
+          "kind": "note",
+          "tone": "tip",
+          "title": "已在此相机上执行过此操作？",
+          "text": "跳过此步骤：照常开启相机即可。格式化或重新写入的存储卡也无需执行此步骤。若插入此类存储卡并按住 {{MENU}} 键且相机无反应，属于正常现象：存储卡中没有 ModeSet 文件，且 SD 脚本已启用。"
+        },
+        {
           "kind": "art",
           "art": "insert",
           "alt": "将存储卡插入相机的卡槽。"
@@ -445,7 +468,7 @@ export const zhHans: DocsContent = {
             "关闭相机并插入存储卡。",
             "按住 {{MENU}} 并按下电源键。",
             "屏幕显示**Mode Set Command**，随后显示**Script - 启用**和**Complete**。相机会自动关机。",
-            "像平时一样打开相机。等屏幕上方出现 **GRKU**。通常需要大约 8 到 10 秒。安装后的首次启动最多可能需要大约一分钟。"
+            "照常开启相机。等待屏幕顶部显示 **GRKU**。通常需要约 8 到 10 秒。写入存储卡后的首次启动需要更长时间，通常为 15 到 20 秒，最长约 1 分钟，因为 GRKU 需要读取一次新文件。"
           ]
         },
         {
@@ -505,6 +528,10 @@ export const zhHans: DocsContent = {
         {
           "kind": "p",
           "text": "GRKU 加载前拍摄的照片不会带有 GRKU 效果。有关各种操作方式，请参阅 [ADJ 和 MENU](doc:controls)。"
+        },
+        {
+          "kind": "p",
+          "text": "若要查看存储卡中的版本，请打开 MENU，自定义 (C)，GRKU：末尾的**关于 GRKU** 会显示版本号（例如 1.14.0）。"
         }
       ]
     },
@@ -719,6 +746,31 @@ export const zhHans: DocsContent = {
       "keywords": "更新 升级 新版本 卸载 移除 删除 存储卡 脚本 关闭 格式化 备份 update upgrade new version uninstall remove delete sd scripts off format card backup",
       "blocks": [
         {
+          "kind": "p",
+          "text": "本网站始终安装最新版 GRKU。更新后，MENU 中的**关于 GRKU** 将显示新版本。无论之前为何版本，`GRKU` 文件夹中的设置、配方和色彩风格均会保留。"
+        },
+        {
+          "kind": "table",
+          "head": [
+            "当前状态",
+            "What to do"
+          ],
+          "rows": [
+            [
+              "GRKU 1.13.0 或更早版本",
+              "通过本网站或下方 GRKU.zip 更新。请勿按住 {{MENU}} 键。"
+            ],
+            [
+              "GRKit（任意版本）",
+              "通过本网站更新：系统会将 `GRKIT` 文件夹迁移至 `GRKU`。请参阅[从 GRKit 升级](doc:update#from-grkit)。"
+            ],
+            [
+              "尚未安装 GRKU",
+              "[安装 GRKU](doc:install)。"
+            ]
+          ]
+        },
+        {
           "kind": "h2",
           "id": "update-site",
           "text": "从网站更新"
@@ -755,6 +807,19 @@ export const zhHans: DocsContent = {
           ]
         },
         {
+          "kind": "p",
+          "text": "更新后的首次启动需要更长时间，通常为 15 到 20 秒，最长约 1 分钟。在显示 **GRKU** 之前，请勿关闭相机电源。"
+        },
+        {
+          "kind": "h2",
+          "id": "from-grkit",
+          "text": "从 GRKit 升级"
+        },
+        {
+          "kind": "p",
+          "text": "GRKU 源自 GRKit，可读取其设置与外观。通过本网站写入存储卡：程序会将 `GRKIT` 文件夹复制为 `GRKU`，并删除旧的 `SCRIPT/GRKIT` 文件夹。若使用 GRKU.zip，请在首次开机前自行将存储卡内的 `GRKIT` 文件夹重命名为 `GRKU`，并删除 `SCRIPT/GRKIT`。SD 脚本已处于开启状态：请勿按住 {{MENU}}。"
+        },
+        {
           "kind": "h2",
           "id": "uninstall",
           "text": "卸载 GRKU"
@@ -787,7 +852,7 @@ export const zhHans: DocsContent = {
         },
         {
           "kind": "p",
-          "text": "格式化会删除 GRKU 及其设置。先将你的照片和 `GRKU` 文件夹复制到电脑。格式化后，重新安装 GRKU，然后将 `GRKU` 文件夹复制回存储卡的根目录。"
+          "text": "格式化操作会删除 GRKU 及其设置。请先将照片和 `GRKU` 文件夹备份至电脑。格式化完成后，重新安装 GRKU，再将 `GRKU` 文件夹复制回存储卡的根目录。请勿按住 {{MENU}}：相机的 SD 脚本仍保持开启。"
         }
       ]
     },
@@ -2291,7 +2356,7 @@ export const zhHans: DocsContent = {
           "steps": [
             {
               "see": "开机后屏幕顶部没有显示 **GRKU**。",
-              "then": "首次使用时请等待约一分钟。然后查看下面的检查步骤。"
+              "then": "请稍候。写入存储卡后的首次开机需要较长时间，通常为 15 至 20 秒，最长约 1 分钟。在此期间切勿关闭相机电源。随后请查看下方的检查项。"
             },
             {
               "see": "按住 {{MENU}} 时，相机显示固件更新界面。",
@@ -2299,7 +2364,7 @@ export const zhHans: DocsContent = {
             },
             {
               "see": "按住 {{MENU}} 时，没有出现 **模式设置** 界面。",
-              "then": "重新执行 [首次启动](doc:install#first-start) 步骤。"
+              "then": "若此相机之前运行过 GRKU 或 GRKit，此属正常现象：SD 脚本已开启，正常开启相机电源即可。若使用的是新相机，请检查存储卡中是否存在 ModeSet 文件，并重新执行[首次开机](doc:install#first-start)步骤。"
             },
             {
               "see": "相机在启动时卡住了。",
@@ -2595,7 +2660,16 @@ export const zhHans: DocsContent = {
         },
         {
           "kind": "p",
-          "text": "不是。只有第一次需要按住 {{MENU}}。"
+          "text": "不需要。每台相机仅在首次使用时需要按住 {{MENU}}。完成更新、更换新卡或格式化存储卡后，正常开机即可。若按住 {{MENU}} 但无任何反应，属于正常现象。"
+        },
+        {
+          "kind": "h2",
+          "id": "slow-first",
+          "text": "为什么更新后的首次开机速度较慢？"
+        },
+        {
+          "kind": "p",
+          "text": "GRKU 需要读取一次新文件，并在固件中确认定位。在 GR IV 上，首次开机约需 16 秒，此后每次开机约需 9 秒。在屏幕显示 **GRKU** 之前，切勿关闭相机电源。"
         },
         {
           "kind": "h2",

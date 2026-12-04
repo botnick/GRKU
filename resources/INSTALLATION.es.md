@@ -10,7 +10,7 @@ Desde Chrome o Edge en un ordenador, [grku.app](https://grku.app/) puede escribi
 
 1. Apaga la cámara.
 2. Copia el contenido de `SD_ROOT`, no la carpeta en sí, en la raíz de la tarjeta SD. La raíz de la tarjeta tendrá entonces la carpeta `SCRIPT`.
-3. Inserta la tarjeta. Mantén pulsado MENU mientras enciendes la cámara. Espera a que la cámara se apague sola.
+3. Inserta la tarjeta. Solo la primera vez en esta cámara: mantén pulsado MENU mientras enciendes la cámara y espera a que la cámara se apague sola. Si GRKU o GRKit se ejecutaron antes en esta cámara, los scripts SD ya están activados: omite este paso y no te preocupes si mantener pulsado MENU no hace nada.
 4. Enciende la cámara con normalidad.
 
 ![SD_ROOT → TARJETA SD: SCRIPT, DEVELOP.MOD, 00078350.588](images/card.png)
@@ -25,7 +25,7 @@ Tras la instalación, puedes borrar `00078350.588` y `DEVELOP.MOD` de la raíz d
 
 ## Uso
 
-Unos segundos después de encender la cámara, la pantalla de disparo muestra **GRKU** en la parte superior: GRKU se ha cargado. El primer arranque tras una instalación o actualización tarda más. Las fotos hechas antes de que GRKU se cargue no tienen los efectos de GRKU. En modo de disparo, pulsa la palanca ADJ y selecciona la sexta entrada, GRKU.
+Unos segundos después de encender la cámara, la pantalla de disparo muestra **GRKU** en la parte superior: GRKU se ha cargado. El primer arranque tras una instalación o actualización tarda más, a menudo de 15 a 20 segundos y hasta cerca de un minuto: no apagues la cámara hasta que se muestre **GRKU**. Las fotos hechas antes de que GRKU se cargue no tienen los efectos de GRKU. En modo de disparo, pulsa la palanca ADJ y selecciona la sexta entrada, GRKU.
 
 ![La página de GRKU muestra la lista de módulos y el efecto actual.](images/grku-root.jpg)
 
@@ -41,7 +41,7 @@ Foto: [MIKI Yoshihito](https://www.flickr.com/photos/mujitra/53311001084/), [CC 
 - **Grano:** grano de película en las fotos. Pulsa Fn para elegir el tamaño del grano.
 - **Borde:** un borde blanco o negro sobre la foto, del 3% o el 6% de su anchura, solo en fotos JPEG.
 
-Todos los ajustes están también en la sección **GRKU**, al final de la pestaña Ajustes de personalización (icono C) de MENU. Cada módulo tiene una fila. Allí puedes activar o desactivar el módulo, marcar los efectos, proporciones o estilos que ADJ muestra en **Opciones**, ponerlos en tu orden en **Orden** y fijar el orden de los módulos en **Orden de ADJ**. GRKU conserva tus ajustes al apagar la cámara.
+Todos los ajustes están también en la sección **GRKU**, al final de la pestaña Ajustes de personalización (C) de MENU. Cada módulo tiene una fila. Allí puedes activar o desactivar el módulo, marcar los efectos, proporciones o estilos que ADJ muestra en **Opciones**, ponerlos en tu orden en **Orden** y fijar el orden de los módulos en **Orden de ADJ**. GRKU conserva tus ajustes al apagar la cámara.
 
 Todas las funciones y todos los ajustes se explican paso a paso y con imágenes en el manual de GRKU: https://grku.app/en/docs/
 

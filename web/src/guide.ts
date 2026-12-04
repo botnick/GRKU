@@ -56,7 +56,7 @@ const en = {
   cameraTitle: "Start GRKU on the camera",
   /** Line under that heading. SD scripts = a setting of the camera. */
   cameraLead:
-    "Do this only the first time. It turns on SD scripts, the camera setting that lets it run GRKU from the card.",
+    "Do this only the first time on this camera. It turns on SD scripts, the camera setting that lets it run GRKU from the card. If GRKU or GRKit ran on this camera before, skip to turning it on normally.",
   /** Small note under 'Hold MENU while you turn the camera on, then wait until it turns itself off.' Mode Set Command and Complete are English texts on the camera screen, keep them in English. */
   modeSetNote:
     "The screen shows Mode Set Command and Complete. Then the camera turns off by itself.",
@@ -64,9 +64,9 @@ const en = {
   powerOn:
     "Turn the camera on normally. After a few seconds, GRKU shows at the top of the screen.",
   /** Small note under that step. */
-  firstSlow: "The first start after an install takes longer.",
+  firstSlow: "The first start after you write the card takes longer, often 15 to 20 seconds and up to about a minute. Do not turn the camera off until GRKU shows.",
   /** Highlighted note at the end of the camera steps. MENU is the camera button name. */
-  once: "You hold MENU only this first time. The setting stays on for every card, and updates do not need it.",
+  once: "You hold MENU only this first time on each camera. The setting stays on for every card, also a new or formatted one, and updates do not need it. Holding MENU on a card without the ModeSet file does nothing, and that is normal.",
   /** Heading of step 3 of the guide: using GRKU on the camera. */
   useTitle: "Use GRKU",
   /** Line under that heading. ADJ is a lever on the camera, keep ADJ. */
@@ -142,11 +142,11 @@ const th: GuideStrings = {
   start: "เริ่มติดตั้ง",
   cameraTitle: "เปิด GRKU บนกล้อง",
   cameraLead:
-    "ทำขั้นตอนนี้แค่ครั้งแรกเท่านั้น เพื่อเปิดใช้ SD scripts ซึ่งเป็นการตั้งค่ากล้องที่อนุญาตให้กล้องเรียกใช้ GRKU จากการ์ดได้",
+    "ทำขั้นตอนนี้เฉพาะครั้งแรกกับกล้องตัวนี้ เพื่อเปิดใช้งาน SD scripts ซึ่งเป็นการตั้งค่าที่ทำให้กล้องรัน GRKU จากการ์ดได้ หากกล้องตัวนี้เคยใช้ GRKU หรือ GRKit มาก่อนแล้ว ให้ข้ามไปเปิดเครื่องตามปกติได้เลย",
   modeSetNote: "หน้าจอจะแสดง Mode Set Command และ Complete จากนั้นกล้องจะปิดเอง",
   powerOn: "เปิดกล้องตามปกติ รอสักครู่ แล้ว GRKU จะปรากฏที่ด้านบนของหน้าจอ",
-  firstSlow: "การเปิดใช้งานครั้งแรกหลังติดตั้งจะใช้เวลานานกว่าปกติ",
-  once: "กด MENU แค่ครั้งแรกเท่านั้น การตั้งค่านี้จะยังคงเปิดอยู่กับการ์ดทุกใบ และไม่จำเป็นต้องทำอีกเมื่ออัปเดต",
+  firstSlow: "การเปิดเครื่องครั้งแรกหลังจากเขียนข้อมูลลงการ์ดจะใช้เวลานานกว่าปกติ มักใช้เวลา 15 ถึง 20 วินาที หรืออาจนานถึงประมาณ 1 นาที อย่าเพิ่งปิดกล้องจนกว่า GRKU จะแสดงขึ้นมา",
+  once: "กด MENU ค้างไว้เฉพาะครั้งแรกกับกล้องแต่ละตัวเท่านั้น การตั้งค่านี้จะยังคงอยู่กับทุกการ์ด รวมถึงการ์ดใหม่หรือการ์ดที่เพิ่งฟอร์แมต และการอัปเดตก็ไม่จำเป็นต้องทำขั้นตอนนี้ การกด MENU ค้างไว้กับการ์ดที่ไม่มีไฟล์ ModeSet จะไม่มีอะไรเกิดขึ้น ซึ่งถือเป็นเรื่องปกติ",
   useTitle: "ใช้งาน GRKU",
   useLead: "ระหว่างถ่ายภาพ สามารถเลือก GRKU ได้จากก้าน ADJ",
   adj: "ระหว่างถ่ายภาพ กดก้าน ADJ",
@@ -200,12 +200,12 @@ const zhHans: GuideStrings = {
   start: "开始安装",
   cameraTitle: "在相机上启动 GRKU",
   cameraLead:
-    "仅首次操作时执行此步骤。此操作会启用 SD 脚本，这是相机的一项设置，允许相机从存储卡运行 GRKU。",
+    "仅在此相机上首次使用时执行此操作。该操作将启用 SD scripts，即允许相机从存储卡运行 GRKU 的设置。若此相机此前已运行过 GRKU 或 GRKit，请跳过此步并正常开机。",
   modeSetNote:
     "屏幕上会显示 Mode Set Command 和 Complete。随后相机会自动关机。",
   powerOn: "正常开启相机。几秒钟后，GRKU 会显示在屏幕顶部。",
-  firstSlow: "安装后首次启动需要较长时间。",
-  once: "仅首次需要按住 MENU。此设置会对所有存储卡持续生效，更新时无需再次操作。",
+  firstSlow: "写入存储卡后的首次开机耗时较长，通常需要 15 至 20 秒，最长约 1 分钟。在 GRKU 显示前，请勿关闭相机。",
+  once: "每台相机仅需在首次设置时按住 MENU。该设置对所有存储卡保持有效（包括新卡或格式化后的卡），后续更新亦无需重复此操作。若存储卡中未包含 ModeSet 文件，按住 MENU 时将无任何反应，此属正常现象。",
   useTitle: "使用 GRKU",
   useLead: "拍摄时，可通过 ADJ 杆打开 GRKU。",
   adj: "拍摄时，按下 ADJ 杆。",
@@ -259,11 +259,11 @@ const zhHant: GuideStrings = {
   start: "開始安裝",
   cameraTitle: "在相機上啟動 GRKU",
   cameraLead:
-    "只需在第一次設定時執行此步驟。這會啟用 SD 腳本，也就是讓相機能從記憶卡執行 GRKU 的設定。",
+    "每部相機僅需在首次使用時執行此步驟。此步驟會開啟 SD scripts 設定，使相機能夠從記憶卡執行 GRKU。若此相機曾執行過 GRKU 或 GRKit，請直接正常開機。",
   modeSetNote: "螢幕會顯示 Mode Set Command 和 Complete，接著相機會自動關機。",
   powerOn: "正常開啟相機。幾秒後，GRKU 就會顯示在螢幕上方。",
-  firstSlow: "安裝後第一次啟動需要較長時間。",
-  once: "只有第一次需要按住 MENU。此設定會對所有記憶卡持續生效，更新時也不需要重新設定。",
+  firstSlow: "寫入記憶卡後的首次開機所需時間較長，通常約需 15 至 20 秒，最長可能需要約 1 分鐘。在 GRKU 畫面顯示前，請勿關閉相機電源。",
+  once: "每部相機僅需在首次設定時按住 MENU。此設定對所有記憶卡均持續有效（包括全新或格式化後的記憶卡），進行更新時亦無需再次執行。若記憶卡內無 ModeSet 檔案，按住 MENU 將不會有任何反應，此為正常現象。",
   useTitle: "使用 GRKU",
   useLead: "拍攝時，可透過 ADJ 撥桿操作 GRKU。",
   adj: "拍攝時，按下 ADJ 撥桿。",
@@ -321,13 +321,13 @@ const ja: GuideStrings = {
   start: "インストールを開始",
   cameraTitle: "カメラでGRKUを起動する",
   cameraLead:
-    "この操作は初回のみ行います。SDスクリプトを有効にすると、カードからGRKUを実行できるようになります。",
+    "この操作は、このカメラで最初に使用するときのみ行ってください。カードからGRKUを起動可能にするカメラ設定「SD scripts」が有効になります。以前にこのカメラでGRKUまたはGRKitを使用したことがある場合は、この手順をスキップして通常どおり電源を入れてください。",
   modeSetNote:
     "画面に「Mode Set Command」と「Complete」と表示された後、カメラの電源が自動的に切れます。",
   powerOn:
     "通常どおりカメラの電源を入れます。数秒後、画面上部にGRKUが表示されます。",
-  firstSlow: "インストール後の初回起動には時間がかかります。",
-  once: "MENUを押すのは初回のみです。この設定はすべてのカードで有効になり、アップデート時に再度行う必要はありません。",
+  firstSlow: "カードの書き込み後、初回の起動には時間がかかります（通常15〜20秒、最大で約1分）。GRKUが表示されるまで、カメラの電源を切らないでください。",
+  once: "カメラごとにMENUボタンを押しながら起動するのは初回のみです。この設定は新しいカードやフォーマットしたカードでも保持され、アップデート時にも再操作は不要です。ModeSetファイルのないカードでMENUボタンを押しながら起動しても何も動作しませんが、これは正常です。",
   useTitle: "GRKUを使う",
   useLead: "撮影中はADJレバーからGRKUを操作できます。",
   adj: "撮影中にADJレバーを押します。",
@@ -385,13 +385,13 @@ const ko: GuideStrings = {
   start: "설치 시작",
   cameraTitle: "카메라에서 GRKU 실행",
   cameraLead:
-    "이 작업은 처음 한 번만 수행하면 됩니다. 카메라에서 SD 스크립트를 실행할 수 있도록 설정하여 GRKU를 카드에서 사용할 수 있게 합니다.",
+    "이 카메라에서는 최초 1회만 이 작업을 수행하십시오. SD 카드에서 GRKU를 실행할 수 있도록 카메라의 SD scripts 설정을 켭니다. 이 카메라에서 이전에 GRKU 또는 GRKit을 실행한 적이 있다면 건너뛰고 정상적으로 전원을 켜십시오.",
   modeSetNote:
     "화면에 Mode Set Command와 Complete가 표시됩니다. 이후 카메라가 자동으로 꺼집니다.",
   powerOn:
     "평소처럼 카메라 전원을 켭니다. 몇 초 후 화면 상단에 GRKU가 표시됩니다.",
-  firstSlow: "설치 후 처음 실행할 때는 시간이 더 걸립니다.",
-  once: "MENU 버튼은 처음 한 번만 누르면 됩니다. 이 설정은 모든 카드에 유지되며, 업데이트할 때는 다시 설정할 필요가 없습니다.",
+  firstSlow: "카드를 기록한 후 첫 부팅은 평소보다 오래 걸려 대개 15~20초, 최대 약 1분까지 소요될 수 있습니다. GRKU가 표시될 때까지 카메라 전원을 끄지 마십시오.",
+  once: "카메라마다 최초 1회만 MENU를 길게 누르면 됩니다. 새 카드나 포맷한 카드를 비롯한 모든 카드에서 설정이 유지되며 업데이트 시에도 다시 수행할 필요가 없습니다. ModeSet 파일이 없는 카드에서 MENU를 길게 눌러도 아무 동작을 하지 않으며 이는 정상입니다.",
   useTitle: "GRKU 사용하기",
   useLead: "촬영 중 ADJ 레버에서 GRKU를 사용할 수 있습니다.",
   adj: "촬영 중 ADJ 레버를 누릅니다.",

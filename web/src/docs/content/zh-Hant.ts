@@ -343,6 +343,23 @@ export const zhHant: DocsContent = {
       "keywords": "設定 安裝 記憶卡 SD 卡 瀏覽器 壓縮檔 根目錄 模式設定 指令 選單 首次啟動 setup install sd card chrome edge zip sd_root modeset mode set command menu first start",
       "blocks": [
         {
+          "kind": "flow",
+          "steps": [
+            {
+              "see": "在此相機上首次使用 GRKU 或 GRKit。",
+              "then": "寫入記憶卡，然後執行一次[首次啟動](doc:install#first-start)：按住 {{MENU}} 並開啟相機電源。"
+            },
+            {
+              "see": "此相機先前已執行過 GRKU 或 GRKit，而您要更新或使用全新/已格式化的記憶卡。",
+              "then": "寫入記憶卡並依平時方式開啟相機電源。請勿按住 {{MENU}}：SD 指令碼已啟用。請參閱[更新](doc:update)。"
+            },
+            {
+              "see": "您是從 GRKit 轉移，記憶卡上已有 `GRKIT` 資料夾。",
+              "then": "透過網站寫入記憶卡：系統會將您的設定與色彩風格移至 `GRKU`。請參閱[從 GRKit 轉移](doc:update#from-grkit)。"
+            }
+          ]
+        },
+        {
           "kind": "h2",
           "id": "write",
           "text": "從網站寫入記憶卡"
@@ -435,6 +452,12 @@ export const zhHant: DocsContent = {
           "text": "只要做這一次就好。換任何一張記憶卡相機都會保留這個設定，而且之後更新也不用再做一次。"
         },
         {
+          "kind": "note",
+          "tone": "tip",
+          "title": "在此相機上已執行過此步驟？",
+          "text": "請略過此步驟：依平時方式開啟相機電源即可。格式化或重新寫入的記憶卡也無需執行此步驟。若插入此類記憶卡並按住 {{MENU}} 時沒有任何反應，屬正常現象：卡片內並無 ModeSet 檔案，且 SD 指令碼已處於啟用狀態。"
+        },
+        {
           "kind": "art",
           "art": "insert",
           "alt": "將記憶卡插入相機的記憶卡插槽。"
@@ -445,7 +468,7 @@ export const zhHant: DocsContent = {
             "關閉相機電源並插入記憶卡。",
             "按住 {{MENU}} 並按下電源鍵。",
             "畫面會顯示 **模式 Set Command**，接著顯示 **Script - 啟用** 與 **Complete**。相機接著會自動關機。",
-            "像平常一樣開機，等到螢幕上方出現 **GRKU**。通常需要約 8 到 10 秒，安裝後第一次開機最多可能要大約一分鐘。"
+            "依平時方式開啟相機電源。請靜候螢幕頂端顯示 **GRKU**。通常約需 8 至 10 秒。寫入記憶卡後的首次啟動耗時較長，通常約需 15 至 20 秒，最長約一分鐘，因 GRKU 需先讀取一次新檔案。"
           ]
         },
         {
@@ -505,6 +528,10 @@ export const zhHant: DocsContent = {
         {
           "kind": "p",
           "text": "GRKU 載入前拍的照片不會套用 GRKU 效果。所有操作方式請見 [ADJ 與 MENU](doc:controls)。"
+        },
+        {
+          "kind": "p",
+          "text": "若要查看記憶卡中的版本，請開啟 MENU，自訂 (C)，GRKU：末尾的 **關於 GRKU** 會顯示版本資訊，例如 1.14.0。"
         }
       ]
     },
@@ -719,6 +746,31 @@ export const zhHant: DocsContent = {
       "keywords": "更新 升級 新版本 解除安裝 移除 刪除 記憶卡 腳本 關閉 格式化 備份 update upgrade new version uninstall remove delete sd scripts off format card backup",
       "blocks": [
         {
+          "kind": "p",
+          "text": "本網站一律安裝最新版本的 GRKU。更新完成後，MENU 中的 **關於 GRKU** 會顯示新版本。無論來自哪個舊版本，您儲存在 `GRKU` 資料夾中的設定、配方和底片風格都會予以保留。"
+        },
+        {
+          "kind": "table",
+          "head": [
+            "目前狀態",
+            "What to do"
+          ],
+          "rows": [
+            [
+              "GRKU 1.13.0 或更早版本",
+              "請從本網站或下方 GRKU.zip 進行更新。請勿按住 {{MENU}}。"
+            ],
+            [
+              "GRKit（任何版本）",
+              "請從本網站進行更新：系統會將 `GRKIT` 資料夾移至 `GRKU`。請參閱[從 GRKit 轉移](doc:update#from-grkit)。"
+            ],
+            [
+              "尚未安裝 GRKU",
+              "[安裝 GRKU](doc:install)。"
+            ]
+          ]
+        },
+        {
           "kind": "h2",
           "id": "update-site",
           "text": "從網站更新"
@@ -755,6 +807,19 @@ export const zhHant: DocsContent = {
           ]
         },
         {
+          "kind": "p",
+          "text": "更新後的首次啟動耗時較長，通常約需 15 至 20 秒，最長約一分鐘。在螢幕顯示 **GRKU** 之前，請勿關閉相機電源。"
+        },
+        {
+          "kind": "h2",
+          "id": "from-grkit",
+          "text": "從 GRKit 轉移"
+        },
+        {
+          "kind": "p",
+          "text": "GRKU 源自 GRKit，並能讀取其設定與色調。直接從網站寫入記憶卡：系統會將 `GRKIT` 資料夾複製為 `GRKU`，並刪除舊的 `SCRIPT/GRKIT` 資料夾。若是使用 GRKU.zip，請在首次啟動前手動將記憶卡中的 `GRKIT` 資料夾重新命名為 `GRKU`，並刪除 `SCRIPT/GRKIT`。SD scripts 已處於啟用狀態：請勿按住 {{MENU}}。"
+        },
+        {
           "kind": "h2",
           "id": "uninstall",
           "text": "解除安裝 GRKU"
@@ -787,7 +852,7 @@ export const zhHant: DocsContent = {
         },
         {
           "kind": "p",
-          "text": "格式化會刪除 GRKU 及其設定。請先將照片與 `GRKU` 資料夾複製到電腦。格式化後重新安裝 GRKU，再將 `GRKU` 資料夾複製回記憶卡的最上層。"
+          "text": "格式化會刪除 GRKU 及其設定。請先將相片與 `GRKU` 資料夾複製到電腦。格式化完成後，請重新安裝 GRKU，再將 `GRKU` 資料夾複製回記憶卡的根目錄。請勿按住 {{MENU}}：相機仍處於啟用 SD scripts 的狀態。"
         }
       ]
     },
@@ -2291,7 +2356,7 @@ export const zhHant: DocsContent = {
           "steps": [
             {
               "see": "開機後螢幕頂端沒有顯示 **GRKU**。",
-              "then": "第一次使用請等待約一分鐘，然後查看下方的檢查項目。"
+              "then": "請稍候。寫入記憶卡後的首次啟動需要較長時間，通常為 15 至 20 秒，最長約需 1 分鐘。這段期間請勿關閉相機電源。接著請參閱下方的檢查項目。"
             },
             {
               "see": "按住 {{MENU}} 時，相機顯示韌體更新畫面。",
@@ -2299,7 +2364,7 @@ export const zhHant: DocsContent = {
             },
             {
               "see": "按住 {{MENU}} 時，沒有顯示 **Mode Set Command** 畫面。",
-              "then": "重新進行 [首次啟動](doc:install#first-start)。"
+              "then": "若此相機之前曾執行過 GRKU 或 GRKit，此為正常現象：SD scripts 已處於啟用狀態，請依平常方式開啟相機電源即可。若為新相機，請檢查記憶卡內是否有 ModeSet 檔案，並再次執行[首次啟動](doc:install#first-start)。"
             },
             {
               "see": "相機開機時卡住了。",
@@ -2595,7 +2660,16 @@ export const zhHant: DocsContent = {
         },
         {
           "kind": "p",
-          "text": "不會。只有第一次需要按住 {{MENU}}。"
+          "text": "不需要。每部相機僅需在第一次使用時按住 {{MENU}}。在更新、更換新記憶卡或格式化記憶卡後，照常開啟相機電源即可。若您仍然按住 {{MENU}} 且沒有任何反應，這屬於正常現象。"
+        },
+        {
+          "kind": "h2",
+          "id": "slow-first",
+          "text": "為什麼更新後的首次啟動速度較慢？"
+        },
+        {
+          "kind": "p",
+          "text": "GRKU 會讀取一次新檔案並定位在韌體中的位置。在 GR IV 上，首次啟動約需 16 秒，之後每次啟動約需 9 秒。在螢幕顯示 **GRKU** 之前，請勿關閉相機電源。"
         },
         {
           "kind": "h2",

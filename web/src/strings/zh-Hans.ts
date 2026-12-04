@@ -556,8 +556,8 @@ export const zhHans: Strings = {
   steps: [
     ['关闭相机。'],
     ['打开 GRKU.zip（有的浏览器会自动解压），把 ', '`SD_ROOT', ' 里面的内容（不是这个文件夹本身）复制到存储卡根目录。复制后，根目录里应有 ', '`SCRIPT', ' 文件夹。'],
-    ['插入存储卡。仅首次使用时：按住 MENU 按钮开机，等待相机自动关机。这一步需要 ', '`{modeset}', ' 和 ', '`DEVELOP.MOD', '。'],
-    ['正常开机。GRKU 在开机后约 8 到 10 秒加载，之后在拍摄时按 ADJ，选择第 6 项 GRKU。'],
+    ["插入存储卡。仅在此相机上首次使用时（若此相机之前运行过 GRKU 或 GRKit 则跳过）：按住 MENU 键开机，等待相机自动关机。此步骤将使用 ", '`{modeset}', ' 和 ', '`DEVELOP.MOD', '。'],
+    ["打开相机。GRKU 会在开机后约 8 至 10 秒加载；写入卡后的首次启动耗时较长，通常需 15 至 20 秒，最长约 1 分钟，请勿关闭相机。然后在拍摄时按下 ADJ 键，选择第 6 项 GRKU。"],
     ['可选：从存储卡根目录删除 ', '`{modeset}', ' 和 ', '`DEVELOP.MOD', '，以后更新也不需要它们。'],
   ],
   update: '更新',
@@ -616,7 +616,7 @@ export const zhHans: Strings = {
     },
     {
       q: '更新或换卡后，还要按住 MENU 开机吗？',
-      a: ['不用。只有首次使用时需要按住 MENU 开机，打开 SD 脚本。这个设置对所有存储卡都有效。'],
+      a: ["不需要。每台相机仅需在首次使用时按住 MENU 键以启用 SD 脚本。该设置对所有卡（包括新卡或格式化后的卡）均保持有效。如果按住 MENU 键后没有任何反应，属于正常现象：直接正常开机即可。"],
     },
     {
       q: '能用我自己的 LUT 或 Lightroom 预设吗？',
@@ -828,7 +828,7 @@ export const zhHans: Strings = {
   cardFinishing: '正在检查存储卡…',
   cardDoneTitle: 'GRKU 已写入存储卡。',
   cardDone: '先推出存储卡，再拔出。',
-  cardDoneFirst: '仅首次：按住 MENU 按钮开机，等待相机自动关机。',
+  cardDoneFirst: "仅在此相机上首次使用时：按住 MENU 键开机，等待相机自动关机。若此相机之前运行过 GRKU 或 GRKit，直接开机并等待 GRKU 加载即可。",
   cardWriteError: '写入失败。',
   cardPartial: '存储卡可能只写了一半，先别放进相机。请重新连接，再写入一次。',
   cardLocked: '存储卡被锁定。把卡侧面的锁定开关拨到解锁位置，再重新连接。',
@@ -840,7 +840,7 @@ export const zhHans: Strings = {
   cardReconnect: (name: string) => `重新连接 ${name}`,
   cardReconnectNote: '上次使用的存储卡，请先插入。',
   cardNotInserted: '找不到这张存储卡。请插入这张卡，或连接另一张卡。',
-  cardEnable: '按住 MENU 按钮开机，等待相机自动关机。',
+  cardEnable: "仅在此相机上首次使用时：按住 MENU 键开机，等待相机自动关机。若此相机之前运行过 GRKU 或 GRKit，请跳过此步。",
   looks: {
     'positive-film-grii-v1': "GRKU 基于肉眼观察打造的 GR II 正片风格。官方版本见下方“更多理光风格”面板。",
     'portra-400-endura-v1': 'Kodak Portra 400，Portra Endura 相纸',

@@ -343,6 +343,23 @@ export const ko: DocsContent = {
       "keywords": "설정 설치 sd 카드 chrome edge zip sd_root modeset mode set command menu first start",
       "blocks": [
         {
+          "kind": "flow",
+          "steps": [
+            {
+              "see": "이 카메라에서 GRKU 또는 GRKit을 처음 사용하는 경우.",
+              "then": "카드에 기록한 다음 [최초 시작](doc:install#first-start)을 1회 실행합니다. {{MENU}}를 누른 상태에서 카메라 전원을 켭니다."
+            },
+            {
+              "see": "이 카메라에서 이미 GRKU 또는 GRKit을 실행한 적이 있으며, 업데이트하거나 새 카드 또는 포맷한 카드를 사용하는 경우.",
+              "then": "카드에 기록하고 평소처럼 카메라 전원을 켭니다. {{MENU}}를 누르지 마십시오. SD 스크립트가 이미 켜져 있습니다. [업데이트](doc:update)를 참조하십시오."
+            },
+            {
+              "see": "카드에 `GRKIT` 폴더가 있는 GRKit에서 이전하는 경우.",
+              "then": "사이트에서 카드에 기록하십시오. 설정 및 룩이 `GRKU`로 이동됩니다. [GRKit에서 이전](doc:update#from-grkit)을 참조하십시오."
+            }
+          ]
+        },
+        {
           "kind": "h2",
           "id": "write",
           "text": "사이트에서 카드 준비하기"
@@ -435,6 +452,12 @@ export const ko: DocsContent = {
           "text": "한 번만 하면 됩니다. 카메라는 이 설정을 기억하므로 어떤 카드를 써도 그대로 유지되며, 업데이트할 때도 다시 할 필요가 없습니다."
         },
         {
+          "kind": "note",
+          "tone": "tip",
+          "title": "이 카메라에서 이미 실행했습니까?",
+          "text": "이 단계를 건너뛰고 평소처럼 카메라 전원을 켭니다. 포맷했거나 다시 기록한 카드도 이 작업이 필요하지 않습니다. 이러한 카드를 넣고 {{MENU}}를 길게 눌러도 아무 반응이 없는 것은 정상입니다. 카드에 ModeSet 파일이 없으며 SD 스크립트는 이미 켜져 있습니다."
+        },
+        {
           "kind": "art",
           "art": "insert",
           "alt": "카드를 카메라 슬롯에 넣습니다."
@@ -445,7 +468,7 @@ export const ko: DocsContent = {
             "카메라 전원을 끄고 카드를 넣으세요.",
             "{{MENU}} 버튼을 누른 상태에서 전원 버튼을 누르세요.",
             "화면에 **모드 Set Command**, 이어서 **Script - 사용**과 **Complete**가 나타납니다. 카메라가 스스로 꺼집니다.",
-            "평소처럼 카메라를 켜세요. 화면 위에 **GRKU**가 나타날 때까지 기다리세요. 보통 8~10초 정도 걸립니다. 설치 후 처음 켤 때는 약 1분까지 걸릴 수 있습니다."
+            "평소처럼 카메라 전원을 켭니다. 화면 상단에 **GRKU**가 표시될 때까지 기다립니다. 일반적으로 약 8~10초 소요됩니다. 카드에 기록한 후 첫 번째 시작은 GRKU가 새 파일을 한 번 읽어들이므로 더 오래 걸려 보통 15~20초, 최대 약 1분 정도 소요됩니다."
           ]
         },
         {
@@ -505,6 +528,10 @@ export const ko: DocsContent = {
         {
           "kind": "p",
           "text": "GRKU가 로드되기 전에 찍은 사진에는 GRKU 효과가 적용되지 않습니다. 조작 방법 전체는 [ADJ와 MENU](doc:controls)를 참고하세요."
+        },
+        {
+          "kind": "p",
+          "text": "카드에 설치된 버전을 확인하려면 MENU, 사용자 정의(C), GRKU를 엽니다. 맨 끝의 **GRKU 정보**에 버전(예: 1.14.0)이 표시됩니다."
         }
       ]
     },
@@ -719,6 +746,31 @@ export const ko: DocsContent = {
       "keywords": "업데이트 업그레이드 새 버전 제거 삭제 sd 스크립트 끄기 카드 포맷 백업 update upgrade new version uninstall remove delete sd scripts off format card backup",
       "blocks": [
         {
+          "kind": "p",
+          "text": "사이트에서는 항상 최신 GRKU를 설치합니다. 업데이트 후 MENU의 **GRKU 정보**에 새 버전이 표시됩니다. `GRKU` 폴더에 있는 이전 버전의 설정, 레시피 및 필름 룩은 그대로 유지됩니다."
+        },
+        {
+          "kind": "table",
+          "head": [
+            "현재 상태",
+            "What to do"
+          ],
+          "rows": [
+            [
+              "GRKU 1.13.0 이하",
+              "사이트 또는 아래의 GRKU.zip에서 업데이트하십시오. {{MENU}}를 누르지 마십시오."
+            ],
+            [
+              "GRKit(모든 버전)",
+              "사이트에서 업데이트하십시오. `GRKIT` 폴더가 `GRKU`로 이동됩니다. [GRKit에서 이전](doc:update#from-grkit)을 참조하십시오."
+            ],
+            [
+              "GRKU 미설치",
+              "[GRKU 설치](doc:install)."
+            ]
+          ]
+        },
+        {
           "kind": "h2",
           "id": "update-site",
           "text": "사이트에서 업데이트"
@@ -755,6 +807,19 @@ export const ko: DocsContent = {
           ]
         },
         {
+          "kind": "p",
+          "text": "업데이트 후 첫 번째 시작은 더 오래 걸려 보통 15~20초, 최대 약 1분 정도 소요됩니다. **GRKU**가 표시될 때까지 카메라 전원을 끄지 마십시오."
+        },
+        {
+          "kind": "h2",
+          "id": "from-grkit",
+          "text": "GRKit에서 이전"
+        },
+        {
+          "kind": "p",
+          "text": "GRKU는 GRKit에서 파생되었으며 해당 설정 및 룩을 그대로 읽어옵니다. 사이트에서 카드 쓰기를 진행하십시오. `GRKIT` 폴더가 `GRKU`로 복사되고 기존 `SCRIPT/GRKIT` 폴더는 삭제됩니다. GRKU.zip을 사용하는 경우, 최초 시작 전에 카드의 `GRKIT` 폴더 이름을 직접 `GRKU`로 변경하고 `SCRIPT/GRKIT`을 삭제하십시오. SD 스크립트는 이미 활성화되어 있으므로 {{MENU}} 버튼을 길게 누르지 마십시오."
+        },
+        {
           "kind": "h2",
           "id": "uninstall",
           "text": "GRKU 제거"
@@ -787,7 +852,7 @@ export const ko: DocsContent = {
         },
         {
           "kind": "p",
-          "text": "포맷하면 GRKU와 설정이 삭제됩니다. 먼저 사진과 `GRKU` 폴더를 컴퓨터에 복사하세요. 포맷 후 GRKU를 다시 설치한 다음, `GRKU` 폴더를 카드의 최상위 경로에 다시 복사합니다."
+          "text": "포맷하면 GRKU 및 관련 설정이 모두 삭제됩니다. 먼저 사진과 `GRKU` 폴더를 컴퓨터로 복사하십시오. 포맷 완료 후 GRKU를 다시 설치한 다음, `GRKU` 폴더를 카드의 최상위 디렉터리에 다시 복사하십시오. 카메라의 SD 스크립트는 계속 활성화된 상태이므로 {{MENU}} 버튼을 길게 누르지 마십시오."
         }
       ]
     },
@@ -2291,7 +2356,7 @@ export const ko: DocsContent = {
           "steps": [
             {
               "see": "전원 켠 후 화면 상단에 **GRKU**가 표시되지 않습니다.",
-              "then": "첫 사용 시 약 1분 기다려 주세요. 그 후 아래 사항을 확인하세요."
+              "then": "잠시 기다려 주십시오. 카드 쓰기 후 첫 시작 시에는 더 오래 걸려 일반적으로 15~20초, 최대 약 1분 정도 소요됩니다. 처리 중에는 카메라 전원을 끄지 마십시오. 이후 아래의 확인 사항을 참고하십시오."
             },
             {
               "see": "{{MENU}}를 누르고 있으면 카메라에 펌웨어 업데이트 화면이 표시됩니다.",
@@ -2299,7 +2364,7 @@ export const ko: DocsContent = {
             },
             {
               "see": "{{MENU}}를 누르고 있어도 **Mode Set Command** 화면이 표시되지 않습니다.",
-              "then": "[첫 시작](doc:install#first-start) 과정을 다시 진행하세요."
+              "then": "이 카메라에서 이전에 GRKU 또는 GRKit을 실행한 적이 있다면 정상적인 동작입니다. SD 스크립트가 켜져 있으므로 평소처럼 카메라 전원을 켜십시오. 새로운 카메라인 경우 카드에 ModeSet 파일이 있는지 확인하고 [최초 시작](doc:install#first-start) 절차를 다시 수행하십시오."
             },
             {
               "see": "카메라가 시작할 때 멈춥니다.",
@@ -2595,7 +2660,16 @@ export const ko: DocsContent = {
         },
         {
           "kind": "p",
-          "text": "아니요. {{MENU}}는 처음 한 번만 길게 누릅니다."
+          "text": "아닙니다. {{MENU}} 버튼은 각 카메라에서 최초 1회만 길게 누르면 됩니다. 업데이트 후, 새 카드를 삽입했을 때, 카드를 포맷한 후에는 평소처럼 카메라 전원을 켜십시오. 실수로 {{MENU}} 버튼을 길게 눌러도 아무 반응이 없는 것은 정상입니다."
+        },
+        {
+          "kind": "h2",
+          "id": "slow-first",
+          "text": "업데이트 후 첫 시작이 느린 이유는 무엇입니까?"
+        },
+        {
+          "kind": "p",
+          "text": "GRKU가 새 파일을 한 번 읽어 들이고 펌웨어 내 위치를 확인하기 때문입니다. GR IV 기준 최초 시작 시 약 16초가 소요되며, 이후 부팅 시에는 약 9초가 걸립니다. **GRKU** 화면이 표시될 때까지 카메라 전원을 끄지 마십시오."
         },
         {
           "kind": "h2",

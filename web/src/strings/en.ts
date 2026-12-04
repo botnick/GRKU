@@ -591,14 +591,14 @@ export const en = {
       ' folder.',
     ],
     [
-      'Insert the card. First time only: hold MENU while you turn the camera on, then wait until it turns itself off. This step uses ',
+      'Insert the card. First time on this camera only (skip it if GRKU or GRKit ran on this camera before): hold MENU while you turn the camera on, then wait until it turns itself off. This step uses ',
       '`{modeset}',
       ' and ',
       '`DEVELOP.MOD',
       '.',
     ],
     [
-      'Turn the camera on. GRKU loads about 8 to 10 seconds after power-on. Then press ADJ while you shoot and select the sixth entry, GRKU.',
+      'Turn the camera on. GRKU loads about 8 to 10 seconds after power-on; the first start after you write the card takes longer, often 15 to 20 seconds and up to about a minute, so do not turn the camera off. Then press ADJ while you shoot and select the sixth entry, GRKU.',
     ],
     ['Optional: delete ', '`{modeset}', ' and ', '`DEVELOP.MOD', ' from the card root. Updates do not need them.'],
   ] as readonly RichText[],
@@ -660,7 +660,7 @@ export const en = {
     },
     {
       q: 'Do I hold MENU at power-on again after an update or with another card?',
-      a: ['No. You hold MENU only the first time, to turn on SD scripts. The setting stays on for every card.'],
+      a: ['No. You hold MENU only the first time on each camera, to turn on SD scripts. The setting stays on for every card, also a new or formatted one. If you hold MENU anyway and nothing happens, that is normal: just turn the camera on.'],
     },
     {
       q: 'Can I use my own LUT or Lightroom preset?',
@@ -898,7 +898,7 @@ export const en = {
   cardDoneTitle: 'GRKU is on the card.',
   cardDone: 'Eject the card, then remove it.',
   /** After a first install write: the camera step, so it is on the success line, not only under Install. */
-  cardDoneFirst: 'First time only: hold MENU while you turn the camera on, then wait until it turns itself off.',
+  cardDoneFirst: 'First time on this camera only: hold MENU while you turn the camera on, then wait until it turns itself off. If GRKU or GRKit ran on this camera before, just turn it on and wait for GRKU.',
   cardWriteError: "Couldn't write to the card.",
   cardPartial: "It may be only partly written, so don't use it in the camera yet. Connect it again and write again.",
   cardLocked: 'The card is locked. Slide the lock switch on its side to unlock, then connect again.',
@@ -910,7 +910,7 @@ export const en = {
   cardReconnect: (name: string) => `Reconnect ${name}`,
   cardReconnectNote: 'The last card you used. Insert it first.',
   cardNotInserted: "Can't find that card. Insert it, or connect another card.",
-  cardEnable: 'Hold MENU while you turn the camera on, then wait until it turns itself off.',
+  cardEnable: 'First time on this camera only: hold MENU while you turn the camera on, then wait until it turns itself off. If GRKU or GRKit ran on this camera before, skip this.',
   looks: {
     'positive-film-grii-v1': "GRKU's own take on the Positive Film of GR II, made by eye. The official GR II Positive comes from the \"More looks from RICOH\" panel below.",
     'portra-400-endura-v1': 'Kodak Portra 400 on Portra Endura paper',
