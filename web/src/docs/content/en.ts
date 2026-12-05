@@ -619,6 +619,8 @@ export const en: DocsContent = {
         { kind: 'p', text: 'No. GRKU loads from the card while the camera is on. SD scripts, a setting of the camera, stays on until you [turn it off](doc:update#scripts-off). **Save Current Settings** also saves to the user mode of the camera.' },
         { kind: 'h2', id: 'menu-again', text: 'Do I hold MENU again after an update or with another card?' },
         { kind: 'p', text: 'No. You hold {{MENU}} only the first time on each camera. After an update, a new card, or a formatted card, turn the camera on as usual. If you hold {{MENU}} anyway and nothing happens, that is normal.' },
+        { kind: 'h2', id: 'missing-looks', text: 'Why does Film Look show fewer looks than I chose?' },
+        { kind: 'p', text: 'At the first start after you write the card, the camera reads the new files slowly, and GRKU loads the looks it could read in time, for example 16 of 30. Turn the camera off and on as usual (do not hold {{MENU}}), wait until **GRKU** shows, and do it once or twice more: the other looks appear. Write the card from the site rather than copying the files on a Mac. If looks are still missing after three starts, [send a report](doc:not-showing#report) with `GRKU/REPORT.TXT`.' },
         { kind: 'h2', id: 'slow-first', text: 'Why is the first start after an update slow?' },
         { kind: 'p', text: 'GRKU reads its new files once and finds its place in the firmware. On a GR IV this takes about 16 seconds the first time, then about 9 seconds at each start. Do not turn the camera off until **GRKU** shows.' },
         { kind: 'h2', id: 'version', text: 'Which GRKU version is on my card?' },

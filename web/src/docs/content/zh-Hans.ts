@@ -2664,6 +2664,15 @@ export const zhHans: DocsContent = {
         },
         {
           "kind": "h2",
+          "id": "missing-looks",
+          "text": "为什么 Film Look 显示的外观数量少于我选择的数量？"
+        },
+        {
+          "kind": "p",
+          "text": "写入存储卡后首次启动时，相机读取新文件的速度较慢，GRKU 只会加载及时读取到的外观（例如 30 个中的 16 个）。请像往常一样关闭并重新打开相机（不要长按 {{MENU}}），等待 **GRKU** 显示，再重复此操作一两次：其余外观将会出现。建议直接从网站写入存储卡，而不是在 Mac 上复制文件。如果三次启动后仍有外观缺失，请附带 `GRKU/REPORT.TXT` [发送报告](doc:not-showing#report)。"
+        },
+        {
+          "kind": "h2",
           "id": "slow-first",
           "text": "为什么更新后的首次开机速度较慢？"
         },

@@ -2664,6 +2664,15 @@ export const zhHant: DocsContent = {
         },
         {
           "kind": "h2",
+          "id": "missing-looks",
+          "text": "為什麼 Film Look 顯示的風格數量少於我所選擇的？"
+        },
+        {
+          "kind": "p",
+          "text": "在寫入 SD 卡後首次啟動時，相機讀取新檔案的速度較慢，GRKU 只會載入及時讀取到的風格（例如 30 個中的 16 個）。請正常關閉並重新開啟相機（不要長按 {{MENU}}），等待 **GRKU** 出現，重複此動作一至兩次：其餘風格便會顯示。建議透過網站寫入 SD 卡，而非在 Mac 上複製檔案。若經過三次啟動後仍有風格遺失，請附上 `GRKU/REPORT.TXT` [發送回報](doc:not-showing#report)。"
+        },
+        {
+          "kind": "h2",
           "id": "slow-first",
           "text": "為什麼更新後的首次啟動速度較慢？"
         },
