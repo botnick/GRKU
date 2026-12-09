@@ -10,12 +10,15 @@
    while it shows, so they change while none shows: not the GRKU menu of
    ADJ, a preview, the adjustments of an effect, or a development, nor in
    MENU a page of GRKU (the settings submenu and its value pages,
-   settings_shows) or the camera information page with a GRKU view. The
+   settings_shows) or the camera information page with a GRKU view, nor
+   the keyboard that GRKU borrows: its return acts on the recipe or the
+   user mode that opened it (runtime/ui_keyboard.h). The
    shooting screen, playback, and the other pages of MENU take changes:
    each GRKU row of MENU reads its value when it draws. */
 static u32 control_idle(volatile u32 *h) {
     u32 current=services_word(h,SERVICES_MENU+MENU_ROWS_CURRENT)[0];
     return !h[GRKU_HOST_MENU_CONTROLLER/4] && !h[GRKU_HOST_PREVIEW/4] && !h[GRKU_HOST_DEVELOP/4] &&
+           !ui_keyboard_borrowed(h) &&
            !(h[GRKU_HOST_PARAMETERS/4]&~1U) && !settings_shows(current) &&
            !(current==INFO_CONTROLLER && services_word(h,SERVICES_MENU+MENU_ROWS_ABOUT)[0]);
 }

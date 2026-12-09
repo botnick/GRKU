@@ -983,7 +983,7 @@ export const ko: DocsContent = {
         },
         {
           "kind": "p",
-          "text": "일부 룩은 특정 필름을 기반으로 합니다. MENU의 필름 룩 페이지에서 **필름 연동**을 켭니다. 그러면 해당 룩 선택 시 입상감과 헐레이션이 필름에 맞춰 설정됩니다. 입상감 크기는 **자동**, 입상감 톤은 슬라이드 필름의 경우 **슬라이드**, 네거티브 필름의 경우 **프린트**로 설정되며, 헐레이션 색상은 안티헐레이션 층이 약한 필름의 경우 **주홍**, 그 외에는 **주황**으로 설정됩니다. 입상감 및 헐레이션의 켜짐/꺼짐 상태와 강도는 그대로 유지됩니다. 이때 자동 입상감 크기는 촬영 시의 ISO가 아닌 필름 감도를 따릅니다. 레시피는 자체 설정을 유지합니다."
+          "text": "일부 룩은 필름에서 유래합니다. MENU의 Film Look 페이지에서 **Follow Film**을 켜십시오. 그러면 해당 룩을 선택할 때 필름에 맞춰 Grain과 Halation이 설정됩니다: 슬라이드 필름이면 Grain Size는 **Auto**, Grain Style은 **Slide**, 네거티브 필름이면 Grain Style은 **Print** (Style이 Print 또는 Slide인 경우에만)로 설정되며, 안티 할레이션 레이어가 약한 필름이면 Halation Color는 **Scarlet**, 그 외에는 **Orange**입니다. Grain과 Halation의 강도는 유지되거나 꺼진 상태로 남습니다. Auto Grain Size는 촬영 시의 ISO가 아닌 필름 속도에 따라 결정됩니다. 레시피는 자체 설정을 유지합니다."
         },
         {
           "kind": "p",
@@ -1183,7 +1183,7 @@ export const ko: DocsContent = {
           "items": [
             "**레시피**에서 레시피를 선택해 하이라이트합니다. 라이브 뷰에 적용된 모습이 보이고, 화면 왼쪽에 설정이 표시됩니다.",
             "적용하려면 {{OK}}를 누르세요. ADJ가 닫히거나, 레시피의 일부 설정을 적용하지 못했다는 메시지가 표시됩니다.",
-            "레시피는 **입자감** 스타일(**시스템** 또는 **필름 느낌**)도 함께 저장합니다.",
+            "레시피는 또한 Grain 스타일(System, Print, Slide)을 유지합니다.",
             "마음이 바뀌었나요? **실행 취소**를 선택하세요. 레시피가 바꾼 카메라 설정을 최근 5개까지 되돌립니다."
           ]
         },
@@ -1657,8 +1657,8 @@ export const ko: DocsContent = {
         "modules/grain/grain.c",
         "CHANGELOG.md 1.10.0"
       ],
-      "seo": "RICOH GR의 필름 입자감: 강도, 크기, 필름 느낌",
-      "lead": "카메라 방식 또는 필름 느낌의 필름 입자감을 4단계 강도와 4단계 크기로 조절합니다.",
+      "seo": "RICOH GR의 필름 그레인: 강도, 크기, Print 또는 Slide",
+      "lead": "네 가지 강도와 네 가지 크기의 필름 그레인. 카메라가 생성하는 방식이나, 인화지나 슬라이드의 필름 그레인처럼 표현됩니다.",
       "keywords": "입자감 노이즈 필름 느낌 시스템 크기 강도 약 중 강 매우 강 grain noise film-like system size strength weak medium strong extra",
       "blocks": [
         {
@@ -1670,7 +1670,7 @@ export const ko: DocsContent = {
             ],
             [
               "스타일",
-              "시스템 또는 필름 느낌"
+              "System, Print, 또는 Slide"
             ],
             [
               "크기 자동",
@@ -1682,8 +1682,8 @@ export const ko: DocsContent = {
           "kind": "compare",
           "before": "house-standard-crop",
           "after": "house-grain-crop",
-          "label": "입자감: 강, 크기 중, 필름 느낌",
-          "alt": "돌벽과 차양을 실제 크기로 확대한 모습, 입자감 적용 전과 '강', 크기 '중', 스타일 '필름 느낌' 설정 적용 후."
+          "label": "Grain: Strong, Size Medium, Print",
+          "alt": "돌벽과 차양을 실제 크기로 확대하여 Grain 없이(좌)와 Grain 적용 후(우, Strong, Size Medium, Style Print) 비교한 이미지."
         },
         {
           "kind": "screen",
@@ -1697,14 +1697,13 @@ export const ko: DocsContent = {
           "notes": {
             "CORE.GRAIN": "그레인의 세기예요.",
             "CORE.GRAIN_SIZE": "그레인의 크기예요. **자동**은 찍을 때의 ISO에 맞춰 바뀌어요.",
-            "STYLE": "**시스템**은 카메라 자체의 그레인이에요. **필름 느낌**은 컬러 네거티브 인화지의 그레인으로, 중간 톤에서 가장 강하고 흰색이나 검은색에는 없으며, 컬러 사진에서는 색이 함께 들어가요.",
-            "ICON": "촬영 화면에 그레인 아이콘을 보여줘요.",
-            "TONE": "**필름라이크** 전용. **프린트**는 인화지에 인화된 네거티브 필름의 입상감으로, 중간 톤에서 가장 강하게 나타납니다. **슬라이드**는 슬라이드 필름을 직접 스캔한 입상감으로, 밝은 중간 톤에서 가장 강하며 암부에도 입상감이 유지됩니다."
+            "STYLE": "**System**은 카메라의 그레인입니다. **Print**는 종이에 인화된 네거티브의 그레인입니다: 중간 톤에서 가장 강하고, 흰색이나 검은색에서는 없습니다. **Slide**는 슬라이드 필름을 직접 스캔했을 때의 그레인입니다: 밝은 중간 톤에서 가장 강하며 그림자 영역에도 남아 있습니다. Print와 Slide는 컬러 사진에서 컬러로 나타납니다.",
+            "ICON": "촬영 화면에 그레인 아이콘을 보여줘요."
           }
         },
         {
           "kind": "p",
-          "text": "입자감에서 {{Fn}} 버튼을 눌러 **크기**와 **스타일**을 설정하세요. 필름 느낌 입자감은 Andrea Volpato의 spektrafilm 입자 모델을 따릅니다."
+          "text": "Grain에서 {{Fn}}을 눌러 **Size**와 **Style**을 설정하십시오. Print와 Slide는 Andrea Volpato의 spektrafilm 그레인 모델을 따릅니다."
         }
       ]
     },

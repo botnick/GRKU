@@ -983,7 +983,7 @@ export const zhHans: DocsContent = {
         },
         {
           "kind": "p",
-          "text": "部分外观源自特定胶片。在 MENU 的胶片外观页面中开启**跟随胶片**。选择此类外观时，颗粒与光晕将匹配该胶片：颗粒大小设为**自动**，反转片的颗粒色调设为**反转片**，负片设为**相纸**；防光晕层较弱的胶片光晕颜色设为**猩红色**，其他则设为**橙色**。颗粒与光晕的开关状态及其强度保持不变。自动颗粒大小将跟随胶片感光度，而非拍摄时的 ISO。配方保留其自身的设置。"
+          "text": "某些外观源自胶片。在 {{MENU}} 的 Film Look 页面开启 **Follow Film**。选择此类外观时，将为其胶片设置 Grain 和 Halation：Grain Size 设为 **Auto**，Grain Style 设为 **Slide**（正片）或 **Print**（负片，仅当 Style 为 Print 或 Slide 时），Halation Color 设为 **Scarlet**（弱抗晕层胶片）或 **Orange**（其他情况）。Grain 和 Halation 保持其开关状态及强度。自动颗粒大小跟随胶片感光度，而非拍摄时的 ISO。配方保留其自身设置。"
         },
         {
           "kind": "p",
@@ -1183,7 +1183,7 @@ export const zhHans: DocsContent = {
           "items": [
             "在 **配方** 中高亮选中一个配方。实时取景会显示效果，屏幕左侧会显示其设置。",
             "按 {{OK}} 应用。ADJ 菜单会关闭；如果配方中的某项设置无法应用，屏幕上会显示提示信息。",
-            "配方还会保存颗粒感样式，即“系统”或“胶片质感”。",
+            "配方还保留 Grain 样式：System、Print 或 Slide。",
             "改变主意了？选择 **撤销**。它会恢复配方修改过的所有相机设置，最多可撤销最近 5 个配方。"
           ]
         },
@@ -1657,8 +1657,8 @@ export const zhHans: DocsContent = {
         "modules/grain/grain.c",
         "CHANGELOG.md 1.10.0"
       ],
-      "seo": "RICOH GR 胶片颗粒感：强度、尺寸、胶片质感",
-      "lead": "四种强度与四种尺寸的胶片颗粒，支持相机原生绘制或胶片质感。",
+      "seo": "RICOH GR 上的胶片颗粒：强度、大小、Print 或 Slide",
+      "lead": "四种强度和四种大小的胶片颗粒，呈现相机生成的效果，或正片与负片的胶片颗粒质感。",
       "keywords": "颗粒 噪点 胶片质感 系统 尺寸 强度 弱 中 强 特强 grain noise film-like system size strength weak medium strong extra",
       "blocks": [
         {
@@ -1670,7 +1670,7 @@ export const zhHans: DocsContent = {
             ],
             [
               "样式",
-              "系统或胶片风格"
+              "System、Print 或 Slide"
             ],
             [
               "大小 自动",
@@ -1682,8 +1682,8 @@ export const zhHans: DocsContent = {
           "kind": "compare",
           "before": "house-standard-crop",
           "after": "house-grain-crop",
-          "label": "颗粒感：强，大小：中，质感：胶片",
-          "alt": "石墙和遮阳篷的全尺寸特写，未开启和开启颗粒感（强度强、大小中、样式胶片质感）的效果对比。"
+          "label": "Grain: Strong, Size Medium, Print",
+          "alt": "石墙和遮阳篷的全尺寸特写视图，分别展示无 Grain 以及 Grain 设为 Strong、Size Medium、Style Print 的效果。"
         },
         {
           "kind": "screen",
@@ -1697,14 +1697,13 @@ export const zhHans: DocsContent = {
           "notes": {
             "CORE.GRAIN": "颗粒的强度。",
             "CORE.GRAIN_SIZE": "颗粒的大小。**自动**会跟随拍摄时的 ISO。",
-            "STYLE": "**系统**是相机的颗粒。**胶片质感**是彩色负片的颗粒：中间调最强，纯白或纯黑处没有，在彩色照片上呈彩色。",
-            "ICON": "在拍摄屏幕上显示颗粒图标。",
-            "TONE": "仅限**仿胶片**。**相纸**呈现负片冲印至相纸上的颗粒，在中间调最明显。**反转片**呈现直接扫描反转片的颗粒：在亮部中间调最明显，并保留在阴影中。"
+            "STYLE": "**System** 是相机的颗粒。**Print** 是印在纸上的负片颗粒：中间调最强，黑白区域无颗粒。**Slide** 是直接扫描的正片颗粒：亮中间调最强，且阴影中保留颗粒。在彩色照片中，Print 和 Slide 呈现彩色颗粒。",
+            "ICON": "在拍摄屏幕上显示颗粒图标。"
           }
         },
         {
           "kind": "p",
-          "text": "在颗粒感上按 {{Fn}} 键可设置**大小**和**样式**。胶片质感采用 Andrea Volpato 的 spektrafilm 颗粒模型。"
+          "text": "按 {{Fn}} 键进入 Grain 以设置 **Size** 和 **Style**。Print 和 Slide 遵循 Andrea Volpato 的 spektrafilm 颗粒模型。"
         }
       ]
     },

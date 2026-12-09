@@ -6,11 +6,77 @@
    its own versions of them. */
 static u32 get32(const u8 *p) { return p[0] | p[1] << 8 | p[2] << 16 | (u32)p[3] << 24; }
 static void put32(u8 *p, u32 v) { for (u32 i=0; i<4; ++i) p[i] = v >> (i*8); }
-static int equal(volatile const u8 *a, const u8 *b, u32 n)
-{ for (u32 i=0; i<n; ++i) if (a[i] != b[i]) return 0; return 1; }
-static void copy(volatile u8 *a, const u8 *b, u32 n)
-{ for (u32 i=0; i<n; ++i) a[i] = b[i]; }
-static void zero(volatile u8 *a, u32 n) { for (u32 i=0; i<n; ++i) a[i]=0; }
+/* On Linux, camera memory through /dev/mem is uncached: each access is a bus
+   transfer, so aligned runs go a word at a time. Not inlined, so that each
+   call site stays a call (the size of the fast-boot files). */
+typedef u32 __attribute__((may_alias)) io_word;
+static int aligned(volatile const void *a, const void *b)
+{ return !(((unsigned long)a | (unsigned long)b) & 3); }
+static __attribute__((noinline)) int equal(volatile const u8 *a, const u8 *b, u32 n)
+{
+    u32 i=0;
+    if (aligned(a,b))
+        for (; i+4<=n; i+=4) if (*(volatile const io_word *)(a+i) != *(const io_word *)(b+i)) return 0;
+    for (; i<n; ++i) if (a[i] != b[i]) return 0;
+    return 1;
+}
+static __attribute__((noinline)) void copy(volatile u8 *a, const u8 *b, u32 n)
+{
+    u32 i=0;
+    if (a == b) return;
+    if (aligned(a,b)) {
+#ifdef __arm__
+        u32 blocks = n >> 5;
+        if (blocks) {
+            volatile u8 *dst = a;
+            const u8 *src = b;
+            i = blocks << 5;
+            __asm__ volatile(
+                "1:\n"
+                "ldmia %1!, {r4, r5, r6, r7, r8, r9, r10, ip}\n"
+                "stmia %0!, {r4, r5, r6, r7, r8, r9, r10, ip}\n"
+                "subs %2, %2, #1\n"
+                "bne 1b\n"
+                : "+r"(dst), "+r"(src), "+r"(blocks)
+                :
+                : "r4", "r5", "r6", "r7", "r8", "r9", "r10", "ip", "cc", "memory");
+        }
+#endif
+        for (; i+4<=n; i+=4) *(volatile io_word *)(a+i) = *(const io_word *)(b+i);
+    }
+    for (; i<n; ++i) a[i] = b[i];
+}
+static __attribute__((noinline)) void zero(volatile u8 *a, u32 n)
+{
+    u32 i=0;
+    if (aligned(a,0)) {
+#ifdef __arm__
+        u32 blocks = n >> 5;
+        if (blocks) {
+            volatile u8 *dst = a;
+            i = blocks << 5;
+            __asm__ volatile(
+                "mov r4, #0\n"
+                "mov r5, #0\n"
+                "mov r6, #0\n"
+                "mov r7, #0\n"
+                "mov r8, #0\n"
+                "mov r9, #0\n"
+                "mov r10, #0\n"
+                "mov ip, #0\n"
+                "1:\n"
+                "stmia %0!, {r4, r5, r6, r7, r8, r9, r10, ip}\n"
+                "subs %1, %1, #1\n"
+                "bne 1b\n"
+                : "+r"(dst), "+r"(blocks)
+                :
+                : "r4", "r5", "r6", "r7", "r8", "r9", "r10", "ip", "cc", "memory");
+        }
+#endif
+        for (; i+4<=n; i+=4) *(volatile io_word *)(a+i) = 0;
+    }
+    for (; i<n; ++i) a[i]=0;
+}
 static u32 length(const char *s) { u32 n=0; while (s[n]) ++n; return n; }
 static int compare(const u8 *a, const u8 *b)
 { while (*a && *a==*b) {++a; ++b;} return (int)*a-(int)*b; }
@@ -56,6 +122,15 @@ static int present(const char *path)
     if (fd < 0) return 0;
     syscall6(6, fd, 0, 0, 0, 0, 0);
     return 1;
+}
+/* Whether the file `path` is missing. Another open error, such as an I/O
+   error, does not say that the file is missing. */
+static int missing(const char *path)
+{
+    long fd = syscall6(5, (u32)path, 0x8800, 0, 0, 0, 0);
+    if (fd < 0) return fd == -2;
+    syscall6(6, fd, 0, 0, 0, 0, 0);
+    return 0;
 }
 /* Write `size` bytes to `path`, which the installer creates or truncates.
    Return 1 on success. */

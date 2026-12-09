@@ -1592,59 +1592,27 @@ export const MODULE_SETTINGS: readonly ModuleInfo[] = [
         "values": {
           "en": [
             "System",
-            "Film-like"
-          ],
-          "zh-Hans": [
-            "系统",
-            "胶片质感"
-          ],
-          "zh-Hant": [
-            "系統",
-            "膠片質感"
-          ],
-          "ja": [
-            "システム",
-            "フィルム調"
-          ],
-          "ko": [
-            "시스템",
-            "필름 느낌"
-          ]
-        },
-        "default": 0,
-        "core": false,
-        "colorOnly": false
-      },
-      {
-        "key": "TONE",
-        "group": null,
-        "groupTitle": null,
-        "label": {
-          "en": "Tone",
-          "zh-Hans": "色调",
-          "zh-Hant": "色調",
-          "ja": "トーン",
-          "ko": "톤"
-        },
-        "values": {
-          "en": [
             "Print",
             "Slide"
           ],
           "zh-Hans": [
+            "系统",
             "相纸",
-            "反转片"
+            "正片"
           ],
           "zh-Hant": [
+            "系統",
             "相紙",
-            "反轉片"
+            "正片"
           ],
           "ja": [
+            "システム",
             "プリント",
-            "スライド"
+            "リバーサル"
           ],
           "ko": [
-            "프린트",
+            "시스템",
+            "인화",
             "슬라이드"
           ]
         },

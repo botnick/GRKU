@@ -54,7 +54,7 @@ export function recipeLines(settings: DevelopSettings, language: Language, lookT
     const values: string[] = [];
     switch (module) {
       case 'grain':
-        values.push(row('grain', grain.level), pair('grain', 'CORE.GRAIN_SIZE', grain.size), pair('grain', 'STYLE', 1));
+        values.push(row('grain', grain.level), pair('grain', 'CORE.GRAIN_SIZE', grain.size), pair('grain', 'STYLE', 1 + (grain.tone ?? 0)));
         break;
       case 'glow': {
         const strength = (key: 'BLOOM' | 'HALATION', value: number) => `${childTitle(language, 'glow', key)} ${valueNames(language, 'glow', key)[value]}`;

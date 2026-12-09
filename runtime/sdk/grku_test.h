@@ -43,8 +43,9 @@ void grku_test_clear(void);
 Surface grku_test_surface(const u16 *box);
 /* The values of the settings: handle n is entry n, and setting k of the
    module is handle GRKU_TEST_SETTING_BASE + k, so its entry is
-   grku_test_settings[SETTING_<KEY>]. setting_get and setting_set of the
-   harness use them. */
+   grku_test_settings[SETTING_<KEY>]. Used setting n is handle 1 + n, so
+   its entry is grku_test_settings[USED_<NAME>]. setting_get and
+   setting_set of the harness use them. */
 #define GRKU_TEST_SETTINGS 64U
 #define GRKU_TEST_SETTING_BASE 16U
 extern u32 grku_test_settings[GRKU_TEST_SETTINGS];

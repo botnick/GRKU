@@ -211,6 +211,10 @@ fn published_effects_match_their_definitions() {
         assert_eq!(entry["file"], effects::filename(id).unwrap());
         assert_eq!(blob, &effects::compile_definition(definition).unwrap());
         assert_eq!(entry["sha256"], packaging::sha256(blob));
+        assert_eq!(
+            entry["features"],
+            effects::Header::read(blob).unwrap().features
+        );
         assert_eq!(entry["name"], definition["name"]);
         // The box fields of an effect with an own image are in `cover`.
         assert_eq!(

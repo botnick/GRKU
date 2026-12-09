@@ -52,7 +52,8 @@ static const char dial_sets_path[] = DIAL_SETS_PATH, dial_sets_tmp_path[] = DIAL
 static u8 recipes_text[STATE_TEXT_MAX];
 static const char recipes_inbox_path[] = RECIPES_INBOX_PATH;
 static u8 recipes_inbox[GRKU_RCP_HEADER_SIZE + GRKU_RCP_MAX * GRKU_RCP_RECORD_SIZE];
-static struct state saved_recipes;
+static struct state saved_recipes, saved_dial_sets;
+static int dial_sets_loaded;
 /* The result for REPORT.TXT: the recipes after INSTALL, and the import of a
    new package library: RECIPES_IMPORT_NONE without one. */
 #define RECIPES_IMPORT_NONE 0U
@@ -180,22 +181,29 @@ static int recipes_store(u32 base)
         ++recipes_turned_off;
         changed = 1;
     }
-    /* The recipes that are on in pass 0, then those that are off. */
+    /* The recipes that are on in pass 0, then those that are off. Build in
+       cached RAM and copy to camera memory in three aligned bursts. */
+    u32 out_words[GRKU_RECIPE_SLOTS * GRKU_RECIPE_WORDS];
+    u32 out_names[GRKU_RECIPE_SLOTS * GRKU_RECIPE_NAME_WORDS];
+    u32 out_ids[GRKU_RECIPE_SLOTS];
     for (u32 pass = 0; pass < 2; ++pass)
         for (u32 i = 0; i < recipes_count; ++i) {
             u32 on = !(recipes_list[i].words[GRKU_RECIPE_MODULE_WORD] & GRKU_RECIPE_OFF);
             if (on != !pass) continue;
             if (slot != i) changed = 1;
-            for (u32 k = 0; k < GRKU_RECIPE_WORDS; ++k) store(recipe_slot_word(base, slot, k), recipes_list[i].words[k]);
-            for (u32 k = 0; k < GRKU_RECIPE_NAME_WORDS; ++k) store(recipe_name_word(base, slot, k), recipes_list[i].name[k]);
-            store(recipe_id_word(base, slot), recipes_list[i].id);
+            for (u32 k = 0; k < GRKU_RECIPE_WORDS; ++k) out_words[slot * GRKU_RECIPE_WORDS + k] = recipes_list[i].words[k];
+            for (u32 k = 0; k < GRKU_RECIPE_NAME_WORDS; ++k) out_names[slot * GRKU_RECIPE_NAME_WORDS + k] = recipes_list[i].name[k];
+            out_ids[slot] = recipes_list[i].id;
             ++slot;
         }
     for (; slot < GRKU_RECIPE_SLOTS; ++slot) {
-        for (u32 k = 0; k < GRKU_RECIPE_WORDS; ++k) store(recipe_slot_word(base, slot, k), 0);
-        for (u32 k = 0; k < GRKU_RECIPE_NAME_WORDS; ++k) store(recipe_name_word(base, slot, k), 0);
-        store(recipe_id_word(base, slot), 0);
+        for (u32 k = 0; k < GRKU_RECIPE_WORDS; ++k) out_words[slot * GRKU_RECIPE_WORDS + k] = 0;
+        for (u32 k = 0; k < GRKU_RECIPE_NAME_WORDS; ++k) out_names[slot * GRKU_RECIPE_NAME_WORDS + k] = 0;
+        out_ids[slot] = 0;
     }
+    copy(at(base + GRKU_HOST_RECIPES), (const u8 *)out_words, sizeof out_words);
+    copy(at(base + GRKU_HOST_RECIPE_NAMES), (const u8 *)out_names, sizeof out_names);
+    copy(at(base + GRKU_HOST_RECIPE_IDS), (const u8 *)out_ids, sizeof out_ids);
     return changed;
 }
 /* A generated ID (runtime/recipe_id.h) that no recipe of the list has, or 0
@@ -243,6 +251,10 @@ static void install_recipes(u32 base, u32 family)
     recipes_import = recipes_added = recipes_full = recipes_other = recipes_same = recipes_bad = recipes_switched = 0;
     long n = read_text(recipes_state_path, text, sizeof(recipes_text));
     if (n < 0) n = read_text(recipes_state_tmp_path, text, sizeof(recipes_text));
+    /* A recipe file that is there but does not read (a card error, or more
+       than the buffer) is not an empty list: an import would make the
+       loader save the library alone over the recipes of the person. */
+    int unread = n < 0 && present(recipes_state_path);
     state_parse(&saved_recipes, text, n);
     for (u32 slot = 0; slot < GRKU_RECIPE_SLOTS; ++slot) {
         for (u32 w = 0; w < GRKU_RECIPE_WORDS; ++w)
@@ -268,7 +280,7 @@ static void install_recipes(u32 base, u32 family)
     recipes_count = 0;
     while (recipes_count < GRKU_RECIPE_SLOTS && recipe_first_word(recipes_list[recipes_count].words[0])) ++recipes_count;
 
-    long size = read_text(recipes_inbox_path, recipes_inbox, sizeof(recipes_inbox));
+    long size = unread ? -1 : read_text(recipes_inbox_path, recipes_inbox, sizeof(recipes_inbox));
     if (size >= 0 && !recipes_whole(recipes_inbox, (u32)size)) recipes_import = RECIPES_IMPORT_DAMAGED;
     else if (size >= 0 && (hash = recipes_hash(recipes_inbox, (u32)size)) != imported) {
         recipes_import = RECIPES_IMPORT_READ;
@@ -314,38 +326,44 @@ static void install_recipes(u32 base, u32 family)
    so a set that stays out stays in the file until then. */
 static void install_dial_sets(u32 base)
 {
-    long n = read_text(dial_sets_path, recipes_text, sizeof(recipes_text));
-    if (n < 0) n = read_text(dial_sets_tmp_path, recipes_text, sizeof(recipes_text));
-    state_parse(&saved_recipes, recipes_text, n);
+    if (!dial_sets_loaded) {
+        long n = read_text(dial_sets_path, recipes_text, sizeof(recipes_text));
+        if (n < 0) n = read_text(dial_sets_tmp_path, recipes_text, sizeof(recipes_text));
+        state_parse(&saved_dial_sets, recipes_text, n);
+    }
+    dial_sets_loaded = 0;
+    u32 set_buf[GRKU_DIAL_SET_WORDS];
     for (u32 u = 0; u < GRKU_DIAL_USER_MODES; ++u) {
         u32 key = GRKU_DIAL_SET_KEY_BASE + u * GRKU_DIAL_SET_KEY_STRIDE, value, count = 0;
         u32 set = base + GRKU_HOST_DIAL_SETS + 4U * u * GRKU_DIAL_SET_WORDS;
-        if (state_value(&saved_recipes, key + GRKU_DIAL_SET_COUNT, &value)) count = value;
+        if (state_value(&saved_dial_sets, key + GRKU_DIAL_SET_COUNT, &value)) count = value;
         int whole = count <= GRKU_DIAL_SET_PAIRS + 1U;
         /* A value has at most 9 digits (runtime/state.h), as the loader
            writes each word up to GRKU_DIAL_SET_VALUE_MAX. */
         for (u32 w = 0; w < GRKU_DIAL_SET_WORDS; ++w)
-            store(set + 4U * w, whole && state_value(&saved_recipes, key + w, &value) ? value : 0);
+            set_buf[w] = whole && state_value(&saved_dial_sets, key + w, &value) ? value : 0;
+        copy(at(set), (const u8 *)set_buf, sizeof set_buf);
     }
     /* What each user mode does, then where GRKU is off at P/Av/Tv/M,
        which follows it in the header and in the keys. */
     _Static_assert(GRKU_HOST_DIAL_SHARED_OFF == GRKU_HOST_DIAL_SLOTS + 4U * GRKU_DIAL_SLOT_WORDS * GRKU_DIAL_USER_MODES,
                    "the row of P/Av/Tv/M follows the user modes");
+    u32 slot_buf[GRKU_DIAL_SLOT_WORDS * GRKU_DIAL_USER_MODES + 1U];
     for (u32 w = 0; w <= GRKU_DIAL_SLOT_WORDS * GRKU_DIAL_USER_MODES; ++w) {
         u32 value;
-        store(base + GRKU_HOST_DIAL_SLOTS + 4U * w,
-              state_value(&saved_recipes, GRKU_DIAL_SLOT_KEY_BASE + w, &value) ? value : 0);
+        slot_buf[w] = state_value(&saved_dial_sets, GRKU_DIAL_SLOT_KEY_BASE + w, &value) ? value : 0;
     }
+    copy(at(base + GRKU_HOST_DIAL_SLOTS), (const u8 *)slot_buf, sizeof slot_buf);
     /* A file of the user modes that a later build saved has the copy of the
        switch, which INSTALL always fills (install_manage_copy) and 1.8.6 did
        not have: it decides, also when it gives On by leaving a value out.
        Else the GRKU Off of 1.8.6 moves over, and the loader saves the file,
        with the copy. Until that save, each start moves it over again. */
-    u32 copy;
-    if (!state_value(&saved_recipes, GRKU_MANAGE_COPY_KEY + GRKU_MANAGE_COPY_SWITCH, &copy))
+    u32 kept;
+    if (!state_value(&saved_dial_sets, GRKU_MANAGE_COPY_KEY + GRKU_MANAGE_COPY_SWITCH, &kept))
         for (u32 u = 0; u < GRKU_DIAL_USER_MODES; ++u) {
             u32 value, at = u * GRKU_DIAL_SLOT_WORDS + GRKU_DIAL_SLOT_VALUE;
-            if (!(legacy_dial_off >> u & 1U) || state_value(&saved_recipes, GRKU_DIAL_SLOT_KEY_BASE + at, &value)) continue;
+            if (!(legacy_dial_off >> u & 1U) || state_value(&saved_dial_sets, GRKU_DIAL_SLOT_KEY_BASE + at, &value)) continue;
             store(base + GRKU_HOST_DIAL_SLOTS + 4U * at, GRKU_DIAL_VALUE_OFF);
             store(base + GRKU_HOST_DIAL_SET_CHANGES, 1);
         }
@@ -383,10 +401,11 @@ static void read_manage_copy(void)
                    "the keys follow the words of the copy");
     long n = read_text(dial_sets_path, recipes_text, sizeof(recipes_text));
     if (n < 0) n = read_text(dial_sets_tmp_path, recipes_text, sizeof(recipes_text));
-    state_parse(&saved_recipes, recipes_text, n);
+    state_parse(&saved_dial_sets, recipes_text, n);
+    dial_sets_loaded = 1;
     for (u32 i = 0; i < GRKU_MANAGE_COPY_WORDS; ++i) {
         u32 value;
-        if (state_value(&saved_recipes, GRKU_MANAGE_COPY_KEY + i, &value) && value && value - 1U < values[i])
+        if (state_value(&saved_dial_sets, GRKU_MANAGE_COPY_KEY + i, &value) && value && value - 1U < values[i])
             state_set(&saved_state, grm_state_id(keys[i]), value - 1U);
     }
 }
@@ -424,7 +443,8 @@ struct recipe_problem {
 };
 static struct recipe_problem recipe_problems[RECIPE_PROBLEMS_MAX];
 static u32 recipe_problem_count, recipe_problems_more;
-static u32 recipe_problem_of(const u32 *w, u32 base, u32 records, u32 table, u32 capabilities)
+static u32 recipe_problem_of(const u32 *w, const u16 *effect_codes, u32 records, const u32 *table_ids, u32 table_count,
+                             u32 capabilities)
 {
     static const u32 ids[GRKU_RECIPE_SETTINGS] = {GRKU_RECIPE_SETTING_IDS};
     static const u8 words[GRKU_RECIPE_SETTINGS] = {GRKU_RECIPE_SETTING_WORDS};
@@ -434,10 +454,8 @@ static u32 recipe_problem_of(const u32 *w, u32 base, u32 records, u32 table, u32
     if ((w[0] & GRKU_RECIPE_LOOK_MASK) == GRKU_RECIPE_LOOK_EFFECT) {
         u32 code = w[0] >> GRKU_RECIPE_CODE_SHIFT & GRKU_RECIPE_CODE_MASK, i = 0;
         if (!(capabilities & GRKU_CORE_TONE_BIT)) return RECIPE_PROBLEM_EFFECT;
-        for (; i < records; ++i) {
-            u32 id = base + GRKU_HOST_HEADER_SIZE + i * GRKU_RECORD_SIZE + GRKU_RECORD_ID;
-            if ((effect_code((const u8 *)at(id)) & GRKU_RECIPE_CODE_MASK) == code) break;
-        }
+        for (; i < records; ++i)
+            if (effect_codes[i] == code) break;
         if (i == records) return RECIPE_PROBLEM_EFFECT;
     }
     if ((w[0] & GRKU_RECIPE_GRAIN_HELD) && (w[0] >> GRKU_RECIPE_GRAIN_LEVEL_SHIFT & GRKU_RECIPE_GRAIN_LEVEL_MASK) &&
@@ -449,8 +467,8 @@ static u32 recipe_problem_of(const u32 *w, u32 base, u32 records, u32 table, u32
         if (GRKU_RECIPE_SETTING_CORE >> s & 1U)
             found = capabilities >> (ids[s] - GRKU_CORE_SETTING_BASE) & 1U;
         else
-            for (u32 k = 0; table && k < word(table); ++k)
-                if (word(table + 4U * SETTINGS_ENTRY(k)) == ids[s]) found = 1;
+            for (u32 k = 0; k < table_count; ++k)
+                if (table_ids[k] == ids[s]) { found = 1; break; }
         if (!found) return RECIPE_PROBLEM_MODULE(modules[s]);
     }
     return 0;
@@ -465,10 +483,27 @@ static void check_recipes(u32 base, u32 records, u32 table, u32 capabilities)
     while (count < GRKU_RECIPE_ON_MAX && recipe_first_word(word(recipe_slot_word(base, count, 0))) &&
            !(word(recipe_slot_word(base, count, GRKU_RECIPE_MODULE_WORD)) & GRKU_RECIPE_OFF)) ++count;
     recipe_problem_count = recipe_problems_more = 0;
+    if (!count) return;
+    u16 effect_codes[MAX_COUNT];
+    u32 rec_n = records < MAX_COUNT ? records : MAX_COUNT;
+    if (capabilities & GRKU_CORE_TONE_BIT)
+        for (u32 i = 0; i < rec_n; ++i) {
+            u8 id[GRKU_GRF_ID_SIZE];
+            copy(id, (const u8 *)at(base + GRKU_HOST_HEADER_SIZE + i * GRKU_RECORD_SIZE + GRKU_RECORD_ID),
+                 GRKU_GRF_ID_SIZE);
+            id[GRKU_GRF_ID_SIZE - 1] = 0;
+            effect_codes[i] = (u16)(effect_code(id) & GRKU_RECIPE_CODE_MASK);
+        }
+    u32 table_ids[GRKU_MODULE_SETTINGS_MAX], table_count = 0;
+    if (table) {
+        u32 n = word(table);
+        table_count = n < GRKU_MODULE_SETTINGS_MAX ? n : GRKU_MODULE_SETTINGS_MAX;
+        for (u32 k = 0; k < table_count; ++k) table_ids[k] = word(table + 4U * SETTINGS_ENTRY(k));
+    }
     for (u32 slot = 0; slot < count; ++slot) {
         u32 problem, n = 0;
         for (u32 k = 0; k < GRKU_RECIPE_WORDS; ++k) w[k] = word(recipe_slot_word(base, slot, k));
-        problem = recipe_problem_of(w, base, records, table, capabilities);
+        problem = recipe_problem_of(w, effect_codes, rec_n, table_ids, table_count, capabilities);
         if (!problem) continue;
         if (recipe_problem_count == RECIPE_PROBLEMS_MAX) { ++recipe_problems_more; continue; }
         struct recipe_problem *p = &recipe_problems[recipe_problem_count++];

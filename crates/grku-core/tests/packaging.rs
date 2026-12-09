@@ -1177,10 +1177,10 @@ fn a_package_holds_the_core_file_of_each_build_of_its_camera() {
     // It starts or stops only the Wi-Fi service with an argument; a scan
     // runs the rest.
     assert!(scan.starts_with("case \"$1\" in\nserve)\n"), "{scan}");
-    let scan = scan[scan.find("esac\nmkdir").unwrap() + 5..].to_string();
+    let scan = scan[scan.find("esac\n[ -d").unwrap() + 5..].to_string();
     assert!(
         scan.starts_with(
-            "mkdir -p /media/storage1/GRKU\n\
+            "[ -d /media/storage1/GRKU ] || mkdir -p /media/storage1/GRKU\n\
              if [ ! -e /tmp/grku-boot ]; then\n\
              \x20 : >/tmp/grku-boot\n\
              \x20 read t _ </proc/uptime; echo \"$t load\" >>/media/storage1/GRKU/BOOT.TXT\n\

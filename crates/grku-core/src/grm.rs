@@ -485,7 +485,7 @@ pub fn template(id: &str) -> Result<crate::Files> {
 id = "{id}"
 version = 1
 # The default place in the GRKU root of ADJ and in the GRKU section of
-# MENU: a smaller order first, then by ID. The official modules use 10 to 50.
+# MENU: a smaller order first, then by ID. The official modules use 5 to 50.
 order = {order}
 sources = ["module.c"]
 # Tile n shows value n of the page setting. Tile 0 is the module tile, which
@@ -504,7 +504,7 @@ setting = "MODE"
 off_row = true
 
 # The layer paints while MODE is not 0. The Framing mask paints at order 10,
-# the Framing ratio label at 30.
+# the Crop mask at 15, and Guides at 20.
 [[layers]]
 paint = "module_paint"
 setting = "MODE"

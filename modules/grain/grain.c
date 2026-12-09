@@ -1,13 +1,14 @@
-/* Film-like grain: a plane filter that draws the grain of a color negative
-   printed on paper into each recorded picture, after the grain model of
+/* Film grain: a plane filter that draws the grain of a color negative
+   printed on paper (the Print style) or of a slide film (Slide)
+   into each recorded picture, after the grain model of
    spektrafilm by Andrea Volpato (github.com/andreavolpato/spektrafilm,
    src/spektrafilm/model/grain.py). This is a new implementation of the
    published model for the camera, in integers, not a port of that code.
    Written by piratenpanda for GRKit (pull request #122), ported to GRKU.
 
    The System style leaves the grain to the native grain stage, which blends
-   one noise plane into Y with the same strength at each tone. In the
-   Film-like style the core runs that stage with no amplitude
+   one noise plane into Y with the same strength at each tone. In the Print
+   and Slide styles the core runs that stage with no amplitude
    (grain_film_like in runtime/picture.c), so the rest of what it does stays
    the same, and this filter draws the grain:
 
@@ -89,8 +90,8 @@
    CORE.GRAIN_SIZE the size; Auto follows the ISO as the native grain does:
    small to ISO 400, medium to ISO 800, large above. While Follow Film gives
    the film of the effect (picture_film), the ISO is its exposure index, else
-   that of the shot. GRAIN.TONE gives the
-   tone: 0 Print, a negative printed on paper, or 1 Slide. */
+   that of the shot. GRAIN.STYLE gives the tone: 1 Print, a negative
+   printed on paper, or 2 Slide. */
 #include "grku_module.h"
 
 typedef signed char s8;
@@ -144,12 +145,15 @@ static int sat8(int v) { return v < -128 ? -128 : v > 127 ? 127 : v; }
 const u8 grain_tone_table[TONES] = {0,   0,   0,   16,  50,  82,  113, 140, 165, 187, 206,
                                     221, 234, 243, 250, 254, 255, 253, 249, 242, 233, 221,
                                     207, 191, 173, 152, 130, 107, 81,  55,  28,  0};
-/* The visible grain of a slide film scanned directly (GRAIN.TONE 1, Slide),
+/* The visible grain of a slide film scanned directly (GRAIN.STYLE 2, Slide),
    from its model at 8 i + 3.5 (test.c checks it): a display gamma of 2.2 over
    a film of density 3.5, with half of its particles developed at density
    1.75. It is strongest in the light middle tones, stays in the shadows, and
    falls off only toward the clear film at white (from GRKit e512e81e). */
 const u8 grain_slide_table[TONES] = {0,20,43,64,85,104,122,139,155,170,184,196,208,218,227,235,242,247,251,254,255,255,252,248,242,234,222,208,189,164,130,74};
+/* The values of GRAIN.STYLE that this filter draws (0 is System). */
+#define STYLE_PRINT 1U
+#define STYLE_SLIDE 2U
 /* The tone table of the picture that grain_draw draws: Print or Slide. */
 static const u8 *tone_table = grain_tone_table;
 /* For test.c. */
@@ -1291,8 +1295,8 @@ static u32 seed_of(const PictureSet *set, const Plane *main)
    noise. */
 void grain_draw(PictureSet *set, u32 level, u32 size)
 {
-    /* The tone of the picture: a print, or a slide film (GRAIN.TONE). */
-    tone_table = setting_get(SETTING_TONE) == 1U ? grain_slide_table : grain_tone_table;
+    /* The tone of the picture: a print (GRAIN.STYLE 1), or a slide film (2). */
+    tone_table = setting_get(SETTING_STYLE) == STYLE_SLIDE ? grain_slide_table : grain_tone_table;
     if (!level || level > 4U || !size || size > 3U || !set->count) return;
     const Plane *main = &set->planes[0];
     for (u32 i = 1; i < set->count; ++i)
@@ -1316,7 +1320,8 @@ void grain_draw(PictureSet *set, u32 level, u32 size)
    In the System style the native grain stage draws the grain. */
 void grain_apply(PictureSet *set, u32 level)
 {
-    if (setting_get(SETTING_STYLE) != 1U) return;
+    u32 style = setting_get(SETTING_STYLE);
+    if (style != STYLE_PRINT && style != STYLE_SLIDE) return;
     u32 size = setting_get(USED_CORE_GRAIN_SIZE);
     grain_draw(set, level, size ? size : grain_auto_size(set));
 }

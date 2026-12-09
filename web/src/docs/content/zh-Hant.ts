@@ -983,7 +983,7 @@ export const zhHant: DocsContent = {
         },
         {
           "kind": "p",
-          "text": "部分外觀源自特定底片。在 MENU 的「底片外觀」頁面中開啟**跟隨底片**。選擇此類外觀時，將會為該底片設定對應的顆粒與光暈：顆粒大小設為**自動**，顆粒色調在反轉片時設為**反轉片**、負片時設為**相紙**；防光暈層較弱的底片其光暈色彩設為**猩紅色**，其餘則設為**橙色**。顆粒與光暈會維持原本的開啟或關閉狀態及其強度。自動顆粒大小將依循底片感光度，而非拍攝時的 ISO。自訂配方則會保留各自的設定。"
+          "text": "有些風格源自底片。在「Film Look」頁面開啟 **Follow Film**。選擇這類風格時，會自動設定該底片的 Grain 與 Halation：Grain Size 設為 **Auto**，Grain Style 依正片或負片設為 **Slide** 或 **Print**（僅當 Style 為 Print 或 Slide 時），Halation Color 則依抗光暈層強度設為 **Scarlet** 或 **Orange**。Grain 與 Halation 的開關及強度維持不變。Auto 顆粒大小將跟隨底片感光度，而非拍攝時的 ISO。配方仍保留其自身設定。"
         },
         {
           "kind": "p",
@@ -1183,7 +1183,7 @@ export const zhHant: DocsContent = {
           "items": [
             "在 **配方** 中反白選取一份配方。即時預覽會顯示效果，畫面左側也會顯示它的設定。",
             "按 {{OK}} 套用。ADJ 會關閉，或是在配方中有設定無法套用時顯示訊息。",
-            "配方也會保留 Grain 樣式：系統或類膠片。",
+            "配方也會保留 Grain 樣式：System、Print 或 Slide。",
             "改變主意了嗎？選擇 **復原**，就能把配方改動過的相機設定還原，最多可還原最近 5 個配方。"
           ]
         },
@@ -1657,8 +1657,8 @@ export const zhHant: DocsContent = {
         "modules/grain/grain.c",
         "CHANGELOG.md 1.10.0"
       ],
-      "seo": "RICOH GR 的底片顆粒：強度、大小、底片質感",
-      "lead": "提供四種強度與四種尺寸的底片顆粒，可選擇相機原有繪製或膠片質感。",
+      "seo": "RICOH GR 的底片顆粒：強度、大小、Print 或 Slide",
+      "lead": "四種強度與四種大小的底片顆粒，可模擬相機原生顆粒，或印相與正片的底片顆粒。",
       "keywords": "粒紋感 雜訊 膠片質感 系統 尺寸 強度 弱 中 強 特強 grain noise film-like system size strength weak medium strong extra",
       "blocks": [
         {
@@ -1670,7 +1670,7 @@ export const zhHant: DocsContent = {
             ],
             [
               "樣式",
-              "系統或類膠片"
+              "System、Print 或 Slide"
             ],
             [
               "大小自動",
@@ -1682,8 +1682,8 @@ export const zhHant: DocsContent = {
           "kind": "compare",
           "before": "house-standard-crop",
           "after": "house-grain-crop",
-          "label": "粒紋：強，大小中，膠片質感",
-          "alt": "石牆與遮篷的全尺寸近拍，未開啟與開啟強粒紋感、大小中、樣式膠片質感的對比。"
+          "label": "Grain: Strong, Size Medium, Print",
+          "alt": "石牆與遮陽篷的全尺寸特寫，左側無 Grain，右側 Grain 設為 Strong、Size Medium、Style Print。"
         },
         {
           "kind": "screen",
@@ -1697,14 +1697,13 @@ export const zhHant: DocsContent = {
           "notes": {
             "CORE.GRAIN": "顆粒有多明顯。",
             "CORE.GRAIN_SIZE": "顆粒的大小。**自動**會依拍攝時的 ISO 調整。",
-            "STYLE": "**系統**是相機本身的顆粒。**膠片質感**是彩色負片印相的顆粒：中間調最明顯，純白與純黑沒有顆粒，在彩色照片中會帶有色彩。",
-            "ICON": "在拍攝畫面上顯示顆粒圖示。",
-            "TONE": "僅適用於**底片質感**。**相紙**呈現負片沖印至相紙上的顆粒感，於中間調最為明顯。**反轉片**呈現正片直接掃描的顆粒感：於亮部中間調最為明顯，並保留在陰影區域中。"
+            "STYLE": "**System** 為相機原生顆粒。**Print** 模擬負片印於紙上的顆粒：中間調最明顯，黑白區域無顆粒。**Slide** 模擬直接掃描的正片顆粒：亮部中間調最明顯，且陰影處仍保留顆粒。在彩色照片中，Print 與 Slide 呈現彩色顆粒。",
+            "ICON": "在拍攝畫面上顯示顆粒圖示。"
           }
         },
         {
           "kind": "p",
-          "text": "在粒紋感按下 {{Fn}} 可設定**大小**與**樣式**。膠片質感採用 Andrea Volpato 的 spektrafilm 粒紋模型。"
+          "text": "在 Grain 上按 {{Fn}} 以設定 **Size** 與 **Style**。Print 與 Slide 採用 Andrea Volpato 的 spektrafilm 顆粒模型。"
         }
       ]
     },

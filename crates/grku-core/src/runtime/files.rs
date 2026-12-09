@@ -63,8 +63,10 @@ pub const BOOT_LOG: &str = "BOOT.TXT";
 /// (runtime/installer.c, `BOOT_LOG_LINES`).
 /// The core file that installed at the last start, in the data folder.
 pub const CORE_CHOICE: &str = "CORE.TXT";
-/// The marker in RAM of the first SCAN.SH of a power-on.
-const BOOT_MARK: &str = "/tmp/grku-boot";
+/// The marker in RAM of the first SCAN.SH of a power-on. Only a start that
+/// installs through Linux runs SCAN.SH, so a running service without it was
+/// installed by the fast-boot files.
+pub const BOOT_MARK: &str = "/tmp/grku-boot";
 /// The marker in RAM of the service (`SERVE_FILE`) while SCAN.SH keeps it
 /// running: the process ID of the service. SCAN.SH removes it as it stops
 /// starting the service.
@@ -269,7 +271,8 @@ pub fn package_runtime_files_with(binaries: &[&[u8]], fast: &Files, icon_stride:
     // runs. When no service runs, a stop clears the mark
     // of the service (`SERVE_MARK_STOPPED`) and removes `SERVE_MARK`, which
     // also ends a pause before a restart. A process that is not yet the copy
-    // in RAM is still starting: the loader asks again. The subshell runs apart from the script, with
+    // in RAM, or an empty mark before its process ID, is still starting: the
+    // loader asks again. The subshell runs apart from the script, with
     // no input or output, so that `lcmd` does not wait for it. Either way
     // SCAN.SH ends there: it writes nothing to the card, because the camera
     // may then be saving pictures.
@@ -316,13 +319,15 @@ pub fn package_runtime_files_with(binaries: &[&[u8]], fast: &Files, icon_stride:
          {SCAN_STOP_ARGUMENT})\n\
          \x20 if [ -e {SERVE_MARK} ] && read pid _ <{SERVE_MARK} && [ -e /proc/$pid ]; then\n\
          \x20   grep -q -- {SERVE_FROM_RAM} /proc/$pid/cmdline && kill -TERM \"$pid\"\n\
+         \x20 elif [ -e {SERVE_MARK} ] && [ ! -s {SERVE_MARK} ]; then\n\
+         \x20   :\n\
          \x20 else\n\
          \x20   rm -f {SERVE_MARK}\n\
          \x20   [ -e {serve} ] && {serve} {SERVE_MARK_STOPPED}\n\
          \x20 fi\n\
          \x20 exit 0 ;;\n\
          esac\n\
-         mkdir -p {LINUX_DATA_DIRECTORY}\n\
+         [ -d {LINUX_DATA_DIRECTORY} ] || mkdir -p {LINUX_DATA_DIRECTORY}\n\
          if [ ! -e {BOOT_MARK} ]; then\n\
          \x20 : >{BOOT_MARK}\n\
          \x20 {load}\

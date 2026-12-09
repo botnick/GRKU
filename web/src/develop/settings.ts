@@ -9,7 +9,7 @@ export interface GrainSettings {
   level: number;
   /** CORE.GRAIN_SIZE: 0 Auto (by ISO), 1 Small, 2 Medium, 3 Large. */
   size: number;
-  /** GRAIN.TONE of the Film-like grain: 0 Print, 1 Slide. */
+  /** The tone of the film grain: 0 Print, 1 Slide (GRAIN.STYLE 1 or 2 on the camera). */
   tone?: number;
 }
 

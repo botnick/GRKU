@@ -18,13 +18,15 @@ serve)
 stop)
   if [ -e /tmp/grku-serve ] && read pid _ </tmp/grku-serve && [ -e /proc/$pid ]; then
     grep -q -- --from-ram /proc/$pid/cmdline && kill -TERM "$pid"
+  elif [ -e /tmp/grku-serve ] && [ ! -s /tmp/grku-serve ]; then
+    :
   else
     rm -f /tmp/grku-serve
     [ -e /media/storage1/SCRIPT/GRKU/SERVE.BIN ] && /media/storage1/SCRIPT/GRKU/SERVE.BIN --mark-stopped
   fi
   exit 0 ;;
 esac
-mkdir -p /media/storage1/GRKU
+[ -d /media/storage1/GRKU ] || mkdir -p /media/storage1/GRKU
 if [ ! -e /tmp/grku-boot ]; then
   : >/tmp/grku-boot
   read t _ </proc/uptime; echo "$t load" >>/media/storage1/GRKU/BOOT.TXT

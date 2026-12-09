@@ -82,11 +82,17 @@ module_gamma_dirty:
     // saturation) and the YCbCr matrix (+7, the post matrix) on the next
     // update: their stages have already run. This hook runs only for
     // ImageTuningLiveview.
+    // A record change also forgets the gamma key (.Lgamma_cached). The
+    // parametric curve of some native types (such as Cinema in the Image
+    // Control preview of ADJ) fills the gamma table without GAMMA_BUILT, so
+    // after it the key of the record would still match and skip the upload.
     ldr r1, =GRKU_HEADER_REFERENCE
     ldr r2, [r1, #GRKU_HOST_LIVE_RECORD]
     str r0, [r1, #GRKU_HOST_LIVE_RECORD]
     subs r2, r2, r0
     movne r2, #1
+    movne r12, #0
+    strne r12, [r1, #GRKU_HOST_GAMMA_KEY]
     ldr r12, [r1, #GRKU_HOST_PARAMETER_CHANGES]
     ldr lr, [r1, #GRKU_HOST_LIVE_PARAMETER_CHANGES]
     str r12, [r1, #GRKU_HOST_LIVE_PARAMETER_CHANGES]
@@ -144,8 +150,8 @@ grain_level:
     cmp r3, #3
     bx lr
 
-// The flags ne while the Grain module draws the grain itself (its Film-like
-// style, grain_film_like): the native stage then runs as for the System
+// The flags ne while the Grain module draws the grain itself (its film
+// styles, grain_film_like): the native stage then runs as for the System
 // style, so whatever else it does stays the same, but with no amplitude,
 // and the plane filter of the module adds the grain. Keeps the registers.
 grain_module_draws:
@@ -277,7 +283,7 @@ grain_strength:
 // so a larger r5 stays inside 0..255. Extra Strong scales r5. The default grain
 // of a Monochrome look takes the amplitude that GR IV Monochrome reads for a
 // full picture at strength 2 and size 1: 80, where a color camera reads 40. A
-// small picture reads 13 on both. In the Film-like style r5 is 0, so each
+// small picture reads 13 on both. In the film styles r5 is 0, so each
 // entry is its input.
 .global grain_amplitude
 grain_amplitude:
@@ -355,7 +361,7 @@ grain_particle:
 #ifdef HOOK_GRAIN_AMPLITUDE
 // GR III replaces `cmp r5, #2`, the first test of the amplitude choice by the
 // Particle r5 (256, 128, or 64), and goes on after it (0x5367ae40) with r6 =
-// the amplitude. Extra Strong takes GRAIN_EXTRA, and the Film-like style 0
+// the amplitude. Extra Strong takes GRAIN_EXTRA, and the film styles 0
 // (the fill is neutral then too, grain_noise). r3 and lr are free here.
 .global grain_amplitude
 grain_amplitude:

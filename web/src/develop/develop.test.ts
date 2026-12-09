@@ -93,7 +93,7 @@ describe('the recipe', () => {
       [
         'Film Look: Portra 400',
         'Glow: Bloom Weak, Halation Off',
-        'Grain: Weak, Size Small, Style Film-like',
+        'Grain: Weak, Size Small, Style Print',
         "Date Imprint: 'YY M D, Date Font Classic, Date Color Standard, Date Size M, Date Corner Bottom Right, Date Glow On, Caption GRKU ♥, Date Position Film",
         'Border: Instant, Color White',
       ].join('\n'),

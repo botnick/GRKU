@@ -37,6 +37,10 @@ static unsigned test_crop_bits = 0x3f800000U, test_crop_sets;
 /* The native Image Control type plus 1 (runtime/menu.c). */
 static unsigned native_ic_value;
 #define MENU_NATIVE_IC_TYPE() (native_ic_value)
+/* The half-press of the shutter (family header). */
+#undef SHUTTER_HALF_PRESSED
+static unsigned test_half_pressed;
+#define SHUTTER_HALF_PRESSED() (test_half_pressed)
 /* The controller factory gives the TopMenu instance, which the GRKU section
    takes out of it (runtime/menu_section.h). */
 #undef FW_CONTROLLER_FACTORY
@@ -218,6 +222,9 @@ static unsigned persist_timer_ids, persist_timer_ms, persist_barriers;
 /* GR IV: the App timer of a crop change that waits for a shot. */
 static unsigned crop_wait_ids, crop_wait_ms;
 #define CROP_WAIT_TIMER_START(ms) (crop_wait_ms = (ms), 0x20000U + ++crop_wait_ids)
+/* The App timer of the wait after Execute on the Update page. */
+static unsigned update_wait_ids;
+#define UPDATE_WAIT_TIMER_START(ms) ((void)(ms), 0x30000U + ++update_wait_ids)
 /* The native slots of the user modes (runtime/mode_dial.h): a settings
    record of the test at TEST_RECORD, whose byte 0 marks its content and
    which holds the name of slot n at TEST_NAME(n) and its registered flag at
@@ -2193,6 +2200,14 @@ static void a_save_left_without_ok_keeps_no_recipe(void)
     ui_keyboard_change(test_header, KEYBOARD_CONTROLLER + 1U);
     recipe_renamed_back(0);
     assert(recipe_entries(test_header) == 1);
+    /* The loader saves a new recipe only after OK, so a camera that turns
+       off with the keyboard open keeps no recipe. */
+    u32 changes = test_header[GRKU_HOST_RECIPE_CHANGES / 4], e = recipe_save(test_header);
+    assert(test_header[GRKU_HOST_RECIPE_CHANGES / 4] == changes);
+    ui_keyboard_text(test_header, recipe_keyboard_text(test_header, e), UI_KEYBOARD_SHORT);
+    ui_word(test_header, UI_KEYBOARD_RESULT)[0] = UI_KEYBOARD_OK;
+    recipe_named(e);
+    assert(recipe_entries(test_header) == 2 && test_header[GRKU_HOST_RECIPE_CHANGES / 4] == changes + 1);
 }
 
 /* The page lists the recipes that show in ADJ, by their names. OK on one
@@ -2538,6 +2553,55 @@ static void direct_settings_have_independent_rows(void)
     assert(settings_target(h, TEST_OBJECTS) == DATE_MODULE);
 }
 
+static void a_native_value_page_measures_its_own_title(void)
+{
+    reset();
+    test_header[GRKU_HOST_SERVICES / 4] = TEST_SERVICES;
+    /* Each native value page shows on the shared SelectMenuController with
+       the title ID of its borrowed page, and the title view measures its text
+       only when that ID changes. Strength of Grain after Color of Halation
+       (both row 1) showed "Stren". The page keeps the title view that it
+       showed, and the next value page resets it before its start. */
+    static const u32 row_texts[] = SETTINGS_ROW_TEXTS, pages[] = SETTINGS_PAGES;
+    volatile u32 *block = settings_block(test_header);
+    const u32 title = TEST_OBJECTS + 0x2c00;
+    test_header[GRKU_HOST_SETTINGS / 4] = DATE_MODULE + 1;
+    ((volatile u8 *)block)[SUBMENU_KIND_ROWS] = 2;
+    assert(!check_word(test_header, CHECK_TITLE)[0]);
+    /* Before a value page showed its title, nothing is reset. */
+    view_calls = 0;
+    assert(menu_settings_controller(pages[1]) == pages[1]);
+    assert(!view_called(FW_STRING_VIEW_RESET));
+    /* The title of the open value page keeps its view. */
+    assert(menu_text_override(title, row_texts[1]) == ((u32)(block + SETTINGS_LABELS / 4 + 4) | 1U));
+    assert(check_word(test_header, CHECK_TITLE)[0] == title);
+    /* A row label of the settings page is not the title. */
+    assert(menu_settings_controller(SETTINGS_SUBMENU) == SETTINGS_SUBMENU);
+    menu_text_override(title + 4, row_texts[1]);
+    assert(check_word(test_header, CHECK_TITLE)[0] == title);
+    /* The next value page resets the title view, which still shows the
+       title ID of a borrowed page. */
+    MENU_OBJECT_HALF(title, STRING_VIEW_TEXT) = (unsigned short)row_texts[1];
+    view_calls = 0;
+    assert(menu_settings_controller(pages[1]) == pages[1]);
+    int at = view_index(FW_STRING_VIEW_RESET);
+    assert(at >= 0 && view_args[at][0] == title && !view_args[at][1] && !view_args[at][2]);
+    /* So does a native value page after it, which has the same title ID. */
+    test_header[GRKU_HOST_SETTINGS / 4] = 0;
+    view_calls = 0;
+    assert(menu_settings_controller(pages[1]) == pages[1]);
+    at = view_index(FW_STRING_VIEW_RESET);
+    assert(at >= 0 && view_args[at][0] == title);
+    /* A view that shows another text ID is no longer the title: the menu
+       freed it, and nothing resets it. */
+    MENU_OBJECT_HALF(title, STRING_VIEW_TEXT) = 0x1234;
+    view_calls = 0;
+    assert(menu_settings_controller(pages[1]) == pages[1]);
+    assert(!view_called(FW_STRING_VIEW_RESET));
+    MENU_OBJECT_HALF(title, STRING_VIEW_TEXT) = 0;
+    check_word(test_header, CHECK_TITLE)[0] = 0;
+}
+
 static void the_date_imprint_settings_page_reads_and_stores_values(void)
 {
     reset();
@@ -2784,7 +2848,7 @@ static void the_adj_order_page_moves_modules(void)
     {
         volatile u32 *block = settings_block(test_header);
         static const u32 row_texts[] = SETTINGS_ROW_TEXTS, pages[] = SETTINGS_PAGES;
-        const u32 kind = 0x21c, view = 0x59200000;
+        const u32 kind = 0x21c, view = TEST_OBJECTS + 0x2c00;
         _Static_assert(sizeof(row_texts) / sizeof(row_texts[0]) == SETTINGS_LABEL_ROWS, "A label for each row");
         ((volatile u8 *)block)[SUBMENU_KIND_ROWS] = SETTINGS_LABEL_ROWS;
         block[SUBMENU_KIND_ROW_KINDS / 4] = kind;
@@ -3342,6 +3406,10 @@ static void the_service_reads_and_changes_the_recipes(void)
     words[0] = 12;
     assert(look_command(GRKU_CONTROL_RECIPE_DELETE, words, 1, &length) == GRKU_CONTROL_BUSY && recipe_count(h) == 3);
     services_word(h, SERVICES_MENU + MENU_ROWS_CURRENT)[0] = 0x4000000;
+    /* Nor while GRKU borrows the keyboard, whose return acts on a slot. */
+    ui_word(h, UI_KEYBOARD)[0] = UI_KEYBOARD_SHOWN;
+    assert(look_command(GRKU_CONTROL_RECIPE_DELETE, words, 1, &length) == GRKU_CONTROL_BUSY && recipe_count(h) == 3);
+    ui_word(h, UI_KEYBOARD)[0] = 0;
     assert(look_command(GRKU_CONTROL_RECIPE_DELETE, words, 1, &length) == 0 && recipe_count(h) == 2);
     assert(look_command(GRKU_CONTROL_RECIPE_DELETE, words, 1, &length) == GRKU_CONTROL_CHANGED);
     /* An apply leaves an undo step, and the undo removes it. */
@@ -4406,7 +4474,7 @@ static void the_guides_menu_page_lists_enable_options_and_settings(void)
     static const u32 pages[] = SETTINGS_PAGES;
     static const u16 row_texts[] = SETTINGS_ROW_TEXTS;
     volatile u32 *h = test_header, *block = settings_block(test_header), *menu = services_word(test_header, SERVICES_MENU);
-    const u32 guides = TEST_PAGE + 2 * TEST_PAGE_SIZE, view = 0x5a000000, kind = 0x21c;
+    const u32 guides = TEST_PAGE + 2 * TEST_PAGE_SIZE, view = TEST_OBJECTS + 0x2c00, kind = 0x21c;
     const Setting *page;
     /* The page of Guides has six rows: Enable, Options, then the four
        settings of the module. */
@@ -4492,7 +4560,7 @@ static void the_options_page_toggles_its_values(void)
     static const u32 pages[] = SETTINGS_PAGES;
     static const u16 row_texts[] = SETTINGS_ROW_TEXTS;
     volatile u32 *h = test_header, *menu = services_word(test_header, SERVICES_MENU);
-    const u32 view = 0x5a000000;
+    const u32 view = TEST_OBJECTS + 0x2c00;
     /* The options page lists the guide styles but Off. Its title names
        the module; MENU reads Back; OK keeps the native word in English
        and reads Toggle in Chinese. */
@@ -4788,20 +4856,22 @@ static void the_film_look_menu_page_lists_film_stocks(void)
 
 /* Follow Film, the row of Film Look after Film Stock, On then Off. While it
    is On, a choice of an effect with film data sets Grain size Auto, the
-   Grain tone, and the Halation color of its film (runtime/follow_film.h).
-   The same effect again, an effect without film data, a recipe, and Follow
-   Film Off change nothing. */
+   film style of Grain, and the Halation color of its film
+   (runtime/follow_film.h). The same effect again, an effect without film
+   data, a recipe, and Follow Film Off change nothing, and the System style
+   of Grain stays. */
 static void follow_film_sets_the_grain_and_halation_of_the_film(void)
 {
     install_menu_pages();
     volatile u32 *h = test_header, *menu = services_word(test_header, SERVICES_MENU);
-    const u32 tone = 2 + 18 * 3 + 1, color = 2 + 19 * 3 + 1, follow = 2 + 20 * 3 + 1;
+    const u32 style = 2 + 18 * 3 + 1, color = 2 + 19 * 3 + 1, follow = 2 + 20 * 3 + 1;
     const u32 film = TEST_OBJECTS + GRKU_RECORD_SIZE;
     u32 recipe[GRKU_RECIPE_WORDS] = {0};
     const Setting *page;
     settings_memory[0] = 21;
-    settings_memory[tone - 1] = recipe_setting_ids[GRKU_RECIPE_SETTING_GRAIN_TONE];
-    settings_memory[tone + 1] = 2;
+    settings_memory[style - 1] = recipe_setting_ids[GRKU_RECIPE_SETTING_GRAIN_STYLE];
+    settings_memory[style] = 1;
+    settings_memory[style + 1] = 3;
     settings_memory[color - 1] = recipe_setting_ids[GRKU_RECIPE_SETTING_HALATION_COLOR];
     settings_memory[color] = 1;
     settings_memory[color + 1] = 5;
@@ -4826,9 +4896,9 @@ static void follow_film_sets_the_grain_and_halation_of_the_film(void)
     assert(settings_memory[follow] == 1 && h[GRKU_HOST_MANAGE_COPY / 4 + GRKU_MANAGE_COPY_FOLLOW_FILM] == 2);
     page[1].set(h, 2);
     assert(h[GRKU_HOST_ACTIVE / 4] == film && !setting_value(h, GRKU_CORE_GRAIN_SIZE));
-    assert(settings_memory[tone] == 1 && settings_memory[color] == 4);
+    assert(settings_memory[style] == 2 && settings_memory[color] == 4);
     h[GRKU_HOST_GRAIN_SIZE / 4] = 2;
-    settings_memory[tone] = 0;
+    settings_memory[style] = 1;
     settings_memory[color] = 1;
     page[1].set(h, 2);
     page[1].set(h, 1);
@@ -4837,7 +4907,12 @@ static void follow_film_sets_the_grain_and_halation_of_the_film(void)
     page[2].set(h, 1);
     page[1].set(h, 2);
     assert(h[GRKU_HOST_ACTIVE / 4] == film && setting_value(h, GRKU_CORE_GRAIN_SIZE) == 2);
-    assert(!settings_memory[tone] && settings_memory[color] == 1 && !settings_memory[follow]);
+    assert(settings_memory[style] == 1 && settings_memory[color] == 1 && !settings_memory[follow]);
+    page[2].set(h, 0);
+    settings_memory[style] = 0;
+    page[1].set(h, 1);
+    page[1].set(h, 2);
+    assert(h[GRKU_HOST_ACTIVE / 4] == film && !settings_memory[style] && settings_memory[color] == 4);
 }
 
 /* The values of a module setting get their order from CORE.ORDER of the
@@ -5806,6 +5881,23 @@ static void the_mode_dial_lets_go_of_a_changed_slot(void)
     dial_loaded = 1;
     dial_fire();
     assert(!dial_has_set(h, 2) && !services_word(h, SERVICES_DIAL + DIAL_SYNC)[0]);
+    /* The check of the page on the user mode whose snapshot applies: the
+       shared settings come back when the timer lands again. */
+    dial_to(DIAL_P);
+    dial_fire();
+    dial_saved_settings();
+    dial_save_as(2, "Night");
+    dial_saved_base();
+    dial_to(DIAL_U(2));
+    dial_fire();
+    assert(dial_saved_applies());
+    memcpy(record_memory + TEST_NAME(2), "Mine", 5);
+    dial_page_opens(h);
+    assert(!dial_has_set(h, 2) && dial_value(h, 2) == GRKU_DIAL_VALUE_ON);
+    dial_fire();
+    assert(dial_base());
+    dial_to(DIAL_P);
+    dial_fire();
     /* GR III can give two user modes one box. A save for U2, whose box U1
        has too, writes a box that no user mode has and that is not registered
        (box 2 is registered), and then gives it to U2: U1 keeps its box and
@@ -5998,6 +6090,15 @@ static void an_older_dial_file_keeps_what_each_position_does(void)
     dial_to(DIAL_U(1));
     dial_fire();
     assert(manage_grku_off(h));
+    /* A move of the dial before the first shooting screen lands before the
+       upgrade: the dial lands again after it. */
+    dial_reset();
+    h[GRKU_HOST_DIAL_SHARED_OFF / 4] = 1;
+    dial_to(DIAL_TV);
+    dial_fire();
+    assert(!manage_grku_off(h));
+    dial_start(DIAL_TV);
+    assert(h[GRKU_HOST_DIAL_SHARED_OFF / 4] == all && manage_grku_off(h));
     /* When the page opens: U2 keeps its snapshot, U3 Off stays Off. */
     dial_reset();
     dial_start(DIAL_P);
@@ -6219,6 +6320,42 @@ static void the_section_rows_follow_the_listed_modules(void)
            same(update->value_text(h, 0), "Restart to apply") && same(grku_value(h), "Restart to apply"));
     /* A confirmed update asks nothing more. */
     assert(!update->select(h, TEST_OBJECTS + 0x800U, 0));
+    /* With the canvas of the page, Execute keeps the box without buttons
+       while the resident loader takes the confirmation, as MENU draws the
+       rows only when the page starts. The test cannot show the box, so it
+       sets it, and calls each step of the wait as its timer would. */
+    volatile u32 *mode = ui_word(h, UI_MODE), *steps = ui_word(h, UI_VALUE);
+    check[CHECK_RADIO / 4] = TEST_OBJECTS + 0x800U;
+    check[CHECK_ID / 4] = settings_pages[0];
+    MENU_OBJECT_WORD(TEST_OBJECTS + 0x800U, SETTINGS_RETURN_TARGET) = SETTINGS_SUBMENU;
+    mode[0] = UI_WAIT;
+    steps[0] = 0;
+    update_menu_waited(TEST_OBJECTS + 0x800U);
+    assert(mode[0] == UI_WAIT && update_wait_ids == 1 && ui_word(h, UI_TIMER)[0] == 0x30001U &&
+           controller_changes == 3);
+    ui_word(h, UI_TIMER)[0] = 0;
+    /* The update is ready: the page returns, which reads Restart to apply. */
+    h[GRKU_HOST_UPDATE / 4] = GRKU_UPDATE_READY;
+    update_menu_waited(TEST_OBJECTS + 0x800U);
+    assert(mode[0] == UI_NONE && controller_changes == 4 && controller_to == SETTINGS_SUBMENU);
+    /* The service replaced the update: it waits again, and the page asks
+       for the new version (without the canvas of the test, the box does not
+       open and the page returns). */
+    mode[0] = UI_WAIT;
+    h[GRKU_HOST_UPDATE / 4] = GRKU_UPDATE_WAITING;
+    h[GRKU_HOST_UPDATE_VERSION / 4] = 1U << 16 | 7U << 8 | 13U;
+    update_menu_waited(TEST_OBJECTS + 0x800U);
+    assert(mode[0] == UI_NONE && same((const u16 *)recipe_text_at(h, RECIPE_BOX_AT), "Install GRKU 1.7.13?"));
+    /* A loader that does not answer ends the wait after UPDATE_WAIT_TRIES. */
+    mode[0] = UI_WAIT;
+    h[GRKU_HOST_UPDATE / 4] = GRKU_UPDATE_CONFIRMED;
+    steps[0] = UPDATE_WAIT_TRIES - 1U;
+    controller_changes = 0;
+    update_menu_waited(TEST_OBJECTS + 0x800U);
+    assert(mode[0] == UI_NONE && controller_changes == 1);
+    MENU_OBJECT_WORD(TEST_OBJECTS + 0x800U, SETTINGS_RETURN_TARGET) = 0;
+    check[CHECK_RADIO / 4] = check[CHECK_ID / 4] = 0;
+    h[GRKU_HOST_UPDATE_VERSION / 4] = 1U << 16 | 7U << 8 | 12U;
     h[GRKU_HOST_UPDATE / 4] = GRKU_UPDATE_READY;
     assert(same(grku_value(h), "Restart to apply"));
     /* Without a version, the texts leave it out. */
@@ -6773,8 +6910,9 @@ static void the_shutdown_screen_takes_a_usable_file(void)
 }
 /* The first shooting screen checks the file once, while the setting is on,
    so a power-off reads the card only for a usable file, through the
-   firmware. The Wi-Fi service asks for a check after it changes the file.
-   A power-off before a check checks the file then. */
+   firmware. The Wi-Fi service holds the picture while it changes the file
+   and asks for a check after. A power-off before a check checks the file
+   then. */
 static void the_shutdown_screen_checks_its_file_at_the_start(void)
 {
     install_stock_tab(10, 3);
@@ -6792,6 +6930,16 @@ static void the_shutdown_screen_checks_its_file_at_the_start(void)
     assert(look_command(GRKU_CONTROL_GOODBYE_CHECK, 0, 0, &length) == 0 && length == 4 && control_words[0] == 1);
     goodbye_reads = 0;
     assert(goodbye_shown() && goodbye_reads == 0);
+    /* Before it changes the file, the service holds the picture: neither a
+       power-off nor the first shooting screen reads the card, until the
+       check after the change. */
+    const u32 hold = 1;
+    assert(look_command(GRKU_CONTROL_GOODBYE_CHECK, &hold, 1, &length) == 0 && length == 4 && control_words[0] == 0);
+    goodbye_reads = 0;
+    menu_viewfinder(VIEWFINDER_READY);
+    assert(!goodbye_shown() && goodbye_reads == 0);
+    assert(look_command(GRKU_CONTROL_GOODBYE_CHECK, 0, 0, &length) == 0 && control_words[0] == 1);
+    assert(goodbye_shown() && goodbye_reads == 1);
     goodbye_length = 0;
     /* With the setting off at the start, the power-off checks the file. */
     install_stock_tab(10, 3);
@@ -7017,9 +7165,9 @@ static void fn_steps_the_setting_of_its_row(void)
     *page_at(page) = 40;
 }
 
-#ifdef FW_QUEUE_COMPLETE
-/* GR IV: a crop change that waits for a shot tries again on its timer, and
-   applies when the back end has written the shot. */
+/* A crop change that waits tries again on its timer: during a half-press,
+   and on GR IV while the back end makes a shot. It applies after the
+   release, and after the back end has written the shot. */
 static void crop_waits_on_its_timer(void)
 {
     volatile u32 *timer;
@@ -7028,18 +7176,25 @@ static void crop_waits_on_its_timer(void)
     timer = services_word(test_header, SERVICES_CROP_TIMER);
     /* A factor that the camera does not know: crop_sync sets Off. */
     test_crop_bits = 0x12345678U;
-    test_header[GRKU_HOST_CROP_QUEUE_FLAGS / 4] = CROP_QUEUE_STARTED;
+    test_half_pressed = 1;
     crop_follow(test_header);
     assert(test_crop_sets == sets && crop_wait_ms == CROP_WAIT_MS);
     assert(timer[0] == 0x20000U + crop_wait_ids);
     ui_timer_fired(0, timer[0]);
     assert(test_crop_sets == sets && timer[0] == 0x20000U + crop_wait_ids);
+    test_half_pressed = 0;
+#ifdef FW_QUEUE_COMPLETE
+    test_header[GRKU_HOST_CROP_QUEUE_FLAGS / 4] = CROP_QUEUE_STARTED;
+    ui_timer_fired(0, timer[0]);
+    assert(test_crop_sets == sets && timer[0] == 0x20000U + crop_wait_ids);
     test_header[GRKU_HOST_CROP_QUEUE_FLAGS / 4] |= CROP_QUEUE_WRITTEN;
+#endif
     ui_timer_fired(0, timer[0]);
     assert(test_crop_sets == sets + 1 && test_crop_bits == 0x3f800000U && !timer[0]);
+#ifdef FW_QUEUE_COMPLETE
     test_header[GRKU_HOST_CROP_QUEUE_FLAGS / 4] = 0;
-}
 #endif
+}
 /* GR IIIx names the crops by the focal lengths of its 40 mm lens, in the
    texts and in the tiles after those of the other cameras. The other
    cameras keep the module texts and tiles, and so do other settings and
@@ -7434,9 +7589,7 @@ static void the_end_of_a_session_counts_a_module_that_no_export_holds(void)
 int main(void)
 {
     crops_name_the_focal_lengths_of_the_lens();
-#ifdef FW_QUEUE_COMPLETE
     crop_waits_on_its_timer();
-#endif
     fn_steps_the_setting_of_its_row();
     registered_icons_use_committed_values_and_restore_the_native_slot();
     the_root_reads_off_without_a_committed_effect();
@@ -7483,6 +7636,7 @@ int main(void)
     the_root_shows_only_visible_module_pages();
     adj_reopens_on_the_row_of_the_last_module();
     the_date_imprint_settings_page_reads_and_stores_values();
+    a_native_value_page_measures_its_own_title();
     direct_settings_have_independent_rows();
     the_adj_order_page_moves_modules();
     the_adj_order_page_has_a_row_for_each_module();

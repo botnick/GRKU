@@ -10,12 +10,9 @@ values = ["อัตโนมัติ", "เล็ก", "กลาง", "ให
 
 [settings.STYLE]
 label = "รูปแบบ"
-values = ["ตามระบบ", "แบบฟิล์ม"]
+values = ["ตามระบบ", "พรินต์", "สไลด์"]
 
 [settings.ICON]
 label = "แสดงไอคอน"
 values = ["เปิด", "ปิด"]
 
-[settings.TONE]
-label = "โทน"
-values = ["พรินต์", "สไลด์"]

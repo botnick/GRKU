@@ -67,7 +67,8 @@ pub struct Reply {
     pub bytes: Vec<u8>,
 }
 
-const POLL: Duration = Duration::from_millis(10);
+const POLL_MIN: Duration = Duration::from_millis(5);
+const POLL_MAX: Duration = Duration::from_millis(40);
 
 /// How one exchange ended.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -138,6 +139,7 @@ impl<M: MailboxIo> Client<M> {
     /// Free the slot: wait for the answer to a request that an earlier
     /// service left, and release it. False when no answer came in time.
     fn settle(&mut self, deadline: Instant) -> Result<bool> {
+        let mut poll = POLL_MIN;
         loop {
             let (request, ready, release) = self.markers()?;
             if request == ready {
@@ -147,10 +149,12 @@ impl<M: MailboxIo> Client<M> {
                 }
                 return Ok(true);
             }
-            if Instant::now() >= deadline {
+            let now = Instant::now();
+            if now >= deadline {
                 return Ok(false);
             }
-            std::thread::sleep(POLL);
+            std::thread::sleep(poll.min(deadline - now));
+            poll = (poll * 2).min(POLL_MAX);
         }
     }
     fn submit(&mut self, epoch: [u32; 4], command: u32, payload: &[u8]) -> Result<u32> {
@@ -176,21 +180,27 @@ impl<M: MailboxIo> Client<M> {
         }
         self.memory.sync()?;
         self.memory.write(CONTROL_REQUEST, request + 1);
-        self.memory.sync()?;
+        // From here the App task can take the request, so a failure is not
+        // an error of the send: `answer` syncs again and `exchange` reports
+        // the outcome as unknown.
+        let _ = self.memory.sync();
         Ok(request + 1)
     }
     /// The answer to request `sequence`, released, or None at the deadline.
     fn answer(&mut self, sequence: u32, deadline: Instant) -> Result<Option<Reply>> {
+        let mut poll = POLL_MIN;
         loop {
             let (request, ready, _) = self.markers()?;
             ensure!(request == sequence, "Another producer used the mailbox");
             if ready == sequence {
                 break;
             }
-            if Instant::now() >= deadline {
+            let now = Instant::now();
+            if now >= deadline {
                 return Ok(None);
             }
-            std::thread::sleep(POLL);
+            std::thread::sleep(poll.min(deadline - now));
+            poll = (poll * 2).min(POLL_MAX);
         }
         let length = self.memory.read(CONTROL_RESPONSE_LENGTH) as usize;
         ensure!(
@@ -237,9 +247,11 @@ impl<M: MailboxIo> Client<M> {
             ensure!(self.epoch() != [0; 4], "The runtime kept no epoch");
         }
         let sequence = self.submit(self.epoch(), command, payload)?;
-        Ok(match self.answer(sequence, deadline)? {
-            Some(reply) => Exchange::Answered(reply),
-            None => Exchange::Unanswered,
+        // The App task can run the command whatever this side reads: an
+        // answer that does not read leaves its outcome unknown.
+        Ok(match self.answer(sequence, deadline) {
+            Ok(Some(reply)) => Exchange::Answered(reply),
+            Ok(None) | Err(_) => Exchange::Unanswered,
         })
     }
 }
@@ -648,6 +660,8 @@ pub(crate) mod tests {
         pub words: Vec<u32>,
         pub stalled: bool,
         pub fail_sync: bool,
+        /// The sync after the App task answered a command fails.
+        pub fail_after_answer: bool,
         pub handler: Handler,
         pub commands: Vec<u32>,
     }
@@ -657,6 +671,7 @@ pub(crate) mod tests {
                 words: vec![0; CONTROL_WORDS],
                 stalled: false,
                 fail_sync: false,
+                fail_after_answer: false,
                 handler: Box::new(|_, _| (CONTROL_UNSUPPORTED, Vec::new())),
                 commands: Vec::new(),
             };
@@ -676,7 +691,7 @@ pub(crate) mod tests {
         fn consume(&mut self) {
             let request = self.words[CONTROL_REQUEST / 4];
             if self.stalled
-                || request == self.words[CONTROL_READY / 4]
+                || request != self.words[CONTROL_READY / 4] + 1
                 || self.words[CONTROL_READY / 4] != self.words[CONTROL_RELEASE / 4]
             {
                 return;
@@ -694,8 +709,25 @@ pub(crate) mod tests {
             {
                 (CONTROL_BAD_CONTEXT, Vec::new())
             } else if command == CONTROL_ATTACH {
-                if attached {
-                    (CONTROL_BAD_CONTEXT, Vec::new())
+                // As control_poll_once: an attach with the installed epoch
+                // changes nothing.
+                let nonce: Vec<u32> = payload
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
+                    .map(|bytes| u32::from_le_bytes(*bytes))
+                    .collect();
+                if payload.len() != 16 {
+                    (CONTROL_BAD_LENGTH, Vec::new())
+                } else if nonce.iter().all(|word| *word == 0) {
+                    (CONTROL_INVALID, Vec::new())
+                } else if attached {
+                    let result = if nonce == epoch {
+                        0
+                    } else {
+                        CONTROL_BAD_CONTEXT
+                    };
+                    (result, Vec::new())
                 } else {
                     for (i, bytes) in payload.as_chunks::<4>().0.iter().enumerate() {
                         self.words[CONTROL_EPOCH / 4 + i] = u32::from_le_bytes(*bytes);
@@ -719,6 +751,7 @@ pub(crate) mod tests {
             self.words[CONTROL_RESULT / 4] = result;
             self.words[CONTROL_CLAIMED / 4] = request;
             self.words[CONTROL_READY / 4] = request;
+            self.fail_sync |= self.fail_after_answer && command != CONTROL_ATTACH;
         }
     }
     impl MailboxIo for Memory {
@@ -818,6 +851,15 @@ pub(crate) mod tests {
             client.exchange([7; 16], 6, &[], SHORT).unwrap(),
             Exchange::Unanswered
         );
+        // So has a command whose answer does not read: the App task ran it.
+        let mut memory = Memory::new();
+        memory.fail_after_answer = true;
+        let mut client = Client::new(memory).unwrap();
+        assert_eq!(
+            client.exchange([7; 16], 6, &[], SHORT).unwrap(),
+            Exchange::Unanswered
+        );
+        assert_eq!(client.memory.commands, [CONTROL_ATTACH, 6]);
     }
 
     #[test]

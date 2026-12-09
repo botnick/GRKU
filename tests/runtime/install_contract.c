@@ -32,6 +32,9 @@ typedef unsigned int u32;
 #define PACKAGE_MODULES_PATH CARD "/SCRIPT/GRKU/MODULES"
 #define DATA_PATH CARD "/GRKU"
 #define IMPORTED_PATH CARD "/GRKU/IMPORTED.TXT"
+#define DELETED_PATH CARD "/GRKU/DELETED.TXT"
+#define DELETED_TMP_PATH CARD "/GRKU/DELETED.TMP"
+#define STAMPS_PATH CARD "/GRKU/STAMPS.TXT"
 #define LIBRARY_PATH CARD "/GRKU/EFFECTS"
 #define STATE_PATH CARD "/GRKU/STATE.TXT"
 #define MODULES_PATH CARD "/GRKU/MODULES"
@@ -99,14 +102,19 @@ const char *__asan_default_options(void);
 const char *__asan_default_options(void) { return "detect_stack_use_after_return=0"; }
 #endif
 
-/* The card: each file with its path and bytes. A folder exists while it
-   holds a file, and it lists its files in the order that they were added,
-   after "." and "..". */
+/* The card: each file with its path, bytes, and modification time, which
+   each write advances. A folder exists while it holds a file, and it lists
+   its files in the order that they were added, after "." and "..". */
 #define CARD_FILES 32U
 #define PATH_SIZE 96U
-struct card_file { char path[PATH_SIZE]; u8 *bytes; u32 size; };
+struct card_file { char path[PATH_SIZE]; u8 *bytes; u32 size, time; };
 static struct card_file card[CARD_FILES];
-static u32 card_count;
+static u32 card_count, card_clock = 1;
+/* The opens of inbox, library, module, and user-mode files to read. */
+static u32 inbox_reads, library_reads, module_reads, dial_reads;
+/* A file whose read opens fail with an I/O error, and one that a power loss
+   during its write loses: the write fails and the card has no file. */
+static const char *unreadable_path, *lost_path;
 /* An open file or folder: the file index or the folder path, and the read
    position (the entry index of a folder). */
 struct open_file { int used, folder, write; u32 file; char path[PATH_SIZE]; long position; };
@@ -114,6 +122,7 @@ struct open_file { int used, folder, write; u32 file; char path[PATH_SIZE]; long
 #define FIRST_FD 3U
 static struct open_file open_files[OPEN_FILES];
 #define ENOENT_ERROR (-2L)
+#define EIO_ERROR (-5L)
 #define EBADF_ERROR (-9L)
 
 static void add_file(const char *path, const void *bytes, u32 size)
@@ -124,8 +133,23 @@ static void add_file(const char *path, const void *bytes, u32 size)
     f->bytes = malloc(size ? size : 1);
     memcpy(f->bytes, bytes, size);
     f->size = size;
+    f->time = ++card_clock;
 }
 static void add_text(const char *path, const char *text) { add_file(path, text, (u32)strlen(text)); }
+static struct card_file *find_file(const char *path)
+{
+    for (u32 i = 0; i < card_count; ++i)
+        if (!strcmp(card[i].path, path)) return &card[i];
+    return 0;
+}
+static void remove_file(const char *path)
+{
+    struct card_file *f = find_file(path);
+    assert(f);
+    free(f->bytes);
+    memmove(f, f + 1, (size_t)(card + card_count - (f + 1)) * sizeof *f);
+    --card_count;
+}
 /* The name of `path` inside `folder`, or 0 when it is not a file of it. */
 static const char *inside(const char *path, const char *folder)
 {
@@ -151,15 +175,26 @@ static long open_path(const char *path, u32 flags)
         o->folder = 1;
         strcpy(o->path, path);
     } else if (flags == 0x241) {
+        if (lost_path && !strcmp(path, lost_path)) {
+            if (find_file(path)) remove_file(path);
+            return EIO_ERROR;
+        }
         /* A write creates or truncates the file. */
         while (o->file < card_count && strcmp(card[o->file].path, path)) ++o->file;
         if (o->file == card_count) add_file(path, "", 0);
         card[o->file].size = 0;
+        card[o->file].time = ++card_clock;
         o->write = 1;
     } else {
         assert(flags == 0x8800);
+        if (unreadable_path && !strcmp(path, unreadable_path)) return EIO_ERROR;
         while (o->file < card_count && strcmp(card[o->file].path, path)) ++o->file;
         if (o->file == card_count) return ENOENT_ERROR;
+        if (!strncmp(path, INBOX_PATH "/", strlen(INBOX_PATH "/"))) ++inbox_reads;
+        if (!strncmp(path, LIBRARY_PATH "/", strlen(LIBRARY_PATH "/"))) ++library_reads;
+        if (!strncmp(path, PACKAGE_MODULES_PATH "/", strlen(PACKAGE_MODULES_PATH "/")) ||
+            !strncmp(path, MODULES_PATH "/", strlen(MODULES_PATH "/"))) ++module_reads;
+        if (!strcmp(path, DIAL_SETS_PATH) || !strcmp(path, DIAL_SETS_TMP_PATH)) ++dial_reads;
     }
     o->used = 1;
     return (long)(fd + FIRST_FD);
@@ -225,6 +260,16 @@ static long syscall6(u32 number, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f)
         o->position = (c ? o->position : 0) + (long)(int)b;
         return o->position;
     case 217: return o && o->folder ? list_entries(o, host(b), c) : EBADF_ERROR;
+    /* stat: the size and the modification time of the ARM struct stat. */
+    case 106: {
+        const struct card_file *file = find_file(host(a));
+        if (!file) return ENOENT_ERROR;
+        u32 *st = host(b);
+        memset(st, 0, 64);
+        st[5] = file->size;
+        st[10] = file->time;
+        return 0;
+    }
     default: assert(!"a system call that the parts do not make"); return -1;
     }
 }
@@ -258,7 +303,8 @@ static void store(u32 p, u32 v) { *(volatile u32 *)at(p) = v; }
 #include "state.h"
 #include "manage.h"
 static const char library_path[] = LIBRARY_PATH, inbox_path[] = INBOX_PATH, package_path[] = PACKAGE_PATH;
-static const char imported_path[] = IMPORTED_PATH, data_path[] = DATA_PATH;
+static const char imported_path[] = IMPORTED_PATH, stamps_path[] = STAMPS_PATH, data_path[] = DATA_PATH;
+static const char deleted_path[] = DELETED_PATH, deleted_tmp_path[] = DELETED_TMP_PATH;
 static const char legacy_effects_path[] = LEGACY_EFFECTS_PATH, state_path[] = STATE_PATH;
 static u8 profiles[MAX_COUNT + 1][GRKU_GRF_MAX_SIZE], temporary[GRKU_GRF_MAX_SIZE];
 static u8 directory_entries[4096];
@@ -521,6 +567,8 @@ static void reset(void)
     memset(open_files, 0, sizeof open_files);
     memset(memory, 0, sizeof memory);
     safe_mode = 0;
+    dial_sets_loaded = 0;
+    inbox_reads = library_reads = module_reads = dial_reads = 0;
     listed_count = count = needed_points = dropped_points = 0;
 }
 /* SCAN: the modules, the effects that discover lists, then the array. */
@@ -1645,6 +1693,16 @@ static void the_recipes_restore_and_import_once(void)
     add_file(RECIPES_INBOX_PATH, changed, size);
     install_recipes(header, GRKU_RCP_FAMILY_GR3);
     assert(recipes_import == RECIPES_IMPORT_DAMAGED && recipes_count == 0);
+    /* A recipe file that does not read imports nothing, so the loader does
+       not save the library over it. */
+    static u8 unread[sizeof(recipes_text) + 1];
+    memset(unread, '1', sizeof unread);
+    reset();
+    for (u32 k = 0; k < GRKU_HOST_HEADER_SIZE; k += 4) store(header + k, 0);
+    add_file(RECIPES_STATE_PATH, unread, sizeof unread);
+    add_file(RECIPES_INBOX_PATH, bytes, size);
+    install_recipes(header, GRKU_RCP_FAMILY_GR3);
+    assert(recipes_import == RECIPES_IMPORT_NONE && !word(header + GRKU_HOST_RECIPE_CHANGES));
     /* The recipes fill at most GRKU_RECIPE_SLOTS. */
     reset();
     for (u32 k = 0; k < GRKU_HOST_HEADER_SIZE; k += 4) store(header + k, 0);
@@ -1822,6 +1880,188 @@ static void an_effect_with_a_taken_code_does_not_install(void)
     }
     listed_count = 0;
 }
+/* IMPORTED.TXT: a line with the size and the stamp of an inbox file gives its
+   hash while both stay the same, so a start does not read the file. A line
+   without them, or another size or stamp, needs the file. */
+static void imported_lines_give_the_hash_of_an_unchanged_file(void)
+{
+    const char *text = "1315C678.GRF FDEB34F1 00002200 1234ABCD\r\n13A530FC.GRF 19B4C184\r\n";
+    long n = (long)strlen(text);
+    memcpy(recorded, text, (size_t)n);
+    u32 hash = 0;
+    assert(recorded_hash(recorded, n, "1315c678.grf", 0x2200, 0x1234abcd, &hash) && hash == 0xfdeb34f1);
+    assert(!recorded_hash(recorded, n, "1315C678.GRF", 0x2200, 0x1234abce, &hash));
+    assert(!recorded_hash(recorded, n, "1315C678.GRF", 0x2000, 0x1234abcd, &hash));
+    assert(!recorded_hash(recorded, n, "13A530FC.GRF", 0, 0, &hash));
+    assert(!recorded_hash(recorded, n, "1315C678.GR", 0x2200, 0x1234abcd, &hash));
+    assert(!recorded_hash(recorded, -1, "1315C678.GRF", 0x2200, 0x1234abcd, &hash));
+    /* The lines that record_line writes read back the same. */
+    u32 m = record_line(0, "1315C678.GRF", 0xfdeb34f1, 1, 0x2200, 0x1234abcd);
+    m = record_line(m, "13A530FC.GRF", 0x19b4c184, 0, 0, 0);
+    assert(m == (u32)n && !memcmp(record, text, (size_t)n));
+}
+/* An effect file with only an ID and a name. */
+static void effect_file(u8 *p, const char *id, const char *name)
+{
+    memset(p, 0, GRKU_GRF_SIZE);
+    memcpy(p + GRKU_GRF_MAGIC, "GRFX0001", GRKU_GRF_MAGIC_SIZE);
+    put32(p + GRKU_GRF_BYTES, GRKU_GRF_SIZE);
+    memcpy(p + GRKU_GRF_ID, id, strlen(id));
+    memcpy(p + GRKU_GRF_NAME, name, strlen(name));
+    put32(p + GRKU_GRF_CRC, crc(p, GRKU_GRF_SIZE));
+    assert(valid_profile(p, GRKU_GRF_SIZE));
+}
+static int file_is(const char *path, const u8 *bytes, u32 size)
+{
+    const struct card_file *f = find_file(path);
+    return f && f->size == size && !memcmp(f->bytes, bytes, size);
+}
+/* collect: the library copies a package once. While the sizes and the stamps
+   of its inbox files stay the same, a start reads none of them. New stamps
+   alone (a start on the other side, which gives other stamps) copy nothing,
+   so an effect that the person deleted stays deleted: they go to STAMPS.TXT,
+   and IMPORTED.TXT stays, so a power loss during that write cannot make a
+   new package. Nor does a list in another order. Other bytes of the same
+   size make a new package: it replaces B and adds a new C, but A, which the
+   person deleted, stays deleted. */
+/* A discover opens each effect file once; the next one reads the card again. */
+static void a_discover_reads_each_effect_once(void)
+{
+    static u8 a[GRKU_GRF_SIZE], b[GRKU_GRF_SIZE];
+    effect_file(a, "test-a", "A");
+    effect_file(b, "test-b", "B");
+    reset();
+    add_file(LIBRARY_PATH "/A.GRF", a, GRKU_GRF_SIZE);
+    discover();
+    library_reads = 0;
+    assert(read_listed(LIBRARY_PATH "/A.GRF", temporary) == GRKU_GRF_SIZE);
+    assert(read_listed(LIBRARY_PATH "/A.GRF", profiles[0]) == GRKU_GRF_SIZE);
+    assert(library_reads == 1 && !memcmp(profiles[0], a, GRKU_GRF_SIZE));
+    memcpy(find_file(LIBRARY_PATH "/A.GRF")->bytes, b, GRKU_GRF_SIZE);
+    discover();
+    assert(read_listed(LIBRARY_PATH "/A.GRF", profiles[0]) == GRKU_GRF_SIZE);
+    assert(library_reads == 2 && !memcmp(profiles[0], b, GRKU_GRF_SIZE));
+}
+static void the_library_copies_a_package_once(void)
+{
+    static u8 a[GRKU_GRF_SIZE], b[GRKU_GRF_SIZE], c[GRKU_GRF_SIZE];
+    effect_file(a, "test-a", "A");
+    effect_file(b, "test-b", "B");
+    effect_file(c, "test-c", "C");
+    reset();
+    add_text(PACKAGE_PATH, "A.GRF B.GRF\r\n");
+    add_file(INBOX_PATH "/A.GRF", a, GRKU_GRF_SIZE);
+    add_file(INBOX_PATH "/B.GRF", b, GRKU_GRF_SIZE);
+    read_package_list();
+    collect();
+    assert(file_is(LIBRARY_PATH "/A.GRF", a, GRKU_GRF_SIZE) && file_is(LIBRARY_PATH "/B.GRF", b, GRKU_GRF_SIZE));
+    struct card_file *imported = find_file(IMPORTED_PATH);
+    assert(imported);
+    u32 stamped = imported->size, time = imported->time;
+    remove_file(LIBRARY_PATH "/A.GRF");
+    inbox_reads = 0;
+    collect();
+    assert(!inbox_reads && !find_file(LIBRARY_PATH "/A.GRF"));
+    find_file(INBOX_PATH "/A.GRF")->time = ++card_clock;
+    find_file(INBOX_PATH "/B.GRF")->time = ++card_clock;
+    collect();
+    assert(inbox_reads == 2 && !find_file(LIBRARY_PATH "/A.GRF"));
+    /* STAMPS.TXT has the new stamps, so the next start reads nothing. */
+    assert(find_file(IMPORTED_PATH)->time == time && find_file(STAMPS_PATH)->size == stamped);
+    inbox_reads = 0;
+    collect();
+    assert(!inbox_reads);
+    /* A cut STAMPS.TXT costs the reads only; another order copies nothing. */
+    find_file(STAMPS_PATH)->size = 7;
+    remove_file(PACKAGE_PATH);
+    add_text(PACKAGE_PATH, "B.GRF A.GRF\r\n");
+    read_package_list();
+    inbox_reads = 0;
+    collect();
+    assert(inbox_reads == 2 && !find_file(LIBRARY_PATH "/A.GRF") && find_file(IMPORTED_PATH)->time == time);
+    static u8 d[GRKU_GRF_SIZE];
+    effect_file(d, "test-d", "D");
+    struct card_file *inbox_b = find_file(INBOX_PATH "/B.GRF");
+    memcpy(inbox_b->bytes, c, GRKU_GRF_SIZE);
+    inbox_b->time = ++card_clock;
+    add_file(INBOX_PATH "/C.GRF", d, GRKU_GRF_SIZE);
+    remove_file(PACKAGE_PATH);
+    add_text(PACKAGE_PATH, "B.GRF A.GRF C.GRF\r\n");
+    read_package_list();
+    collect();
+    assert(file_is(LIBRARY_PATH "/B.GRF", c, GRKU_GRF_SIZE) && file_is(LIBRARY_PATH "/C.GRF", d, GRKU_GRF_SIZE));
+    assert(!find_file(LIBRARY_PATH "/A.GRF"));
+    /* A new version of A in the next package stays out too: IMPORTED.TXT
+       still names A. */
+    static u8 a2[GRKU_GRF_SIZE];
+    effect_file(a2, "test-a", "A2");
+    struct card_file *inbox_a = find_file(INBOX_PATH "/A.GRF");
+    memcpy(inbox_a->bytes, a2, GRKU_GRF_SIZE);
+    inbox_a->time = ++card_clock;
+    struct card_file *before = find_file(IMPORTED_PATH);
+    u32 copied = before->time;
+    collect();
+    assert(!find_file(LIBRARY_PATH "/A.GRF") && find_file(IMPORTED_PATH)->time != copied);
+    reset();
+}
+/* collect: an effect that the person deleted stays out of each later
+   package, also after a package that does not list it, also when a power
+   loss cuts DELETED.TXT, until the phone adds it again. A library file that
+   does not open for another reason than a missing file is not deleted, nor
+   is one that a power loss during the copy lost. */
+static void set_package(const char *list)
+{
+    if (find_file(PACKAGE_PATH)) remove_file(PACKAGE_PATH);
+    add_text(PACKAGE_PATH, list);
+    read_package_list();
+}
+static void set_inbox(const char *path, const u8 *bytes)
+{
+    struct card_file *f = find_file(path);
+    memcpy(f->bytes, bytes, GRKU_GRF_SIZE);
+    f->time = ++card_clock;
+}
+static void a_deleted_effect_stays_deleted(void)
+{
+    static u8 a[GRKU_GRF_SIZE], a2[GRKU_GRF_SIZE], a3[GRKU_GRF_SIZE], b[GRKU_GRF_SIZE], b2[GRKU_GRF_SIZE];
+    effect_file(a, "test-a", "A");
+    effect_file(a2, "test-a", "A2");
+    effect_file(a3, "test-a", "A3");
+    effect_file(b, "test-b", "B");
+    effect_file(b2, "test-b", "B2");
+    reset();
+    add_file(INBOX_PATH "/A.GRF", a, GRKU_GRF_SIZE);
+    add_file(INBOX_PATH "/B.GRF", b, GRKU_GRF_SIZE);
+    set_package("A.GRF B.GRF\r\n");
+    collect();
+    remove_file(LIBRARY_PATH "/A.GRF");
+    set_package("B.GRF\r\n");
+    set_inbox(INBOX_PATH "/B.GRF", b2);
+    collect();
+    assert(file_is(LIBRARY_PATH "/B.GRF", b2, GRKU_GRF_SIZE) && !find_file(LIBRARY_PATH "/A.GRF"));
+    set_package("A.GRF B.GRF\r\n");
+    set_inbox(INBOX_PATH "/A.GRF", a2);
+    find_file(DELETED_PATH)->size = 3;
+    collect();
+    assert(!find_file(LIBRARY_PATH "/A.GRF"));
+    add_file(LIBRARY_PATH "/A.GRF", a, GRKU_GRF_SIZE);
+    set_inbox(INBOX_PATH "/A.GRF", a3);
+    collect();
+    assert(file_is(LIBRARY_PATH "/A.GRF", a3, GRKU_GRF_SIZE));
+    set_inbox(INBOX_PATH "/A.GRF", a2);
+    unreadable_path = LIBRARY_PATH "/A.GRF";
+    collect();
+    unreadable_path = 0;
+    assert(file_is(LIBRARY_PATH "/A.GRF", a2, GRKU_GRF_SIZE));
+    set_inbox(INBOX_PATH "/A.GRF", a);
+    lost_path = LIBRARY_PATH "/A.GRF";
+    collect();
+    lost_path = 0;
+    assert(!find_file(LIBRARY_PATH "/A.GRF"));
+    collect();
+    assert(file_is(LIBRARY_PATH "/A.GRF", a, GRKU_GRF_SIZE));
+    reset();
+}
 /* The settings of the user modes (runtime/install_recipes.h:
    install_dial_sets): INSTALL restores each word as the file of the loader
    has it, the values of the user modes and the row of P/Av/Tv/M too. A set with
@@ -1974,9 +2214,47 @@ static void install_captures_the_complete_persistence_baseline(void)
         assert(!p[GRKU_PERSIST_MODULES / 4 + i]);
 }
 
+/* Planning and installing read each module file once on Linux, and a fresh
+   plan drops the cache so updated files are re-read. */
+static void install_reads_each_module_once_and_reloads_on_next_plan(void)
+{
+    reset();
+    add_module(PACKAGE_MODULES_PATH, "FIRST.GRM", &(struct spec){.id = "FIRST", .order = 1, .uses = {"CORE.ASPECT"}});
+    add_module(MODULES_PATH, "SECOND.GRM", &(struct spec){.id = "SECOND", .order = 2, .uses = {"CORE.CROP"}});
+    assert(install() == 0);
+    assert(module_reads == 2);
+    remove_file(MODULES_PATH "/SECOND.GRM");
+    add_module(MODULES_PATH, "SECOND.GRM", &(struct spec){.id = "SECOND", .order = 0, .uses = {"CORE.CROP"}});
+    module_reads = 0;
+    assert(install() == 0);
+    assert(module_reads == 2);
+    expect_modules((const char *[]){"SECOND.GRM", "FIRST.GRM"}, (const u32[]){1, 0}, 2);
+}
+
+/* read_manage_copy() and install_dial_sets() share one read of USERMODE.TXT. */
+static void read_manage_copy_and_install_dial_sets_read_usermode_once(void)
+{
+    const u32 header = MEMORY_BASE + 0xc0000U;
+    char text[128];
+    snprintf(text, sizeof text, "%u\r\n%u\r\n%u\r\n%u\r\n",
+             GRKU_DIAL_SET_KEY_BASE + GRKU_DIAL_SET_COUNT, 1U,
+             GRKU_DIAL_SET_KEY_BASE + GRKU_DIAL_SET_PAIR, id_of("FIRST.SWITCH"));
+    reset();
+    add_text(DIAL_SETS_PATH, text);
+    read_manage_copy();
+    install_dial_sets(header);
+    assert(dial_reads == 1);
+    assert(set_word_at(header, 0, GRKU_DIAL_SET_COUNT) == 1);
+    assert(set_word_at(header, 0, GRKU_DIAL_SET_PAIR) == id_of("FIRST.SWITCH"));
+}
+
 static void *run(void *unused)
 {
     (void)unused;
+    imported_lines_give_the_hash_of_an_unchanged_file();
+    a_discover_reads_each_effect_once();
+    the_library_copies_a_package_once();
+    a_deleted_effect_stays_deleted();
     the_package_list_leaves_out_effects();
     an_effect_with_a_taken_code_does_not_install();
     indicators_resolve_settings_and_preserve_shared_descriptors();
@@ -2013,6 +2291,8 @@ static void *run(void *unused)
     recipes_keep_their_ids();
     the_sets_of_the_user_modes_restore();
     install_captures_the_complete_persistence_baseline();
+    install_reads_each_module_once_and_reloads_on_next_plan();
+    read_manage_copy_and_install_dial_sets_read_usermode_once();
     reset();
     return 0;
 }

@@ -586,7 +586,7 @@ static void grain_contract(void)
         ref_grain(long_want, pitch[c], rows[c], 3, 0x12345679U);
         assert(!memcmp(plane, long_want, size));
     }
-    /* Film-like (GRAIN.STYLE 1) at a Grain level: the native stage blends
+    /* Print (GRAIN.STYLE 1) at a Grain level: the native stage blends
        neutral noise, and the plane filter of the Grain module draws the
        grain. */
     header[GRKU_HOST_GRAIN_SHOT / 4] = 2;
@@ -1137,15 +1137,16 @@ static void jpeg_xmp_contract(void)
 #endif
 }
 
-/* GRAIN.STYLE (modules/grain): grain_film_like is 1 in the Film-like
-   style, where the native grain stage runs with no amplitude and the plane
-   filter of the module draws the grain, and 0 in the System style or
-   without the setting. The level of CORE.GRAIN stays as it is, so the
-   native stage runs as in the System style. Handle 2 here has 2 values, as
-   GRAIN.STYLE. */
+/* GRAIN.STYLE (modules/grain): grain_film_like is 1 in the film styles,
+   Print and Slide, where the native grain stage runs with no
+   amplitude and the plane filter of the module draws the grain, and 0 in
+   the System style or without the setting. The level of CORE.GRAIN stays
+   as it is, so the native stage runs as in the System style. Handle 2 here
+   has 3 values, as GRAIN.STYLE. */
 static void grain_style_contract(void)
 {
     reset();
+    settings_memory[10] = 3;
     header[GRKU_HOST_CAPABILITIES / 4] |= GRKU_CORE_GRAIN_BIT;
     header[GRKU_HOST_GRAIN / 4] = 2;
     assert(!grain_film_like() && picture_header_word(GRKU_HOST_GRAIN) == 2);
@@ -1154,10 +1155,16 @@ static void grain_style_contract(void)
     assert(!grain_film_like());
     settings_memory[9] = 1;
     assert(grain_film_like() && picture_header_word(GRKU_HOST_GRAIN) == 2);
+    settings_memory[9] = 2;
+    assert(grain_film_like());
+    settings_memory[9] = 3;
+    assert(!grain_film_like());
+    settings_memory[9] = 2;
     /* With the Grain module Off, the native stage keeps the grain of a look. */
     header[GRKU_HOST_GRAIN / 4] = 0;
     assert(!grain_film_like());
     settings_memory[8] = settings_memory[9] = 0;
+    settings_memory[10] = 2;
     header[GRKU_HOST_CAPABILITIES / 4] &= ~GRKU_CORE_GRAIN_BIT;
 }
 
@@ -1824,7 +1831,7 @@ int main(void)
     {
         /* Cb, Cr, and whether the pair keeps its chroma. */
         static const uint8_t cases[][3] = {
-            {85, 255, 1}, {118, 215, 1}, {62, 44, 0}, {102, 157, 0}, {63, 195, 0}, {128, 128, 1},
+            {85, 255, 1}, {118, 215, 1}, {62, 44, 0}, {102, 157, 0}, {63, 195, 0}, {128, 0, 0}, {128, 128, 1},
         };
         for (u32 k = 0; k < sizeof cases / sizeof *cases; ++k) {
             encode_setup();
@@ -1832,7 +1839,7 @@ int main(void)
             still(record(0));
             keep_red(record(0));
             picture_encode(0, MESSAGE);
-            assert(flushes == 12);
+            assert(flushes == 6);
             for (u32 i = 0; i < 3; ++i) {
                 const struct test_plane *p = &planes[i];
                 for (u32 y = 0; y < p->height; ++y) for (u32 x = 0; x < p->width; ++x) {

@@ -983,7 +983,7 @@ export const th: DocsContent = {
         },
         {
           "kind": "p",
-          "text": "ลุคบางแบบสร้างขึ้นจากฟิล์มจริง เปิด **Follow Film** ในหน้า Film Look ใน MENU จากนั้นเมื่อเลือกลุคเหล่านั้น ระบบจะตั้งค่า Grain และ Halation ให้เข้ากับฟิล์มชนิดนั้น: Grain Size เป็น **Auto**, Grain Tone เป็น **Slide** สำหรับฟิล์มสไลด์ หรือ **Print** สำหรับฟิล์มเนกาทีฟ และ Halation Color เป็น **Scarlet** สำหรับฟิล์มที่มีชั้น anti-halation บาง นอกนั้นจะเป็น **Orange** โดย Grain และ Halation จะยังคงเปิดหรือปิด และคงระดับความแรงเดิมไว้ ขนาดเกรน Auto จะปรับตามความไวแสงของฟิล์ม ไม่ใช่ ISO ของภาพที่ถ่าย ส่วนสูตรสีจะยังคงการตั้งค่าของตัวเองไว้"
+          "text": "ลุคบางแบบมาจากฟิล์ม เปิด **Follow Film** ในหน้า Film Look ที่ {{MENU}} เมื่อเลือก ลุค แบบนั้น ระบบจะตั้งค่า Grain และ Halation ตามชนิดของฟิล์มให้เอง: Grain Size เป็น **Auto**, Grain Style เป็น **Slide** สำหรับฟิล์มสไลด์ หรือ **Print** สำหรับฟิล์มเนกาทีฟ (ใช้ได้เฉพาะเมื่อ Style เป็น Print หรือ Slide) และ Halation Color เป็น **Scarlet** สำหรับฟิล์มที่มีชั้นกันฮาเลชันบาง มิฉะนั้นจะเป็น **Orange** สถานะเปิด/ปิดและความเข้มของ Grain กับ Halation จะคงเดิม ขนาด Grain แบบ Auto จะอ้างอิงตามค่าความไวแสงของฟิล์ม ไม่ใช่ ISO ของภาพ สูตรสีจะเก็บการตั้งค่าของมันเองไว้"
         },
         {
           "kind": "p",
@@ -1183,7 +1183,7 @@ export const th: DocsContent = {
           "items": [
             "ใน **Recipes** เลื่อนแถบไปที่สูตรสีที่ต้องการ ภาพสดจะแสดงผลให้ดู และค่าต่าง ๆ จะขึ้นทางซ้ายของจอ",
             "กด {{OK}} เพื่อใช้งาน ADJ จะปิด หรือแสดงข้อความเมื่อบางค่าของสูตรสีใช้ไม่ได้",
-            "สูตรสียังเก็บค่า Grain style ไว้ด้วย ไม่ว่าจะเป็น System หรือ Film-like",
+            "สูตรสียังเก็บค่าสไตล์ของ Grain ไว้ด้วย: System, Print หรือ Slide",
             "เปลี่ยนใจไหม เลือก **Undo** จะดึงค่ากล้องที่สูตรสีเปลี่ยนไปกลับคืนได้สูงสุด 5 สูตรสีล่าสุด"
           ]
         },
@@ -1657,8 +1657,8 @@ export const th: DocsContent = {
         "modules/grain/grain.c",
         "CHANGELOG.md 1.10.0"
       ],
-      "seo": "เกรนฟิล์มบน RICOH GR: ความแรง ขนาด และ Film-like",
-      "lead": "เกรนฟิล์มสี่ระดับความแรงและสี่ขนาด ตามแบบที่กล้องสร้างให้หรือแบบ Film-like",
+      "seo": "Grain บน RICOH GR: ความเข้ม ขนาด สไตล์ Print หรือ Slide",
+      "lead": "Grain มี 4 ระดับความเข้มและ 4 ขนาด เลือกได้ว่าจะใช้ Grain ของกล้อง หรือ Grain แบบฟิล์มเนกาทีฟที่อัดลงกระดาษ (Print) หรือฟิล์มสไลด์ (Slide)",
       "keywords": "เกรน นอยส์ เม็ดฟิล์ม ขนาด ความแรง อ่อน กลาง แรง พิเศษ grain noise film-like system size strength weak medium strong extra",
       "blocks": [
         {
@@ -1670,7 +1670,7 @@ export const th: DocsContent = {
             ],
             [
               "สไตล์",
-              "แบบระบบ หรือ แบบฟิล์ม"
+              "System, Print หรือ Slide"
             ],
             [
               "ขนาดอัตโนมัติ",
@@ -1682,8 +1682,8 @@ export const th: DocsContent = {
           "kind": "compare",
           "before": "house-standard-crop",
           "after": "house-grain-crop",
-          "label": "Grain: Strong, Size Medium, Film-like",
-          "alt": "ภาพขยายเต็มของผนังหินและกันสาด เปรียบเทียบแบบไม่มีและใช้ Grain ที่ระดับ Strong ขนาด Medium สไตล์ Film-like"
+          "label": "Grain: Strong, Size Medium, Print",
+          "alt": "ภาพขยายเต็มขนาดของผนังหินและกันสาด เปรียบเทียบระหว่างไม่มี Grain กับมี Grain ตั้งค่า Strong, Size Medium, Style Print"
         },
         {
           "kind": "screen",
@@ -1697,14 +1697,13 @@ export const th: DocsContent = {
           "notes": {
             "CORE.GRAIN": "ความแรงของเกรน",
             "CORE.GRAIN_SIZE": "ขนาดของเกรน Auto จะปรับตาม ISO ของภาพที่ถ่าย",
-            "STYLE": "**System** คือเกรนของกล้อง **Film-like** คือเกรนของภาพอัดจากฟิล์มเนกาทีฟสี แรงสุดตรงโทนกลาง ไม่มีในสีขาวหรือดำ และเป็นเกรนสีบนภาพสี",
-            "ICON": "แสดงไอคอนเกรนบนหน้าจอถ่ายภาพ",
-            "TONE": "ใช้ได้กับ **Film-like** เท่านั้น **Print** คือเกรนของฟิล์มเนกาทีฟที่อัดลงบนกระดาษ จะเด่นชัดที่สุดในโทนกลาง **Slide** คือเกรนของฟิล์มสไลด์ที่สแกนโดยตรง เด่นชัดที่สุดในโทนกลางสว่าง และยังคงเห็นได้ในเงามืด"
+            "STYLE": "**System** คือ Grain ของตัวกล้อง **Print** คือ Grain ของฟิล์มเนกาทีฟที่ล้างเป็นกระดาษ: เห็นชัดสุดในโทนกลาง ไม่มีในสีขาวหรือดำ **Slide** คือ Grain ของฟิล์มสไลด์ที่สแกนโดยตรง: เห็นชัดสุดในโทนกลางสว่าง และยังคงอยู่ในเงามืด ทั้ง Print และ Slide จะมีสีปรากฏในภาพถ่ายสี",
+            "ICON": "แสดงไอคอนเกรนบนหน้าจอถ่ายภาพ"
           }
         },
         {
           "kind": "p",
-          "text": "กด {{Fn}} ที่ Grain เพื่อตั้งค่า **Size** และ **Style** เกรนแบบ Film-like อ้างอิงโมเดลเกรนของ spektrafilm โดย Andrea Volpato"
+          "text": "กด {{Fn}} ที่ Grain เพื่อตั้ง **Size** และ **Style** รูปแบบ Print และ Slide ใช้โมเดล Grain จาก spektrafilm โดย Andrea Volpato"
         }
       ]
     },

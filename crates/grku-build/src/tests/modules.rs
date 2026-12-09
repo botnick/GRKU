@@ -59,6 +59,44 @@ fn module_folders() -> Vec<std::path::PathBuf> {
     folders
 }
 
+/// A module is one file for every camera, so its code names no firmware
+/// address: it reaches the firmware only through the services and capabilities
+/// of the core (`runtime/sdk/grku.h`). Host tests (`test.c`) are exempt.
+#[test]
+fn official_modules_name_no_firmware_address() {
+    for folder in module_folders() {
+        for entry in fs::read_dir(&folder).unwrap() {
+            let path = entry.unwrap().path();
+            let source = path
+                .extension()
+                .is_some_and(|extension| ["c", "h", "S"].contains(&extension.to_str().unwrap()));
+            if !source || path.file_name().unwrap() == "test.c" {
+                continue;
+            }
+            let text = fs::read_to_string(&path).unwrap();
+            assert!(
+                !text.contains("FIRMWARE("),
+                "{} uses FIRMWARE()",
+                path.display()
+            );
+            // The RTOS code and data of the official firmware lie in 0x53000000..0x55000000.
+            let address = text.match_indices("0x").find(|&(at, _)| {
+                let digits: String = text[at + 2..]
+                    .chars()
+                    .take_while(char::is_ascii_hexdigit)
+                    .collect();
+                digits.len() == 8 && (digits.starts_with("53") || digits.starts_with("54"))
+            });
+            assert!(
+                address.is_none(),
+                "{} names a firmware address at byte {}",
+                path.display(),
+                address.unwrap().0
+            );
+        }
+    }
+}
+
 /// The official modules load together on a color camera: what they need of
 /// the core fits what the core holds. INSTALL skips a module that does not fit
 /// with error 54. GRKU has more official modules than a card holds
@@ -701,7 +739,7 @@ fn synthetic_date_neon_parity() -> Result<()> {
     Ok(())
 }
 
-/// The NEON code of the Film-like grain (`modules/grain/grain.c`) gives the
+/// The NEON code of the film grain (`modules/grain/grain.c`) gives the
 /// bytes of its C code: the test program `modules/grain/neon_parity.c` links
 /// the file built with NEON and built with `GRAIN_SCALAR`, draws the grain on
 /// the same random planes with both, and runs under qemu-arm
@@ -718,7 +756,7 @@ fn synthetic_grain_film_neon_parity() -> Result<()> {
     fs::write(
         directory.path().join("grku_module.h"),
         "#include \"grku.h\"\n#define SETTING_STYLE GRKU_SETTING(0)\n\
-         #define SETTING_ICON GRKU_SETTING(1)\n#define SETTING_TONE GRKU_SETTING(2)\n\
+         #define SETTING_ICON GRKU_SETTING(1)\n\
          #define USED_CORE_GRAIN GRKU_USED(0)\n\
          #define USED_CORE_GRAIN_SIZE GRKU_USED(1)\n",
     )?;
@@ -798,7 +836,7 @@ fn synthetic_grain_film_neon_parity() -> Result<()> {
     let output = String::from_utf8_lossy(&result.stdout);
     ensure!(
         result.status.success() && output.contains("NEON == C"),
-        "Film-like grain: {output}{}",
+        "Film grain: {output}{}",
         String::from_utf8_lossy(&result.stderr)
     );
     Ok(())
@@ -1715,9 +1753,14 @@ fn recipe_settings_are_those_of_their_modules() -> Result<()> {
             .filter(|(_, setting)| setting.module == manifest.id)
         {
             let name = setting.name();
-            // It holds more values of another, which counts them.
-            if let Some(more) = setting.more_of {
-                assert_eq!(SETTINGS[more.of].name(), name);
+            // It holds more values of another, or tells them apart, which
+            // counts them.
+            if let Some(of) = setting
+                .more_of
+                .map(|more| more.of)
+                .or(setting.refines.map(|refine| refine.of))
+            {
+                assert_eq!(SETTINGS[of].name(), name);
                 found += 1;
                 continue;
             }

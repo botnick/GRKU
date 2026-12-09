@@ -78,6 +78,8 @@ static const char library_path[] = LIBRARY_PATH;
 static const char inbox_path[] = INBOX_PATH;
 static const char package_path[] = PACKAGE_PATH;
 static const char imported_path[] = IMPORTED_PATH;
+static const char stamps_path[] = STAMPS_PATH;
+static const char deleted_path[] = DELETED_PATH, deleted_tmp_path[] = DELETED_TMP_PATH;
 static const char data_path[] = DATA_PATH;
 static const char plan_path[] = PLAN_PATH;
 static const char plan_tmp[] = PLAN_TMP_PATH;
@@ -354,29 +356,59 @@ static u32 window_at[RELOCATION_WINDOW_COUNT];
 static struct relocation_state relocation;
 static u32 read_word(u32 address) { return word(address); }
 /* The window addresses that a search of the running build found, kept in
-   RELOC.BIN of the data folder: three key words, then the address of each
+   RELOC.BIN of the data folder: four key words, then the address of each
    window. A later start checks the windows at these addresses instead of a
-   search, which takes seconds on a camera (runtime/relocation.h). */
+   search, which takes seconds on a camera (runtime/relocation.h). The key
+   names the firmware build and the windows of this runtime: an address of 0
+   says that the search did not find an optional window, which is true only
+   for the windows that it searched. */
 #define HINT_MAGIC 0x524b5247U
-#define HINT_KEY 3U
+#define HINT_KEY 4U
 static u32 hint_words[HINT_KEY + RELOCATION_WINDOW_COUNT];
+static u32 relocation_key(void)
+{
+    u32 sum = 0x811c9dc5U;
+    for (u32 w = 0; w < relocation_tables.window_count; ++w) {
+        const struct relocation_window *window = &relocation_tables.windows[w];
+        u32 fields[4] = {window->start, window->first, (u32)window->count << 16 | window->probe,
+                         (u32)window->region << 8 | window->search};
+        for (u32 i = 0; i < 4 + (u32)window->count; ++i) {
+            sum ^= i < 4 ? fields[i] : relocation_tables.words[window->first + i - 4];
+            sum *= 0x01000193U;
+        }
+    }
+    return sum;
+}
+static void hint_key(void)
+{
+    hint_words[0] = HINT_MAGIC; hint_words[1] = RELOCATION_WINDOW_COUNT;
+    hint_words[2] = word(RTOS_IDENTITY); hint_words[3] = relocation_key();
+}
+static const u32 *load_relocation_hint(void)
+{
+    u32 key[HINT_KEY];
+    hint_key();
+    copy((u8 *)key, (const u8 *)hint_words, sizeof(key));
+    if (read_text(relocation_path, (u8 *)hint_words, sizeof(hint_words)) == (long)sizeof(hint_words) &&
+        equal((const u8 *)hint_words, (const u8 *)key, sizeof(key)))
+        return hint_words + HINT_KEY;
+    return 0;
+}
 static void prepare_relocation(void)
 {
     relocation.read = read_word;
     relocation.window_at = window_at;
     relocation.symbol_at = relocated;
     relocation.hint = 0;
+    relocation.load_hint = load_relocation_hint;
     relocation.optional = window_optional;
     relocation.required = 0;
-    if (read_text(relocation_path, (u8 *)hint_words, sizeof(hint_words)) == (long)sizeof(hint_words) &&
-        hint_words[0] == HINT_MAGIC && hint_words[1] == RELOCATION_WINDOW_COUNT && hint_words[2] == word(RTOS_IDENTITY))
-        relocation.hint = hint_words + HINT_KEY;
 }
 /* After a search: its addresses for the next start. */
 static void keep_relocation(void)
 {
     if (!relocation.searched) return;
-    hint_words[0] = HINT_MAGIC; hint_words[1] = RELOCATION_WINDOW_COUNT; hint_words[2] = word(RTOS_IDENTITY);
+    hint_key();
     copy((u8 *)(hint_words + HINT_KEY), (const u8 *)window_at, RELOCATION_WINDOW_COUNT * 4);
     long made = syscall6(39, (u32)data_path, 0755, 0, 0, 0, 0);
     if (made < 0 && made != -17) return;
@@ -574,6 +606,11 @@ static void read_state(void)
     state_parse(&saved_state, text, n);
     state_translate(&saved_state, from, to, LEGACY_STATE_COUNT, PARAMETER_KEY_BASE);
 }
+/* Cached metadata of the installed effect records (populated by write_records),
+   so apply_state avoids re-reading uncached /dev/mem for each effect. */
+static u16 record_codes[MAX_COUNT];
+static u8 record_mono[MAX_COUNT], record_tone_slot[MAX_COUNT];
+
 /* Restore the values of the capabilities that loaded modules use, the saved
    module settings in `table` (0 without one), and the Fn adjustments of the
    records. The recipes have their own file (runtime/install_recipes.h). */
@@ -593,7 +630,7 @@ static void apply_state(u32 base, u32 table)
             /* The effect is its ImageTone code. */
             for (u32 i = 0; i < count; ++i) {
                 u32 record = base + GRKU_HOST_HEADER_SIZE + i * GRKU_RECORD_SIZE;
-                if (*(volatile u16 *)at(record + GRKU_RECORD_CODE) == value) store(base + GRKU_HOST_ACTIVE, record);
+                if (record_codes[i] == value) store(base + GRKU_HOST_ACTIVE, record);
             }
         } else if (value < values[k]) store(base + words[k], value);
     }
@@ -602,19 +639,21 @@ static void apply_state(u32 base, u32 table)
        now stays as it is. */
     if (word(base + GRKU_HOST_ADJ_OPEN) >= 1) store(base + GRKU_HOST_RETURN, 5);
     if (table) {
-        u32 n = word(table);
+        u32 n = word(table), dirty = 0;
         for (u32 k = 0; k < n && k < GRKU_MODULE_SETTINGS_MAX; ++k) {
             u32 entry = table + 4 * SETTINGS_ENTRY(k), id = word(entry);
-            store(entry + 4, state_setting_value(&saved_state, id, word(entry + 4), word(entry + 8)));
+            if (!id) continue;
+            u32 cur = word(entry + 4), next = state_setting_value(&saved_state, id, cur, word(entry + 8));
+            if (next != cur) { store(entry + 4, next); dirty = 1; }
         }
-        sync_alias(table, 4 * SETTINGS_WORDS(n));
+        if (dirty) sync_alias(table, 4 * SETTINGS_WORDS(n));
     }
     /* The adjustments of an effect: base-9 digits, the first lowest. A
        Solarized look keeps those of GRKU_SOLARIZED_FN, the others neutral. */
     for (u32 i = 0; i < count; ++i) {
         u32 record = base + GRKU_HOST_HEADER_SIZE + i * GRKU_RECORD_SIZE;
-        u32 code = *(volatile u16 *)at(record + GRKU_RECORD_CODE) & 0x7fffU;
-        u32 taken = word(record + GRKU_RECORD_MONOCHROME) & 4U ? GRKU_SOLARIZED_FN : 0x1ffU;
+        u32 code = record_codes[i] & 0x7fffU;
+        u32 taken = record_mono[i] & 4U ? GRKU_SOLARIZED_FN : 0x1ffU;
         if (!state_value(&saved_state, PARAMETER_KEY_BASE + code, &value) || value > PARAMETER_VALUE_MAX) continue;
         for (u32 d = 0; d < 9; ++d) {
             at(record + GRKU_RECORD_PARAMETERS + d)[0] = (u8)(taken >> d & 1U ? value % 9 : 0);
@@ -622,14 +661,15 @@ static void apply_state(u32 base, u32 table)
         }
     }
     /* The Toning of each native look with its own curves in a slot. */
+    u32 tail = word(base + GRKU_HOST_TAIL);
     for (u32 i = 0; i < count; ++i) {
-        u32 record = base + GRKU_HOST_HEADER_SIZE + i * GRKU_RECORD_SIZE;
-        u32 slot = at(record + GRKU_RECORD_TONE_SLOT)[0];
-        u32 code = *(volatile u16 *)at(record + GRKU_RECORD_CODE) & 0x7fffU;
+        u32 slot = record_tone_slot[i];
+        u32 code = record_codes[i] & 0x7fffU;
         if (!slot || !state_value(&saved_state, TONING_KEY_BASE + code, &value) || value > 8) continue;
+        u32 record = base + GRKU_HOST_HEADER_SIZE + i * GRKU_RECORD_SIZE;
         at(record + GRKU_RECORD_TONING)[0] = (u8)value;
         toning_curves(record + GRKU_RECORD_CURVES,
-            word(base + GRKU_HOST_TAIL) + GRKU_TONE_CURVES + (slot - 1) * GRKU_TONE_SLOT_SIZE, toning_value(value));
+            tail + GRKU_TONE_CURVES + (slot - 1) * GRKU_TONE_SLOT_SIZE, toning_value(value));
         store(base + GRKU_HOST_CURVE_CHANGES, word(base + GRKU_HOST_CURVE_CHANGES) + 1);
     }
     /* The kept color of each monochrome effect, which the same key keeps, in
@@ -639,10 +679,10 @@ static void apply_state(u32 base, u32 table)
         look = word(table + 4 * SETTINGS_ENTRY(word(module_list + MANAGE_KEEP_LOOK) - 1) + 4);
     if (look >= GRKU_KEEP_COLOR_LOOKS) look = 0;
     for (u32 i = 0; i < count; ++i) {
-        u32 record = base + GRKU_HOST_HEADER_SIZE + i * GRKU_RECORD_SIZE;
-        u32 code = *(volatile u16 *)at(record + GRKU_RECORD_CODE) & 0x7fffU;
-        if (!word(record + GRKU_RECORD_MONOCHROME) || !state_value(&saved_state, TONING_KEY_BASE + code, &value) ||
+        u32 code = record_codes[i] & 0x7fffU;
+        if (!record_mono[i] || !state_value(&saved_state, TONING_KEY_BASE + code, &value) ||
             value >= GRKU_KEEP_COLORS) continue;
+        u32 record = base + GRKU_HOST_HEADER_SIZE + i * GRKU_RECORD_SIZE;
         keep_color_apply(record, value, base + GRKU_HOST_KEEP_LOOKS + look * 18, base + GRKU_HOST_BASE_GAMMA,
                          base + GRKU_HOST_KEEP_SCRATCH);
     }
@@ -769,7 +809,10 @@ static u32 icon_pixels(void)
 static void write_header(const struct arrays *a)
 {
     u32 base = a->base, tail = a->tail;
-    zero(at(base), size);
+    /* write_records copies a complete zero-initialized buffer for each record,
+       and write_host_icons / write_records / install_modules overwrite each
+       used icon slot (and zero unused/partial ones), so zero only the header. */
+    zero(at(base), GRKU_HOST_HEADER_SIZE);
     store(base + GRKU_HOST_COUNT, count); store(base + GRKU_HOST_RECORDS, base + GRKU_HOST_HEADER_SIZE);
     store(base + GRKU_HOST_TAIL, tail);
     store(base + GRKU_HOST_TEXT_AREA, a->text);
@@ -784,10 +827,8 @@ static void write_header(const struct arrays *a)
     /* No softened curves yet (runtime/processing.h: .Lsoft_curves): noise could
        match the tag of an entry. */
     for (u32 i = 0; i < GRKU_SOFT_ENTRIES; ++i) zero(at(tail + GRKU_SOFT_CURVES + i * GRKU_SOFT_ENTRY_SIZE), GRKU_SOFT_TAG);
-    for (u32 i = 0; i < icon_chunks; ++i) {
-        zero(at(a->icon_bases[i]), chunk_count(i) * ICON_STRIDE);
+    for (u32 i = 0; i < icon_chunks; ++i)
         store(base + GRKU_HOST_ICON_CHUNKS + i * 4, a->icon_bases[i]);
-    }
     /* The menu text, then the labels, in the text area (runtime/abi.h). */
     _Static_assert(MAX_COUNT <= GRKU_TEXT_RECORDS, "Menu text has no summary slot for each record");
     _Static_assert(MENU_TEXT_BYTES <= GRKU_TEXT_SUMMARY, "Menu text table overlaps the summaries");
@@ -798,6 +839,7 @@ static void write_header(const struct arrays *a)
 }
 
 #ifndef GRKU_NO_IMAGE_CONTROL
+static u8 record_buf[GRKU_RECORD_SIZE] __attribute__((aligned(4)));
 /* Write the record, the menu summaries, and the icon of each effect. */
 static void write_records(const struct arrays *a, u32 pixels)
 {
@@ -810,98 +852,117 @@ static void write_records(const struct arrays *a, u32 pixels)
     {
         static const u8 codes[] = {NATIVE_TYPE_CODES};
         static const u8 looks[] = GRKU_KEEP_COLOR_LOOK_TYPES;
+        u16 keep_looks[GRKU_KEEP_COLOR_LOOKS * 9];
         for (u32 t = 0; t < GRKU_KEEP_COLOR_LOOKS; ++t) {
             u32 code = codes[looks[t]] == 0xffU ? codes[0] : codes[looks[t]];
             u32 matrix = word(word(TABLE_ADDRESS(0) + code * 4) + 4);
-            for (u32 i = 0; i < 18; i += 2)
-                *(volatile u16 *)at(base + GRKU_HOST_KEEP_LOOKS + t * 18 + i) = *(volatile u16 *)at(matrix + i);
+            for (u32 i = 0; i < 9; ++i)
+                keep_looks[t * 9 + i] = *(volatile u16 *)at(matrix + i * 2);
         }
+        copy(at(base + GRKU_HOST_KEEP_LOOKS), (const u8 *)keep_looks, sizeof keep_looks);
         /* The Standard base gamma, through which Partial Color places the hue
            sectors of a kept color for the curves of each record. */
-        for (u32 i = 0; i < 512; i += 2)
-            *(volatile u16 *)at(base + GRKU_HOST_BASE_GAMMA + i) = *(volatile u16 *)at(BASE_GAMMA + i);
+        copy(at(base + GRKU_HOST_BASE_GAMMA), (const u8 *)at(BASE_GAMMA), 512);
     }
+    u8 stock_rec[GRKU_RECORD_COEFFICIENTS] __attribute__((aligned(4)));
+    copy(stock_rec, (const u8 *)at(STOCK_RECORD), GRKU_RECORD_COEFFICIENTS);
+    u32 stock_ma = word(TABLE_ADDRESS(1) + 11 * 4);
+    u32 stock_ma_12 = word(stock_ma + 12), stock_ma_20 = word(stock_ma + 20);
+    const u16 *menu_table = (const u16 *)menu_text;
     for (u32 i = 0; i < count; ++i) {
         u32 record = base + GRKU_HOST_HEADER_SIZE + i * GRKU_RECORD_SIZE;
         const u8 *profile = profiles[i];
-        copy(at(record), (const u8 *)at(STOCK_RECORD), GRKU_RECORD_COEFFICIENTS);
-        store(record + 4, record + GRKU_RECORD_COEFFICIENTS);
+        u32 features = get32(profile + GRKU_GRF_FEATURES);
+        u32 flags = get32(profile + GRKU_GRF_FLAGS);
+        zero(record_buf, GRKU_RECORD_SIZE);
+        copy(record_buf, stock_rec, GRKU_RECORD_COEFFICIENTS);
+        put32(record_buf + 4, record + GRKU_RECORD_COEFFICIENTS);
         /* The matrix and the curves, which the coefficients hold as the GRF
            does (grku_core::abi). */
-        copy(at(record + GRKU_RECORD_COEFFICIENTS), profile + GRKU_GRF_MATRIX, GRKU_GRF_ICON - GRKU_GRF_MATRIX);
+        copy(record_buf + GRKU_RECORD_COEFFICIENTS, profile + GRKU_GRF_MATRIX, GRKU_GRF_ICON - GRKU_GRF_MATRIX);
         /* Extension: features, then the post matrix, selective color, the
            film, and the reserved zero bytes. */
-        copy(at(record + GRKU_RECORD_FEATURES), profile + GRKU_GRF_FEATURES, GRKU_GRF_FEATURES_SIZE);
-        copy(at(record + GRKU_RECORD_POST), profile + GRKU_GRF_POST, GRKU_GRF_MATRIX - GRKU_GRF_POST);
-        if (get32(profile + GRKU_GRF_FEATURES) & (GRKU_FEATURE_HUE | GRKU_FEATURE_NATIVE_LOOK)) multiaxial(record, profile);
+        copy(record_buf + GRKU_RECORD_FEATURES, profile + GRKU_GRF_FEATURES, GRKU_GRF_FEATURES_SIZE);
+        copy(record_buf + GRKU_RECORD_POST, profile + GRKU_GRF_POST, GRKU_GRF_MATRIX - GRKU_GRF_POST);
+        if (features & (GRKU_FEATURE_HUE | GRKU_FEATURE_NATIVE_LOOK))
+            multiaxial_into(record, record_buf, profile, stock_ma_12, stock_ma_20);
         /* Neutral Fn adjustments until the loader restores the saved ones, and
            the defaults that they change: those of feature 64, as values mod 9
            like a stored adjustment, else zero. */
-        zero(at(record + GRKU_RECORD_PARAMETERS), 9);
-        for (u32 k = 0; k < 9; ++k) {
-            int value = (get32(profile + GRKU_GRF_FEATURES) & GRKU_FEATURE_FN_DEFAULTS)
-                ? (signed char)profile[GRKU_GRF_FN_DEFAULTS + k] : 0;
-            at(record + GRKU_RECORD_FN_DEFAULTS + k)[0] = (u8)(value < 0 ? value + 9 : value);
+        if (features & GRKU_FEATURE_FN_DEFAULTS) {
+            for (u32 k = 0; k < 9; ++k) {
+                int value = (signed char)profile[GRKU_GRF_FN_DEFAULTS + k];
+                record_buf[GRKU_RECORD_FN_DEFAULTS + k] = (u8)(value < 0 ? value + 9 : value);
+            }
         }
         /* Toning (runtime/toning.h): a native look whose red or blue curve
            differs from green keeps those curves in the next tail slot, and
            starts at its own toning. */
-        zero(at(record + GRKU_RECORD_TONING), 2);
-        if ((get32(profile + GRKU_GRF_FEATURES) & GRKU_FEATURE_NATIVE_LOOK) && tone_slots < GRKU_TONE_SLOTS &&
+        u8 tone_slot = 0;
+        if ((features & GRKU_FEATURE_NATIVE_LOOK) && tone_slots < GRKU_TONE_SLOTS &&
             !(grf_equal(profile + GRKU_GRF_CURVES, profile + GRKU_GRF_CURVES + 512, 512) &&
               grf_equal(profile + GRKU_GRF_CURVES + 1024, profile + GRKU_GRF_CURVES + 512, 512))) {
             u32 slot = a->tail + GRKU_TONE_CURVES + tone_slots * GRKU_TONE_SLOT_SIZE;
             copy(at(slot), profile + GRKU_GRF_CURVES, 512);
             copy(at(slot + 512), profile + GRKU_GRF_CURVES + 1024, 512);
-            at(record + GRKU_RECORD_TONE_SLOT)[0] = (u8)++tone_slots;
+            tone_slot = (u8)++tone_slots;
+            record_buf[GRKU_RECORD_TONE_SLOT] = tone_slot;
         }
         /* Partial Color of a monochrome effect (runtime/keep_color.h): its gray
            row and its MultiAxial set. Off until the loader restores the saved
            color. */
-        zero(at(record + GRKU_RECORD_KEEP_COLOR), 6);
-        if (get32(profile + GRKU_GRF_FLAGS) == 1) {
-            keep_color_rows(record);
-            keep_color_multiaxial(record, word(TABLE_ADDRESS(1) + 11 * 4));
+        if (flags == 1) {
+            copy(record_buf + GRKU_RECORD_KEEP_COLOR, record_buf + GRKU_RECORD_COEFFICIENTS, 6);
+            keep_color_multiaxial_into(record, record_buf, stock_ma_12, stock_ma_20);
         }
         u32 n = length((const char *)profile + CATALOG_EFFECT_NAME);
-        for (u32 j = 0; j < n; ++j) at(record + GRKU_RECORD_NAME + j * 2)[0] = profile[CATALOG_EFFECT_NAME + j];
+        for (u32 j = 0; j < n; ++j) record_buf[GRKU_RECORD_NAME + j * 2] = profile[CATALOG_EFFECT_NAME + j];
         /* Bit 0 renders monochrome, bit 1 keeps that the effect is
            monochrome while Partial Color renders it in color, and bit 2 marks a
            Solarized look, which takes only the Fn adjustments of
            GRKU_SOLARIZED_FN. */
-        store(record + GRKU_RECORD_MONOCHROME, get32(profile + GRKU_GRF_FLAGS) != 1 ? 0 :
-            grf_equal(profile + GRKU_GRF_ID, (const u8 *)GRKU_SOLARIZED_PREFIX, sizeof(GRKU_SOLARIZED_PREFIX) - 1) ? 7 : 3);
-        copy(at(record + GRKU_RECORD_ID), profile + GRKU_GRF_ID, GRKU_GRF_ID_SIZE);
+        u32 mono = flags != 1 ? 0 :
+            grf_equal(profile + GRKU_GRF_ID, (const u8 *)GRKU_SOLARIZED_PREFIX, sizeof(GRKU_SOLARIZED_PREFIX) - 1) ? 7 : 3;
+        put32(record_buf + GRKU_RECORD_MONOCHROME, mono);
+        copy(record_buf + GRKU_RECORD_ID, profile + GRKU_GRF_ID, GRKU_GRF_ID_SIZE);
         /* The grain of a look of GR IV Monochrome (runtime/picture.c): Grainy
            takes the Rough grain of GR IV firmware, and Hi-Contrast has the
            native default grain, which Grainy also takes without Rough. */
-        at(record + GRKU_RECORD_LOOK_GRAIN)[0] =
+        record_buf[GRKU_RECORD_LOOK_GRAIN] =
             grf_equal(profile + GRKU_GRF_ID, (const u8 *)"gr4-mono-grainy", sizeof("gr4-mono-grainy")) ? 1 :
             grf_equal(profile + GRKU_GRF_ID, (const u8 *)"gr4-mono-hi-contrast", sizeof("gr4-mono-hi-contrast")) ? 2 : 0;
-        /* The Image Control summary in each language: the prefix, then the name. */
-        for (u32 language = 0; language < GRKU_TEXT_LANGUAGES; ++language) {
-            volatile u16 *summary = (volatile u16 *)at(text + GRKU_TEXT_SUMMARY +
-                (language * GRKU_TEXT_RECORDS + i) * GRKU_SUMMARY_UNITS * 2);
-            const u16 *table = (const u16 *)menu_text;
-            const u16 *prefix = table + table[language * GRKU_TEXT_STRINGS + TEXT_IMAGE_PREFIX] / 2;
-            u32 k = 0, m = n < CATALOG_EFFECT_NAME_MAX ? n : CATALOG_EFFECT_NAME_MAX;
-            for (; prefix[k]; ++k) summary[k] = prefix[k];
-            for (u32 j = 0; j < m; ++j) summary[k + j] = profile[CATALOG_EFFECT_NAME + j];
-            summary[k + m] = 0;
-        }
-        u32 slot = HOST_ICON_COUNT + i;
-        u32 icon = icon_bases[slot / ICONS_PER_CHUNK] + (slot % ICONS_PER_CHUNK) * ICON_STRIDE;
-        icon_header(icon, pixels);
-        copy(at(icon + ICON_PIXELS), profile + GRKU_GRF_ICON, GRKU_GRF_ICON_SIZE);
-        store(record + GRKU_RECORD_ICON, icon);
         /* Resolve hash collisions in catalog order, and skip native values. */
         u32 code = effect_code(profile + GRKU_GRF_ID), j = 0;
         while (j < i || NATIVE_CODE(code)) {
-            if (!NATIVE_CODE(code) && *(volatile u16 *)at(base + GRKU_HOST_HEADER_SIZE + j * GRKU_RECORD_SIZE + GRKU_RECORD_CODE) != code) { ++j; continue; }
+            if (!NATIVE_CODE(code) && record_codes[j] != code) { ++j; continue; }
             code = 0x8000 | ((code + 1) & 0x7fff);
             j = 0;
         }
-        *(volatile u16 *)at(record + GRKU_RECORD_CODE) = code;
+        record_buf[GRKU_RECORD_CODE] = (u8)code;
+        record_buf[GRKU_RECORD_CODE + 1] = (u8)(code >> 8);
+        record_codes[i] = (u16)code;
+        record_mono[i] = (u8)mono;
+        record_tone_slot[i] = tone_slot;
+        u32 slot = HOST_ICON_COUNT + i;
+        u32 icon = icon_bases[slot / ICONS_PER_CHUNK] + (slot % ICONS_PER_CHUNK) * ICON_STRIDE;
+        put32(record_buf + GRKU_RECORD_ICON, icon);
+        copy(at(record), record_buf, GRKU_RECORD_SIZE);
+        /* The Image Control summary in each language: the prefix, then the name. */
+        u32 m = n < CATALOG_EFFECT_NAME_MAX ? n : CATALOG_EFFECT_NAME_MAX;
+        for (u32 language = 0; language < GRKU_TEXT_LANGUAGES; ++language) {
+            u16 summary_buf[GRKU_SUMMARY_UNITS] __attribute__((aligned(4)));
+            const u16 *prefix = menu_table + menu_table[language * GRKU_TEXT_STRINGS + TEXT_IMAGE_PREFIX] / 2;
+            u32 k = 0;
+            for (; prefix[k]; ++k) summary_buf[k] = prefix[k];
+            for (u32 p = 0; p < m; ++p) summary_buf[k + p] = profile[CATALOG_EFFECT_NAME + p];
+            summary_buf[k + m] = 0;
+            u32 units = k + m + 1;
+            if ((units & 1U) && units < GRKU_SUMMARY_UNITS) summary_buf[units++] = 0;
+            copy(at(text + GRKU_TEXT_SUMMARY + (language * GRKU_TEXT_RECORDS + i) * GRKU_SUMMARY_UNITS * 2),
+                 (const u8 *)summary_buf, units * 2);
+        }
+        icon_header(icon, pixels);
+        copy(at(icon + ICON_PIXELS), profile + GRKU_GRF_ICON, GRKU_GRF_ICON_SIZE);
     }
 }
 #endif
@@ -931,9 +992,12 @@ static void write_host_icons(const struct arrays *a, u32 pixels)
                 recipe_card_pixels,
             [GRKU_ICON_SLOT_UPDATE] = update_pixels,
         };
+        u32 bytes = label ? SCALE_LABEL_WIDTH * SCALE_LABEL_HEIGHT * 4 : 6400;
         if (label) icon_sized(icon, pixels, SCALE_LABEL_WIDTH, SCALE_LABEL_HEIGHT);
         else icon_header(icon, pixels);
-        copy(at(icon + ICON_PIXELS), artwork[i], label ? SCALE_LABEL_WIDTH * SCALE_LABEL_HEIGHT * 4 : 6400);
+        copy(at(icon + ICON_PIXELS), artwork[i], bytes);
+        if (ICON_PIXELS + bytes < ICON_STRIDE)
+            zero(at(icon + ICON_PIXELS + bytes), ICON_STRIDE - ICON_PIXELS - bytes);
         /* The menu derives the icons after the GRKU icon from its
            address. */
         if (i == GRKU_ICON_SLOT_OFF) store(base + GRKU_HOST_OFF_ICON, icon);
@@ -942,6 +1006,7 @@ static void write_host_icons(const struct arrays *a, u32 pixels)
     _Static_assert(GRKU_ICON_SLOT_BATTERY + GRKU_ICON_SLOTS_BATTERY == GRKU_HOST_ICON_COUNT,
                    "The core writes the pictures of Battery Percentage in the last host slots");
     /* The core writes the pixels of the two pictures of Battery Percentage. */
+    zero(at(a->icon_bases[0] + GRKU_ICON_SLOT_BATTERY * ICON_STRIDE), GRKU_ICON_SLOTS_BATTERY * ICON_STRIDE);
     for (u32 i = GRKU_ICON_SLOT_BATTERY; i < GRKU_HOST_ICON_COUNT; i += 2)
         icon_sized(a->icon_bases[0] + i * ICON_STRIDE, pixels, 60, 40);
 }
@@ -1592,6 +1657,16 @@ __attribute__((used)) void start(u32 *stack)
 #ifdef MODULE_DIAGNOSTICS
                 else status = select_profile(argv[2]);
 #endif
+                else {
+                    if (argc == 2) {
+                        status = install();
+                        /* An install that ended before relocation reads the identity only. */
+                        if (!camera_read) read_camera(0);
+                    }
+#ifdef MODULE_DIAGNOSTICS
+                    else status = select_profile(argv[2]);
+#endif
+                }
                 syscall6(91, (u32)mapping, MAP_SIZE, 0, 0, 0, 0);
             }
             syscall6(6, fd, 0, 0, 0, 0, 0);

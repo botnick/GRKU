@@ -4,7 +4,7 @@ import type { Input } from './import/names';
 
 export { MAX_EFFECTS } from './generated/site';
 
-/** The fields of a film cover icon, as `effect.json` gives them (`effects/README.md`, Icons). */
+/** The fields of a film cover icon, as `effect.json` gives them (`crates/grku-core/src/cover/`). */
 export interface Cover {
   template: 'box' | 'cine';
   brand: string;
