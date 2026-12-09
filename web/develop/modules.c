@@ -81,8 +81,16 @@ __attribute__((export_name("dev_softness"))) void dev_softness(u32 level)
 __attribute__((export_name("dev_grain"))) void dev_grain(u32 level, u32 size, u32 full, u32 tone)
 {
     PictureSet *set = &develop_set;
+#ifdef SETTING_TONE
+    /* The Grain module of a release before the port of GRKit 1.7.3: Style 1
+       Film-like, and the tone in GRAIN.TONE. The site builds this page with
+       the modules of the latest release (.github/workflows/site.yml). */
+    setting_set(SETTING_STYLE, 1);
+    setting_set(SETTING_TONE, tone ? 1U : 0U);
+#else
     /* GRAIN.STYLE: 1 Print, 2 Slide. */
-    setting_set(SETTING_STYLE, tone ? STYLE_SLIDE : STYLE_PRINT);
+    setting_set(SETTING_STYLE, tone ? 2U : 1U);
+#endif
     tone_table = tone ? grain_slide_table : grain_tone_table;
     if (!level || level > 4U || !size || size > 3U || !set->count) return;
     const Plane *main = &set->planes[0];
