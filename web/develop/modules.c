@@ -74,15 +74,15 @@ __attribute__((export_name("dev_softness"))) void dev_softness(u32 level)
 }
 #elif defined(DEVELOP_GRAIN)
 #include "grain.c"
-/* Film-like Grain of `level` 1 to 4 and `size` 1 to 3, as grain_draw, but
+/* Print or Slide Grain of `level` 1 to 4 and `size` 1 to 3, as grain_draw, but
    with the strength of each plane scaled to `full`, the width of the full
    picture: a preview of a smaller size then shows the grain as the camera
    shows it on its screennail. `full` 0 is the width of the main plane. */
 __attribute__((export_name("dev_grain"))) void dev_grain(u32 level, u32 size, u32 full, u32 tone)
 {
     PictureSet *set = &develop_set;
-    setting_set(SETTING_STYLE, 1);
-    setting_set(SETTING_TONE, tone ? 1U : 0U);
+    /* GRAIN.STYLE: 1 Print, 2 Slide. */
+    setting_set(SETTING_STYLE, tone ? STYLE_SLIDE : STYLE_PRINT);
     tone_table = tone ? grain_slide_table : grain_tone_table;
     if (!level || level > 4U || !size || size > 3U || !set->count) return;
     const Plane *main = &set->planes[0];
